@@ -22,9 +22,16 @@ function publicSlugForContentFolder(folder) {
  return `/blog/${folder}/`
 }
 
+/** Stable likes + Giscus id. Independent of the public /blog/ prefix. */
+function engagementPathForFolder(folder) {
+ if (!folder) return ""
+ return `/${folder}/`
+}
+
 module.exports = {
  ROOT_CONTENT_SLUGS,
  contentFolderFromFilePath,
  isRootContentSlug,
  publicSlugForContentFolder,
+ engagementPathForFolder,
 }

@@ -1,27 +1,27 @@
 const path = require("path")
-const fs = require("fs")
 const _ = require("lodash")
 const {
  contentFolderFromFilePath,
  isRootContentSlug,
  publicSlugForContentFolder,
 } = require("./src/utils/blogPaths")
+const { writeBlogRedirectSlugs } = require("./scripts/blog-redirect-slugs")
 
 // Add schema customization to handle image fields in frontmatter
 exports.createSchemaCustomization = ({ actions }) => {
     const { createTypes } = actions
-    
+
     const typeDefs = `
         type MarkdownRemark implements Node {
             frontmatter: MarkdownRemarkFrontmatter
             fields: MarkdownRemarkFields
         }
-        
+
         type MarkdownRemarkFields {
             slug: String
             contentFolder: String
         }
-        
+
         type MarkdownRemarkFrontmatter {
             title: String
             date: Date @dateformat
@@ -38,13 +38,13 @@ exports.createSchemaCustomization = ({ actions }) => {
             audioTiming: File @fileByRelativePath
             pdf: File @fileByRelativePath
         }
-        
+
         type MarkdownRemarkFrontmatterFaq {
             q: String
             a: String
         }
     `
-    
+
     createTypes(typeDefs)
 }
 
@@ -125,11 +125,13 @@ exports.createPages = ({ actions, graphql }) => {
                         fromPath: legacy,
                         toPath: slug,
                         isPermanent: true,
+                        redirectInBrowser: true,
                     })
                     createRedirect({
                         fromPath: `/${folder}`,
                         toPath: slug,
                         isPermanent: true,
+                        redirectInBrowser: true,
                     })
                 }
              })
@@ -159,20 +161,5 @@ exports.onCreateNode = ({ node, getNode, actions }) => {
 }
 
 exports.onPostBuild = async () => {
-    const slugs = []
-    const contentDir = path.join(__dirname, "content")
-    if (!fs.existsSync(contentDir)) return
-
-    for (const entry of fs.readdirSync(contentDir, { withFileTypes: true })) {
-        if (!entry.isDirectory()) continue
-        const folder = entry.name
-        if (isRootContentSlug(folder)) continue
-        const indexMd = path.join(contentDir, folder, "index.md")
-        if (!fs.existsSync(indexMd)) continue
-        slugs.push(folder)
-    }
-    slugs.sort()
-
-    const outPath = path.join(__dirname, "infra", "lib", "blog-redirect-slugs.json")
-    fs.writeFileSync(outPath, `${JSON.stringify(slugs, null, 2)}\n`, "utf8")
+    writeBlogRedirectSlugs(__dirname)
 }

@@ -47,15 +47,19 @@ function blogRedirect(uri) {
  var segments = pathOnly.split("/").filter(Boolean)
  if (!segments.length) return ""
 
+ // /slug/index.html is the page, not a file to keep at the root.
+ if (segments[segments.length - 1] === "index.html") segments.pop()
+ if (!segments.length) return ""
+
  var slug = segments[0]
  if (!BLOG_REDIRECT_SLUG_MAP[slug]) return ""
 
- if (segments.length === 1) {
-  return withSlash("/blog/" + slug)
+ // Thumbs and in-post icons still live at /<slug>/file.ext.
+ for (var i = 1; i < segments.length; i++) {
+  if (segments[i].indexOf(".") !== -1) return ""
  }
 
- var rest = segments.slice(1).join("/")
- return withSlash("/blog/" + slug + "/" + rest)
+ return withSlash("/blog/" + segments.join("/"))
 }
 
 function queryString(qs) {

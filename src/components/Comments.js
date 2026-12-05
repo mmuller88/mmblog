@@ -6,7 +6,7 @@ function getTheme() {
   return document.documentElement.classList.contains("dark") ? "dark" : "light"
 }
 
-export default function Comments({ pathname, lang = "en" }) {
+export default function Comments({ pathname, lang = "en", mapping }) {
   const [theme, setTheme] = useState("light")
   const [visible, setVisible] = useState(false)
   const [Giscus, setGiscus] = useState(null)
@@ -84,7 +84,7 @@ export default function Comments({ pathname, lang = "en" }) {
           repoId={giscus.repoId}
           category={giscus.category}
           categoryId={giscus.categoryId}
-          mapping={giscus.mapping}
+          mapping={mapping || giscus.mapping}
           term={pathname}
           reactionsEnabled="1"
           emitMetadata="0"

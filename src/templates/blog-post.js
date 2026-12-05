@@ -15,6 +15,7 @@ import {
  isAlfrescoTechPath,
  truncateText,
 } from "../utils/seo"
+import { engagementPathForFolder } from "../utils/blogPaths"
 // import ContactForm from "../components/contactform"
 import KoFi from "../components/KoFi"
 import TableOfContents from "../components/TableOfContents"
@@ -337,6 +338,9 @@ function BlogPost(props) {
  const contentRef = useRef(null)
  const [audioEngaged, setAudioEngaged] = useState(false)
  const { prev, next } = props.pageContext
+ const engagementPath =
+  engagementPathForFolder(props.data.markdownRemark.fields.contentFolder) ||
+  props.location.pathname
 
  useEffect(() => {
   const audio = audioRef.current
@@ -546,9 +550,10 @@ function BlogPost(props) {
      </a>
     </div>
     <Share title={title} url={url} pathname={props.location.pathname} />
-    <LikeButton slug={props.location.pathname} />
+    <LikeButton slug={engagementPath} />
     <Comments
-     pathname={props.location.pathname}
+     pathname={engagementPath}
+     mapping="specific"
      lang={tags.includes("de") ? "de" : "en"}
     />
     <PrevNext prev={prev && prev.node} next={next && next.node} />
@@ -562,6 +567,9 @@ export default BlogPost
 export const query = graphql`
  query PostQuery($slug: String!) {
   markdownRemark(fields: { slug: { eq: $slug } }) {
+   fields {
+    contentFolder
+   }
    html
    excerpt
    headings {

@@ -58,6 +58,7 @@
     "serve": "gatsby serve",
     "test": "echo \"Write tests! -> https://gatsby.dev/unit-testing\"",
     "test:smoke": "node scripts/smoke-build.js",
+    "test:blog-url": "node --test scripts/blog-url.test.js",
     "video:aws": "npm --prefix misc/videos/aws-promo run render",
     "video:vibe": "npm --prefix misc/videos/vibe-promo run render",
     "video:security": "npm --prefix misc/videos/security-promo run render",
