@@ -3,7 +3,7 @@ title: Optimize Infrastructure with CDK Solutions Constructs Part I.
 date: '2020-06-28'
 image: 'cdkpattern.png'
 tags: ['eng', '2020', 'aws', 'lambda', 'cdk', 'github']
-gerUrl: https://martinmueller.dev/cdk-solutions-constructs
+gerUrl: https://martinmueller.dev/blog/cdk-solutions-constructs
 pruneLength: 50
 ---
 

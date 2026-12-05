@@ -4,7 +4,7 @@ show: "yes"
 date: "2022-10-01"
 image: "title.png"
 tags: ["eng", "2022", "aws", "terraform", "serverless"] #nofeed
-gerUrl: https://martinmueller.dev/tf-pipeline
+gerUrl: https://martinmueller.dev/blog/tf-pipeline
 pruneLength: 50 #du
 ---
 

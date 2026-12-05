@@ -5,7 +5,7 @@ description: Dieser kurze Artikel beschreibt meine Beweggründe warum ich nach O
 date: '2020-02-09'
 image: 'object.png'
 tags: ['de', 'alfresco', 'object', '2020', 'ecm', '2022', 'vision', 'bpm']
-engUrl: https://martinmueller.dev/Object-CH-eng/
+engUrl: https://martinmueller.dev/blog/Object-CH-eng/
 pruneLength: 50
 ---
 

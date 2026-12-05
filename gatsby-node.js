@@ -1,6 +1,11 @@
-const path = require('path')
-const { createFilePath } = require(`gatsby-source-filesystem`)
-const _ = require('lodash');
+const path = require("path")
+const fs = require("fs")
+const _ = require("lodash")
+const {
+ contentFolderFromFilePath,
+ isRootContentSlug,
+ publicSlugForContentFolder,
+} = require("./src/utils/blogPaths")
 
 // Add schema customization to handle image fields in frontmatter
 exports.createSchemaCustomization = ({ actions }) => {
@@ -9,6 +14,12 @@ exports.createSchemaCustomization = ({ actions }) => {
     const typeDefs = `
         type MarkdownRemark implements Node {
             frontmatter: MarkdownRemarkFrontmatter
+            fields: MarkdownRemarkFields
+        }
+        
+        type MarkdownRemarkFields {
+            slug: String
+            contentFolder: String
         }
         
         type MarkdownRemarkFrontmatter {
@@ -38,7 +49,7 @@ exports.createSchemaCustomization = ({ actions }) => {
 }
 
 exports.createPages = ({ actions, graphql }) => {
-    const { createPage } = actions
+    const { createPage, createRedirect } = actions
 
     return new Promise((resolve, reject) => {
         resolve(
@@ -53,6 +64,7 @@ exports.createPages = ({ actions, graphql }) => {
               node {
                 fields {
                   slug
+                  contentFolder
                 }
                 frontmatter {
                   title
@@ -94,15 +106,32 @@ exports.createPages = ({ actions, graphql }) => {
                 })
 
             posts.forEach(({ node }, index) => {
+                const slug = node.fields.slug
+                const folder = node.fields.contentFolder
+
                 createPage({
-                path: node.fields.slug,
+                path: slug,
                 component: blogTemplate,
                 context: {
-                slug: node.fields.slug,
+                slug: slug,
                 prev: index === 0 ? null : posts[index - 1],
-                next: index === result.length - 1 ? null : posts[index + 1],
+                next: index === posts.length - 1 ? null : posts[index + 1],
                  },
                })
+
+                if (folder && !isRootContentSlug(folder)) {
+                    const legacy = `/${folder}/`
+                    createRedirect({
+                        fromPath: legacy,
+                        toPath: slug,
+                        isPermanent: true,
+                    })
+                    createRedirect({
+                        fromPath: `/${folder}`,
+                        toPath: slug,
+                        isPermanent: true,
+                    })
+                }
              })
             return
         })
@@ -113,11 +142,37 @@ exports.createPages = ({ actions, graphql }) => {
 exports.onCreateNode = ({ node, getNode, actions }) => {
     const { createNodeField } = actions
     if (node.internal.type === `MarkdownRemark`) {
-        const slug = createFilePath({ node, getNode, basePath: `pages` })
+        const folder = contentFolderFromFilePath(node.fileAbsolutePath)
+        const slug = publicSlugForContentFolder(folder)
+
+        createNodeField({
+            node,
+            name: `contentFolder`,
+            value: folder,
+        })
         createNodeField({
             node,
             name: `slug`,
             value: slug,
         })
     }
+}
+
+exports.onPostBuild = async () => {
+    const slugs = []
+    const contentDir = path.join(__dirname, "content")
+    if (!fs.existsSync(contentDir)) return
+
+    for (const entry of fs.readdirSync(contentDir, { withFileTypes: true })) {
+        if (!entry.isDirectory()) continue
+        const folder = entry.name
+        if (isRootContentSlug(folder)) continue
+        const indexMd = path.join(contentDir, folder, "index.md")
+        if (!fs.existsSync(indexMd)) continue
+        slugs.push(folder)
+    }
+    slugs.sort()
+
+    const outPath = path.join(__dirname, "infra", "lib", "blog-redirect-slugs.json")
+    fs.writeFileSync(outPath, `${JSON.stringify(slugs, null, 2)}\n`, "utf8")
 }

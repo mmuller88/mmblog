@@ -4,7 +4,7 @@ show: "yes"
 date: "2022-12-17"
 image: "index.png"
 tags: ["eng", "2022", "aws", "cdktf"]
-engUrl: https://martinmueller.dev/cdktf-lambda
+engUrl: https://martinmueller.dev/blog/cdktf-lambda
 pruneLength: 50 #du
 ---
 

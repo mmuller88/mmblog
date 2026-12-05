@@ -4,7 +4,7 @@ show: 'no'
 date: '2021-08-12'
 # image: 'logo.png'
 tags: ['de', '2021', 'github', 'prowler', 'aws', 'figma', 'security', 'nofeed'] #nofeed
-engUrl: https://martinmueller.dev/prowler-ami-eng
+engUrl: https://martinmueller.dev/blog/prowler-ami-eng
 pruneLength: 50
 ---
 [![Prowler Video](https://img.youtube.com/vi/4JYaGylXEMc/0.jpg)](https://www.youtube.com/watch?v=4JYaGylXEMc)

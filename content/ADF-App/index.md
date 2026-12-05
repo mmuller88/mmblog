@@ -5,7 +5,7 @@ description: Für ein Projekt von OBJECT werde ich eine ADF App bauen
 date: '2020-02-29'
 image: 'robot.png'
 tags: ['de', 'alfresco', '2020', 'ecm', 'adf', 'prototype', 'aca', 'object', 'angular', 'webapp']
-engUrl: https://martinmueller.dev/ADF-App-eng/
+engUrl: https://martinmueller.dev/blog/ADF-App-eng/
 pruneLength: 50
 ---
 

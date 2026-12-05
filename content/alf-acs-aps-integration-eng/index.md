@@ -4,7 +4,7 @@ show: "no"
 date: '2020-06-14'
 image: 'handshake.png'
 tags: ['eng', '2020', 'acs', 'aps', 'process']
-gerUrl: https://martinmueller.dev/alf-acs-aps-integration
+gerUrl: https://martinmueller.dev/blog/alf-acs-aps-integration
 pruneLength: 50
 ---
 

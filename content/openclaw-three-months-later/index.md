@@ -6,7 +6,7 @@ image: "index.png"
 audio: "audio.mp3"
 tags: ["openclaw", "ai", "automation", "mcp", "cursor", "eng", "2026"]
 pruneLength: 50
-gerUrl: https://martinmueller.dev/openclaw-three-months-later-de
+gerUrl: https://martinmueller.dev/blog/openclaw-three-months-later-de
 ---
 
 In [April I wrote about OpenClaw](https://martinmueller.dev/openclaw-eng) — my self-hosted AI agent on a [Hostinger](https://www.hostinger.com?REFERRALCODE=MARTINMUELLER) VPS, wired to Telegram, email, calendar, and GitHub. That post ended with a short "What's Next" list. Three months later, most of it shipped — and the setup feels less like a chatbot and more like a small ops team.

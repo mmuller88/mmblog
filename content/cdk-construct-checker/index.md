@@ -4,7 +4,7 @@ show: 'no'
 date: '2021-05-18'
 image: 'version-prs.png'
 tags: ['de', '2021', 'projen', 'cdk', 'aws', 'construct'] #nofeed
-engUrl: https://martinmueller.dev/cdk-construct-checker-eng
+engUrl: https://martinmueller.dev/blog/cdk-construct-checker-eng
 pruneLength: 50
 ---
 

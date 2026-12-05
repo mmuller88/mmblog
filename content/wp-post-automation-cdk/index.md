@@ -4,7 +4,7 @@ show: 'no'
 date: '2021-08-08'
 image: 'wp-aws.jpg'
 tags: ['de', '2021', 'github', 'docker', 'wordpress', 'cdk'] #nofeed
-engUrl: https://martinmueller.dev/wp-post-automation-cdk-eng
+engUrl: https://martinmueller.dev/blog/wp-post-automation-cdk-eng
 pruneLength: 50
 ---
 

@@ -4,7 +4,7 @@ show: "no"
 date: "2024-02-14"
 image: "titleEngineerRobot.png"
 tags: ["de", "2024", "ninox", "ai"] #nofeed
-engUrl: https://martinmueller.dev/arcbot-eng
+engUrl: https://martinmueller.dev/blog/arcbot-eng
 pruneLength: 50
 ---
 

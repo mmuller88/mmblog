@@ -4,7 +4,7 @@ show: "no"
 date: "2022-07-05"
 image: "splash.jpeg"
 tags: ["de", "2022", "aws"] #nofeed
-engUrl: https://martinmueller.dev/aws-superwerker-eng
+engUrl: https://martinmueller.dev/blog/aws-superwerker-eng
 pruneLength: 50 #du
 ---
 

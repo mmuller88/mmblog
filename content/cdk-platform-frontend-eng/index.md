@@ -3,7 +3,7 @@ title: AWS CDK Let's build a Platform - Frontend
 date: '2020-09-06'
 image: 'frontend.png'
 tags: ['eng', '2020', 'aws', 'react', 'cdk']
-gerUrl: https://martinmueller.dev/cdk-platform-frontend
+gerUrl: https://martinmueller.dev/blog/cdk-platform-frontend
 pruneLength: 50
 ---
 

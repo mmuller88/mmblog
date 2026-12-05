@@ -5,7 +5,7 @@ show: 'no'
 date: '2020-04-18'
 image: 'cloud.jpg'
 tags: ['de', '2020', 'aws', 'lambda', 'cdk', 'production', 'github', 'travis']
-engUrl: https://martinmueller.dev/cdk-multistack-eng
+engUrl: https://martinmueller.dev/blog/cdk-multistack-eng
 pruneLength: 50
 ---
 

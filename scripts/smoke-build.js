@@ -72,6 +72,10 @@ const pages = [
  },
  { file: "one-man-agency/vibe-coding/index.html", needle: "vibe-promo.mp4" },
  { file: "trainings/index.html", needle: "Trainings" },
+ {
+  file: "blog/prowler-reinvent-2026/index.html",
+  needle: "Prowler",
+ },
  { file: "sitemap.xml/sitemap-index.xml", needle: "sitemapindex" },
 ]
 

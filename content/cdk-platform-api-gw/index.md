@@ -4,7 +4,7 @@ show: 'no'
 date: '2020-09-13'
 image: 'api-gw.png'
 tags: ['de', '2020', 'aws', 'react', 'cdk']
-engUrl: https://martinmueller.dev/cdk-platform-api-gw-eng
+engUrl: https://martinmueller.dev/blog/cdk-platform-api-gw-eng
 pruneLength: 50
 ---
 

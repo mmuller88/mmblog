@@ -3,7 +3,7 @@ title: My first days at kreuzwerker
 date: '2022-01-21'
 image: 'title.png'
 tags: ['de', '2022', 'kreuzwerker'] #nofeed
-gerUrl: https://martinmueller.dev/first-week-xw
+gerUrl: https://martinmueller.dev/blog/first-week-xw
 pruneLength: 50
 ---
 

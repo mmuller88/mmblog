@@ -4,7 +4,7 @@ show: "yes"
 date: "2022-04-03"
 image: "dia.png"
 tags: ["eng", "2022", "dynamodb", "lambda", "s3", "cdk"] #nofeed
-gerUrl: https://martinmueller.dev/dynamodb-to-s3
+gerUrl: https://martinmueller.dev/blog/dynamodb-to-s3
 pruneLength: 50 #ihr
 ---
 

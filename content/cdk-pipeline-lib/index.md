@@ -4,7 +4,7 @@ show: 'no'
 date: '2020-10-24'
 image: 'staging.png'
 tags: ['de', '2020', 'aws', 'cdk']
-engUrl: https://martinmueller.dev/cdk-pipeline-lib-eng
+engUrl: https://martinmueller.dev/blog/cdk-pipeline-lib-eng
 pruneLength: 50
 ---
 

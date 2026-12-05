@@ -3,7 +3,7 @@ title: Wordpress Posts automated with AWS CDK
 date: '2021-08-08'
 image: 'wp-aws.jpg'
 tags: ['eng', '2021', 'github', 'docker', 'wordpress', 'cdk'] #nofeed
-gerUrl: https://martinmueller.dev/wp-post-automation-cdk
+gerUrl: https://martinmueller.dev/blog/wp-post-automation-cdk
 pruneLength: 50
 ---
 

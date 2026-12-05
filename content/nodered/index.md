@@ -4,7 +4,7 @@ show: 'no'
 date: '2021-01-25'
 image: 'gasmeter.jpeg'
 tags: ['de', '2021', 'nodered', 'raspberry', 'iot']
-engUrl: https://martinmueller.dev/nodered-eng
+engUrl: https://martinmueller.dev/blog/nodered-eng
 pruneLength: 50
 ---
 *Bevor es losgeht. Im Beitrag sind Affiliates bezüglich der IOT Geräte*

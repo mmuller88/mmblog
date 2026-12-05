@@ -4,7 +4,7 @@ show: "no"
 date: "2022-08-27"
 image: "title.png"
 tags: ["de", "2022", "aws", "cdk"] #nofeed
-engUrl: https://martinmueller.dev/cdk-amplify-runtime-config-eng
+engUrl: https://martinmueller.dev/blog/cdk-amplify-runtime-config-eng
 pruneLength: 50 #du
 ---
 

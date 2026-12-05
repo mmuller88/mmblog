@@ -3,7 +3,7 @@ title: CDK BitBucket Staging Pipeline Learnings (Part 2)
 date: '2022-01-07'
 image: 'bitbucket.jpg'
 tags: ['eng', '2022', 'bitbucket', 'aws', 'cdk'] #nofeed
-gerUrl: https://martinmueller.dev/cdk-bitbucket-pipeline-2
+gerUrl: https://martinmueller.dev/blog/cdk-bitbucket-pipeline-2
 pruneLength: 50
 ---
 

@@ -19,7 +19,7 @@ tags:
   "de",
   "2026",
  ]
-engUrl: https://martinmueller.dev/lovable-hetzner-germany
+engUrl: https://martinmueller.dev/blog/lovable-hetzner-germany
 audio: "audio.mp3"
 audioTiming: "audio-timing.json"
 pruneLength: 50

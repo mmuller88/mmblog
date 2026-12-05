@@ -4,7 +4,7 @@ description: AWS CDK Multistacks for Test and Produktion
 date: '2020-04-19'
 image: 'cloud.jpg'
 tags: ['eng', '2020', 'aws', 'lambda', 'cdk', 'production', 'github', 'travis']
-gerUrl: https://martinmueller.dev/cdk-multistack
+gerUrl: https://martinmueller.dev/blog/cdk-multistack
 pruneLength: 50
 ---
 

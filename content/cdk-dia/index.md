@@ -4,7 +4,7 @@ show: "no"
 date: "2022-03-24"
 image: "diagram.png"
 tags: ["de", "2022", "cdk"] #nofeed
-engUrl: https://martinmueller.dev/cdk-dia-eng
+engUrl: https://martinmueller.dev/blog/cdk-dia-eng
 pruneLength: 50 #ihr
 ---
 

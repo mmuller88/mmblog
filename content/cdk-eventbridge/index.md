@@ -4,7 +4,7 @@ show: 'no'
 date: '2021-11-14'
 image: 'dia.png'
 tags: ['de', '2021', 'eventbridge', 'aws', 'cdk', 'dynamodb']  #'nofeed'
-engUrl: https://martinmueller.dev/cdk-eventbridge-eng
+engUrl: https://martinmueller.dev/blog/cdk-eventbridge-eng
 pruneLength: 50
 ---
 

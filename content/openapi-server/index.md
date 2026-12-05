@@ -5,7 +5,7 @@ show: 'no'
 date: '2020-06-06'
 image: 'swagger.png'
 tags: ['de', '2020', 'openapi', 'automate', 'github-actions', 'postman']
-engUrl: https://martinmueller.dev/openapi-server-eng
+engUrl: https://martinmueller.dev/blog/openapi-server-eng
 pruneLength: 50
 ---
 

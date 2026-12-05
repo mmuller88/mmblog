@@ -16,7 +16,7 @@ tags:
   "de",
   "2026",
  ]
-engUrl: https://martinmueller.dev/hetzner-self-hosted-insights
+engUrl: https://martinmueller.dev/blog/hetzner-self-hosted-insights
 audio: "audio.mp3"
 audioTiming: "audio-timing.json"
 pruneLength: 50

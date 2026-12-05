@@ -5,7 +5,7 @@ show: "no"
 date: "2026-12-05"
 image: "booth-floor.jpg"
 tags: ["eng", "2026", "aws", "reinvent", "prowler", "security"]
-gerUrl: https://martinmueller.dev/aws-reinvent-2026-first-time-de
+gerUrl: https://martinmueller.dev/blog/aws-reinvent-2026-first-time-de
 pruneLength: 50
 audio: "audio.mp3"
 ---

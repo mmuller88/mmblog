@@ -5,7 +5,7 @@ description: ACS und APS installiert mit Docker Compose
 date: '2020-04-11'
 image: 'compose.jpeg'
 tags: ['de', '2020', 'acs', 'aps', 'docker', 'docker-compose', 'ec2']
-engUrl: https://martinmueller.dev/alf-acs-aps-eng
+engUrl: https://martinmueller.dev/blog/alf-acs-aps-eng
 pruneLength: 50
 ---
 

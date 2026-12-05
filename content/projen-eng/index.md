@@ -3,7 +3,7 @@ title: Docker Hub release with Projen
 date: '2021-02-01'
 image: 'projen.png'
 tags: ['eng', '2021', 'projen', 'docker']
-gerUrl: https://martinmueller.dev/projen
+gerUrl: https://martinmueller.dev/blog/projen
 pruneLength: 50
 ---
 

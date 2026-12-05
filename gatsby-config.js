@@ -316,6 +316,11 @@ module.exports = {
      `/Alfresco-*`,
      `/ADF-App*`,
      `/start-script*`,
+     `/blog/alf-*`,
+     `/blog/alfresco-*`,
+     `/blog/Alfresco-*`,
+     `/blog/ADF-App*`,
+     `/blog/start-script*`,
     ],
     query: `
           {

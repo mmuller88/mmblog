@@ -4,7 +4,7 @@ show: 'no'
 date: '2021-08-17'
 image: 'logo.png'
 tags: ['de', '2021', 'github', 'prowler', 'aws', 'cdk', 'security'] #nofeed
-engUrl: https://martinmueller.dev/prowler-cdk-eng
+engUrl: https://martinmueller.dev/blog/prowler-cdk-eng
 pruneLength: 50
 ---
 

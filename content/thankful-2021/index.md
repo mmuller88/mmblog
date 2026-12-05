@@ -4,7 +4,7 @@ date: '2021-12-30'
 show: 'no'
 image: 'w2021.jpg'
 tags: ['de', '2021', 'notech'] # nofeed
-engUrl: https://martinmueller.dev/thankful-2021-eng #engurl gerurl
+engUrl: https://martinmueller.dev/blog/thankful-2021-eng #engurl gerurl
 pruneLength: 50
 ---
 

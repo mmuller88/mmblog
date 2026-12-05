@@ -4,7 +4,7 @@ show: 'no'
 date: '2021-01-02'
 image: 'rasp.jpeg'
 tags: ['de', '2021', 'aws', 'raspberry', 'cdk']
-engUrl: https://martinmueller.dev/rasp4-eng
+engUrl: https://martinmueller.dev/blog/rasp4-eng
 pruneLength: 50
 ---
 

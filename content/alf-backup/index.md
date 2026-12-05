@@ -4,7 +4,7 @@ show: "no"
 date: '2020-08-14'
 image: 'alfcdk.jpg'
 tags: ['de', '2020', 'acs', 'alfresco', 'docker-compose', 'nofeed']
-engUrl: https://martinmueller.dev/alf-backup-eng
+engUrl: https://martinmueller.dev/blog/alf-backup-eng
 pruneLength: 50
 ---
 

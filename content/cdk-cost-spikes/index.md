@@ -4,7 +4,7 @@ show: "no"
 date: "2023-10-26"
 image: "index.png"  
 tags: ["2023", "aws", "cdk", "nofeed"] #nofeed
-engUrl: https://martinmueller.dev/cdk-cost-spikes-eng
+engUrl: https://martinmueller.dev/blog/cdk-cost-spikes-eng
 pruneLength: 50
 ---
 

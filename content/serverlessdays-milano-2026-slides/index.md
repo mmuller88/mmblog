@@ -4,7 +4,7 @@ description: "Talk slides for The AI Factory That Never Sleeps — OpenClaw, Tel
 show: "no"
 date: "2026-10-13"
 tags: ["eng", "2026", "serverless", "openclaw", "talks"]
-gerUrl: https://martinmueller.dev/serverlessdays-milano-2026-slides-de
+gerUrl: https://martinmueller.dev/blog/serverlessdays-milano-2026-slides-de
 pruneLength: 50
 ---
 

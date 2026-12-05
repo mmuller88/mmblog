@@ -3,7 +3,7 @@ title: AWS QuickSight DataSet and DataSource CDK Custom Constructs
 date: '2021-05-06'
 image: 'ddb-qs.jpg'
 tags: ['eng', '2021', 'projen', 'cdk', 'aws', 'quicksight'] #nofeed
-gerUrl: https://martinmueller.dev/qs-quicksight
+gerUrl: https://martinmueller.dev/blog/qs-quicksight
 pruneLength: 50
 ---
 

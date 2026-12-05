@@ -4,7 +4,7 @@ show: 'no'
 date: '2022-01-21'
 image: 'title.png'
 tags: ['de', '2022', 'kreuzwerker', 'nofeed'] #nofeed
-engUrl: https://martinmueller.dev/first-week-xw-eng
+engUrl: https://martinmueller.dev/blog/first-week-xw-eng
 pruneLength: 50
 ---
 

@@ -4,7 +4,7 @@ show: "no"
 date: "2023-02-05"
 image: "index.jpg"
 tags: ["de", "2023", "aws", "cdk", "amplify"]
-engUrl: https://martinmueller.dev/amplify-permission-eng
+engUrl: https://martinmueller.dev/blog/amplify-permission-eng
 pruneLength: 50 #ihr
 ---
 

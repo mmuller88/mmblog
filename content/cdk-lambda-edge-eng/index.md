@@ -3,7 +3,7 @@ title: Deploy Lambda@Edge with AWS CDK and TypeScript
 date: '2022-02-06'
 image: 'title.png'
 tags: ['eng', '2022', 'aws', 'cdk'] #nofeed
-gerUrl: https://martinmueller.dev/cdk-lambda-edge
+gerUrl: https://martinmueller.dev/blog/cdk-lambda-edge
 pruneLength: 50
 ---
 

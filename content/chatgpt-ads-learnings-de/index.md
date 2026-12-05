@@ -7,7 +7,7 @@ image: "index.png"
 audio: "audio.mp3"
 audioTiming: "audio-timing.json"
 tags: ["de", "2026", "chatgpt", "ads", "openai", "marketing", "growth"]
-engUrl: https://martinmueller.dev/chatgpt-ads-learnings
+engUrl: https://martinmueller.dev/blog/chatgpt-ads-learnings
 pruneLength: 50
 faq:
   - q: "Was sind ChatGPT Ads?"

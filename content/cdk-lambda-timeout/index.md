@@ -4,7 +4,7 @@ show: "no"
 date: "2022-07-10"
 image: "lambda.png"
 tags: ["de", "2022", "aws"] #nofeed
-engUrl: https://martinmueller.dev/cdk-lambda-timeout-eng
+engUrl: https://martinmueller.dev/blog/cdk-lambda-timeout-eng
 pruneLength: 50 #du
 ---
 

@@ -4,7 +4,7 @@ show: "yes"
 date: "2022-04-29"
 image: "title.png"
 tags: ["de", "2022", "builder"] #nofeed
-gerUrl: https://martinmueller.dev/aws-builder
+gerUrl: https://martinmueller.dev/blog/aws-builder
 pruneLength: 50 #du
 ---
 

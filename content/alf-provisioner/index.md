@@ -5,7 +5,7 @@ description: Über die Closed Beta meines CDK Backends
 date: '2020-05-19'
 image: 'prov.png'
 tags: ['de', '2020', 'acs', 'alfresco', 'docker', 'docker-compose', 'ec2', 'swagger', 'cdk']
-engUrl: https://martinmueller.dev/alf-provisioner-eng
+engUrl: https://martinmueller.dev/blog/alf-provisioner-eng
 pruneLength: 50
 ---
 

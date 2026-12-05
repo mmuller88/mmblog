@@ -5,7 +5,7 @@ description: Alfresco Virtual Hack-a-thon Mai 2020
 date: '2020-05-08'
 image: 'hack.jpeg'
 tags: ['de', '2020', 'acs', 'alfresco', 'docker', 'docker-compose', 'hackathon']
-engUrl: https://martinmueller.dev/alf-hackathon-eng
+engUrl: https://martinmueller.dev/blog/alf-hackathon-eng
 pruneLength: 50
 ---
 

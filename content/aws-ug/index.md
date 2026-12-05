@@ -4,7 +4,7 @@ show: "yes"
 date: "2023-06-09"
 image: "index.png"  
 tags: ["de", "2023", "aws", "social"]
-engUrl: https://martinmueller.dev/aws-ug-eng
+engUrl: https://martinmueller.dev/blog/aws-ug-eng
 pruneLength: 50
 ---
 

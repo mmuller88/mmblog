@@ -9,7 +9,7 @@ pruneLength: 50
 audio: "audio.mp3"
 audioTiming: "audio-timing.json"
 pdf: "hallocasa-seo-strategy.pdf"
-engUrl: https://martinmueller.dev/sistrix-mcp-hallocasa-seo
+engUrl: https://martinmueller.dev/blog/sistrix-mcp-hallocasa-seo
 faq:
   - q: "Was ist der SISTRIX MCP?"
     a: "Der SISTRIX MCP ist ein offizieller Model-Context-Protocol-Server, mit dem KI-Assistenten wie Cursor Live-SISTRIX-SEO-Daten abfragen — Sichtbarkeitsindex, Keyword-Rankings, Wettbewerber-Overlap, Backlinks und mehr — direkt im Chat, statt Dashboards manuell zu exportieren."

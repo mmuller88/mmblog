@@ -6,7 +6,7 @@ image: "index.png"
 tags: ["de", "2026", "openclaw", "ai", "automation", "devops", "nofeed"]
 audio: "audio.mp3"
 audioTiming: "audio-timing.json"
-engUrl: https://martinmueller.dev/openclaw-eng
+engUrl: https://martinmueller.dev/blog/openclaw-eng
 pruneLength: 50
 ---
 

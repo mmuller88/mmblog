@@ -14,7 +14,7 @@ tags:
   "de",
   "2026",
  ]
-engUrl: https://martinmueller.dev/hetzner-eu-production
+engUrl: https://martinmueller.dev/blog/hetzner-eu-production
 audio: "audio.mp3"
 audioTiming: "audio-timing.json"
 pruneLength: 50

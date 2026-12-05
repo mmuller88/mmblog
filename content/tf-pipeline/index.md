@@ -4,7 +4,7 @@ show: "no"
 date: "2022-10-01"
 image: "title.png"
 tags: ["de", "2022", "aws", "terraform", "serverless"] #nofeed
-engUrl: https://martinmueller.dev/tf-pipeline-eng
+engUrl: https://martinmueller.dev/blog/tf-pipeline-eng
 pruneLength: 50 #du
 ---
 

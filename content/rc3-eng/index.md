@@ -3,7 +3,7 @@ title: RC3 Summary
 date: '2021-01-05'
 image: 'rc3.JPG'
 tags: ['eng', '2020', 'ccc', 'chaos', 'congress']
-gerUrl: https://martinmueller.dev/rc3
+gerUrl: https://martinmueller.dev/blog/rc3
 pruneLength: 50
 ---
 

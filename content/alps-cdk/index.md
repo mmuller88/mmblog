@@ -4,7 +4,7 @@ show: 'no'
 date: '2020-12-14'
 image: 'alps.png'
 tags: ['de', '2020', 'aws', 'swagger', 'cdk', 'alps', 'openapi']
-engUrl: https://martinmueller.dev/alps-cdk-eng
+engUrl: https://martinmueller.dev/blog/alps-cdk-eng
 pruneLength: 50
 ---
 

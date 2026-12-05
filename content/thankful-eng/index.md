@@ -3,7 +3,7 @@ title: Thankfulness
 date: '2020-12-08'
 image: 'fam.jpeg'
 tags: ['eng', '2020', 'notech']
-gerUrl: https://martinmueller.dev/thankful
+gerUrl: https://martinmueller.dev/blog/thankful
 pruneLength: 50
 ---
 

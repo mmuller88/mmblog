@@ -3,7 +3,7 @@ title: Thankfulness 2021
 date: '2021-12-30'
 image: 'w2021.jpg'
 tags: ['de', '2021', 'notech'] # nofeed
-gerUrl: https://martinmueller.dev/thankful-2021 #engurl gerurl
+gerUrl: https://martinmueller.dev/blog/thankful-2021 #engurl gerurl
 pruneLength: 50
 ---
 
