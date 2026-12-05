@@ -3,7 +3,7 @@ title: Long term investing with Trading212
 date: '2021-01-17'
 image: 'trading.jpg'
 tags: ['eng', '2021', 'trading']
-gerUrl: https://martinmueller.dev/trading212
+gerUrl: https://martinmueller.dev/blog/trading212
 pruneLength: 50
 ---
 *Before it starts! The Trading212 link is an affiliate where you and I get each a share for free*.

@@ -4,7 +4,7 @@ date: '2020-11-16'
 show: 'no'
 image: 'cognito.jpg'
 tags: ['de', '2020', 'aws', 'cdk', 'postman', 'cognito']
-engUrl: https://martinmueller.dev/cdk-cognito-eng
+engUrl: https://martinmueller.dev/blog/cdk-cognito-eng
 pruneLength: 50
 ---
 

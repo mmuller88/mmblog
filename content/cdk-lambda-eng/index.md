@@ -3,7 +3,7 @@ title: AWS CDK Apps deployed with Lambda
 date: '2020-07-11'
 image: 'cloud.jpg'
 tags: ['eng', '2020', 'aws', 'lambda', 'cdk', 'cfd']
-gerUrl: https://martinmueller.dev/cdk-lambda
+gerUrl: https://martinmueller.dev/blog/cdk-lambda
 pruneLength: 50
 ---
 

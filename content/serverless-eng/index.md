@@ -4,7 +4,7 @@ show: "yes"
 date: "2022-05-24"
 # image: "title.png"
 tags: ["eng", "2022", "aws", "serverless"] #nofeed
-gerUrl: https://martinmueller.dev/serverless
+gerUrl: https://martinmueller.dev/blog/serverless
 pruneLength: 50 #ihr
 ---
 

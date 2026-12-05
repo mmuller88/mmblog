@@ -4,7 +4,7 @@ description: Here I describe my first week at OBJECT
 date: '2020-02-20'
 image: 'ham.png'
 tags: ['eng', 'alfresco', 'object', '2020', 'ecm', '2022', 'bpm', 'hamburg', 'onboarding']
-gerUrl: https://martinmueller.dev/Erste-Woche-Object/
+gerUrl: https://martinmueller.dev/blog/Erste-Woche-Object/
 pruneLength: 50
 ---
 

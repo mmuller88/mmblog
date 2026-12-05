@@ -4,7 +4,7 @@ show: "no"
 date: '2020-07-26'
 image: 'alfcdk.jpg'
 tags: ['de', '2020', 'acs', 'alfresco', 'cdk', 'docker-compose']
-engUrl: https://martinmueller.dev/alf-cdk-eng
+engUrl: https://martinmueller.dev/blog/alf-cdk-eng
 pruneLength: 50
 ---
 

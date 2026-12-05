@@ -3,7 +3,7 @@ title: ALPS Helper Library
 date: '2020-12-19'
 image: 'alps-u.png'
 tags: ['eng', '2020', 'aws', 'swagger', 'cdk', 'alps', 'openapi', 'projen']
-gerUrl: https://martinmueller.dev/alps-cdk
+gerUrl: https://martinmueller.dev/blog/alps-cdk
 pruneLength: 50
 ---
 

@@ -4,7 +4,7 @@ show: 'no'
 date: '2021-01-05'
 image: 'rc3.JPG'
 tags: ['de', '2020', 'ccc', 'chaos', 'congress']
-engUrl: https://martinmueller.dev/rc3-eng
+engUrl: https://martinmueller.dev/blog/rc3-eng
 pruneLength: 50
 ---
 

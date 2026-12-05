@@ -1,16 +1,27 @@
-const path = require('path')
-const { createFilePath } = require(`gatsby-source-filesystem`)
-const _ = require('lodash');
+const path = require("path")
+const _ = require("lodash")
+const {
+ contentFolderFromFilePath,
+ isRootContentSlug,
+ publicSlugForContentFolder,
+} = require("./src/utils/blogPaths")
+const { writeBlogRedirectSlugs } = require("./scripts/blog-redirect-slugs")
 
 // Add schema customization to handle image fields in frontmatter
 exports.createSchemaCustomization = ({ actions }) => {
     const { createTypes } = actions
-    
+
     const typeDefs = `
         type MarkdownRemark implements Node {
             frontmatter: MarkdownRemarkFrontmatter
+            fields: MarkdownRemarkFields
         }
-        
+
+        type MarkdownRemarkFields {
+            slug: String
+            contentFolder: String
+        }
+
         type MarkdownRemarkFrontmatter {
             title: String
             date: Date @dateformat
@@ -27,18 +38,18 @@ exports.createSchemaCustomization = ({ actions }) => {
             audioTiming: File @fileByRelativePath
             pdf: File @fileByRelativePath
         }
-        
+
         type MarkdownRemarkFrontmatterFaq {
             q: String
             a: String
         }
     `
-    
+
     createTypes(typeDefs)
 }
 
 exports.createPages = ({ actions, graphql }) => {
-    const { createPage } = actions
+    const { createPage, createRedirect } = actions
 
     return new Promise((resolve, reject) => {
         resolve(
@@ -53,6 +64,7 @@ exports.createPages = ({ actions, graphql }) => {
               node {
                 fields {
                   slug
+                  contentFolder
                 }
                 frontmatter {
                   title
@@ -94,15 +106,34 @@ exports.createPages = ({ actions, graphql }) => {
                 })
 
             posts.forEach(({ node }, index) => {
+                const slug = node.fields.slug
+                const folder = node.fields.contentFolder
+
                 createPage({
-                path: node.fields.slug,
+                path: slug,
                 component: blogTemplate,
                 context: {
-                slug: node.fields.slug,
+                slug: slug,
                 prev: index === 0 ? null : posts[index - 1],
-                next: index === result.length - 1 ? null : posts[index + 1],
+                next: index === posts.length - 1 ? null : posts[index + 1],
                  },
                })
+
+                if (folder && !isRootContentSlug(folder)) {
+                    const legacy = `/${folder}/`
+                    createRedirect({
+                        fromPath: legacy,
+                        toPath: slug,
+                        isPermanent: true,
+                        redirectInBrowser: true,
+                    })
+                    createRedirect({
+                        fromPath: `/${folder}`,
+                        toPath: slug,
+                        isPermanent: true,
+                        redirectInBrowser: true,
+                    })
+                }
              })
             return
         })
@@ -113,11 +144,22 @@ exports.createPages = ({ actions, graphql }) => {
 exports.onCreateNode = ({ node, getNode, actions }) => {
     const { createNodeField } = actions
     if (node.internal.type === `MarkdownRemark`) {
-        const slug = createFilePath({ node, getNode, basePath: `pages` })
+        const folder = contentFolderFromFilePath(node.fileAbsolutePath)
+        const slug = publicSlugForContentFolder(folder)
+
+        createNodeField({
+            node,
+            name: `contentFolder`,
+            value: folder,
+        })
         createNodeField({
             node,
             name: `slug`,
             value: slug,
         })
     }
+}
+
+exports.onPostBuild = async () => {
+    writeBlogRedirectSlugs(__dirname)
 }

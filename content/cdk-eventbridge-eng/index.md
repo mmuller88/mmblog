@@ -3,7 +3,7 @@ title: Asynchronous communication with AWS CDK EventBridge
 date: '2021-11-14'
 image: 'dia.png'
 tags: ['eng', '2021', 'eventbridge', 'aws', 'cdk', 'dynamodb']  #'nofeed'
-gerUrl: https://martinmueller.dev/cdk-eventbridge
+gerUrl: https://martinmueller.dev/blog/cdk-eventbridge
 pruneLength: 50
 ---
 

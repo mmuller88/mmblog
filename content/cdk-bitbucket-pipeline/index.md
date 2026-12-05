@@ -4,7 +4,7 @@ show: 'no'
 date: '2021-10-31'
 image: 'bitbucket.jpg'
 tags: ['de', '2021', 'bitbucket', 'aws', 'cdk'] #nofeed
-engUrl: https://martinmueller.dev/cdk-bitbucket-pipeline-eng
+engUrl: https://martinmueller.dev/blog/cdk-bitbucket-pipeline-eng
 pruneLength: 50
 ---
 

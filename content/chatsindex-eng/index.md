@@ -4,7 +4,7 @@ show: "yes"
 date: "2023-03-21"
 image: "index.png"
 tags: ["eng", "2023", "seo", "nextjs", "prisma", "trpc"]
-gerUrl: https://martinmueller.dev/chatsindex
+gerUrl: https://martinmueller.dev/blog/chatsindex
 pruneLength: 50 #dein
 ---
 

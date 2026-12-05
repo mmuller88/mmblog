@@ -4,7 +4,7 @@ date: '2020-12-08'
 show: 'no'
 image: 'fam.jpeg'
 tags: ['de', '2020', 'notech']
-engUrl: https://martinmueller.dev/thankful-eng
+engUrl: https://martinmueller.dev/blog/thankful-eng
 pruneLength: 50
 ---
 

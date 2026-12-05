@@ -3,7 +3,7 @@ title: AWS Cognito Auth Mock
 date: '2020-11-16'
 image: 'cognito.jpg'
 tags: ['eng', '2020', 'aws', 'cdk', 'postman', 'cognito']
-gerUrl: https://martinmueller.dev/cdk-cognito
+gerUrl: https://martinmueller.dev/blog/cdk-cognito
 pruneLength: 50
 ---
 

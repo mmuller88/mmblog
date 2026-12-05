@@ -4,7 +4,7 @@ show: 'no'
 date: '2020-06-28'
 image: 'cdkpattern.png'
 tags: ['de', '2020', 'aws', 'lambda', 'cdk', 'github']
-engUrl: https://martinmueller.dev/cdk-solutions-constructs-eng
+engUrl: https://martinmueller.dev/blog/cdk-solutions-constructs-eng
 pruneLength: 50
 ---
 

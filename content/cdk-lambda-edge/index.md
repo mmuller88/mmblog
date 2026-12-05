@@ -4,7 +4,7 @@ show: 'no'
 date: '2022-02-06'
 image: 'title.png'
 tags: ['de', '2022', 'aws', 'cdk'] #nofeed
-engUrl: https://martinmueller.dev/cdk-lambda-edge-eng
+engUrl: https://martinmueller.dev/blog/cdk-lambda-edge-eng
 pruneLength: 50
 ---
 

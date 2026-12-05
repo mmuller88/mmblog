@@ -3,7 +3,7 @@ title: Optimised Fasting
 date: '2020-11-28'
 image: 'opt.jpg'
 tags: ['eng', '2020', 'optimised', 'water', 'fasting', 'ketosis']
-gerUrl: https://martinmueller.dev/optimised-fasting
+gerUrl: https://martinmueller.dev/blog/optimised-fasting
 pruneLength: 50
 ---
 

@@ -5,7 +5,7 @@ show: "no"
 # date: '2020-05-30'
 # image: 'joint.jpg'
 tags: [nofeed]
-engUrl: https://martinmueller.dev/projects
+engUrl: https://martinmueller.dev/blog/projects
 pruneLength: 50
 ---
 

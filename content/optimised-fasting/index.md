@@ -4,7 +4,7 @@ date: '2020-11-28'
 show: 'no'
 image: 'opt.jpg'
 tags: ['de', '2020', 'optimised', 'water', 'fasting', 'ketosis']
-engUrl: https://martinmueller.dev/optimised-fasting-eng
+engUrl: https://martinmueller.dev/blog/optimised-fasting-eng
 pruneLength: 50
 ---
 

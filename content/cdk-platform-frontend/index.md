@@ -4,7 +4,7 @@ show: 'no'
 date: '2020-09-06'
 image: 'frontend.png'
 tags: ['de', '2020', 'aws', 'react', 'cdk']
-engUrl: https://martinmueller.dev/cdk-platform-frontend-eng
+engUrl: https://martinmueller.dev/blog/cdk-platform-frontend-eng
 pruneLength: 50
 ---
 

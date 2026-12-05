@@ -9,7 +9,7 @@ pruneLength: 50
 audio: "audio.mp3"
 audioTiming: "audio-timing.json"
 pdf: "hallocasa-seo-strategy.pdf"
-gerUrl: https://martinmueller.dev/sistrix-mcp-hallocasa-seo-de
+gerUrl: https://martinmueller.dev/blog/sistrix-mcp-hallocasa-seo-de
 faq:
   - q: "What is the SISTRIX MCP?"
     a: "The SISTRIX MCP is an official Model Context Protocol server that lets AI assistants like Cursor query live SISTRIX SEO data — visibility index, keyword rankings, competitor overlap, backlinks, and more — directly in conversation instead of exporting dashboards manually."

@@ -4,7 +4,7 @@ show: 'no'
 date: '2021-02-23'
 image: 'pipeline.png'
 tags: ['de', '2021', 'projen', 'cdk', 'aws', 'appsync']
-engUrl: https://martinmueller.dev/cdk-appsync-eng
+engUrl: https://martinmueller.dev/blog/cdk-appsync-eng
 pruneLength: 50
 ---
 

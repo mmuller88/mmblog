@@ -3,7 +3,7 @@ title: Private S3 Assets with Cloudfront, Lambda@Edge and AWS CDK
 date: '2022-02-13'
 image: 'bucket.jpg'
 tags: ['de', '2022', 'kreuzwerker', 's3', 'cdk'] #nofeed
-gerUrl: https://martinmueller.dev/cdk-private-assets
+gerUrl: https://martinmueller.dev/blog/cdk-private-assets
 pruneLength: 50
 ---
 

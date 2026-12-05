@@ -3,7 +3,7 @@ title: AWS Cloudformation deploying with Lambda
 date: '2021-06-07'
 # image: 'version-prs.png'
 tags: ['eng', '2021', 'projen', 'cdk', 'aws'] #nofeed
-gerUrl: https://martinmueller.dev/aws-deploy-cfn-with-lambda
+gerUrl: https://martinmueller.dev/blog/aws-deploy-cfn-with-lambda
 pruneLength: 50
 ---
 

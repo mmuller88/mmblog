@@ -4,7 +4,7 @@ show: 'no'
 date: '2021-02-01'
 image: 'projen.png'
 tags: ['de', '2021', 'projen', 'docker']
-engUrl: https://martinmueller.dev/projen-eng
+engUrl: https://martinmueller.dev/blog/projen-eng
 pruneLength: 50
 ---
 

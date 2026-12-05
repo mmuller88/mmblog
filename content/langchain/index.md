@@ -4,7 +4,7 @@ show: "no"
 date: "2023-07-15"
 image: "index.png"  
 tags: ["de", "2023", "aws", "ai", "langchain", "nofeed"] #nofeed
-engUrl: https://martinmueller.dev/langchain-eng
+engUrl: https://martinmueller.dev/blog/langchain-eng
 pruneLength: 50
 ---
 

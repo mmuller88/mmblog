@@ -3,7 +3,7 @@ title: Scrum and GitHub
 date: '2021-02-11'
 image: 'git.jpg'
 tags: ['eng', '2021', 'github']
-gerUrl: https://martinmueller.dev/github-scrum
+gerUrl: https://martinmueller.dev/blog/github-scrum
 pruneLength: 50
 ---
 

@@ -4,7 +4,7 @@ description: How with OpenApi Specs create an Restic REST Server
 date: '2020-06-06'
 image: 'swagger.png'
 tags: ['eng', '2020', 'openapi', 'automate', 'github-actions', 'postman']
-gerUrl: https://martinmueller.dev/openapi-server
+gerUrl: https://martinmueller.dev/blog/openapi-server
 pruneLength: 50
 ---
 

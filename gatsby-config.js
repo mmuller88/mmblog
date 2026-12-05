@@ -27,7 +27,7 @@ module.exports = {
    repoId: "MDEwOlJlcG9zaXRvcnkxODc2MjcwNTg=",
    category: "Announcements",
    categoryId: "DIC_kwDOCy72Ms4C_Wft",
-   mapping: "pathname",
+   mapping: "specific",
   },
  },
  plugins: [
@@ -316,6 +316,11 @@ module.exports = {
      `/Alfresco-*`,
      `/ADF-App*`,
      `/start-script*`,
+     `/blog/alf-*`,
+     `/blog/alfresco-*`,
+     `/blog/Alfresco-*`,
+     `/blog/ADF-App*`,
+     `/blog/start-script*`,
     ],
     query: `
           {

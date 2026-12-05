@@ -4,7 +4,7 @@ show: "no"
 date: "2023-01-29"
 image: "index.png"
 tags: ["de", "2023", "ninox"] #"nofeed"
-engUrl: https://martinmueller.dev/ninox-mvp-eng
+engUrl: https://martinmueller.dev/blog/ninox-mvp-eng
 pruneLength: 50 #du
 ---
 

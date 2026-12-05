@@ -5,7 +5,7 @@ show: "no"
 date: '2020-03-01'
 image: 'robot.png'
 tags: ['eng', 'alfresco', 'ai', '2020', 'ecm', 'adf', 'prototype', 'aca', 'object']
-gerUrl: https://martinmueller.dev/ADF-App/
+gerUrl: https://martinmueller.dev/blog/ADF-App/
 pruneLength: 50
 ---
 

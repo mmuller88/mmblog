@@ -3,7 +3,7 @@ title: AWS CDK Let's build a Platform - Api Gateway
 date: '2020-09-13'
 image: 'api-gw.png'
 tags: ['eng', '2020', 'aws', 'react', 'cdk']
-gerUrl: https://martinmueller.dev/cdk-platform-api-gw
+gerUrl: https://martinmueller.dev/blog/cdk-platform-api-gw
 pruneLength: 50
 ---
 

@@ -4,7 +4,7 @@ description: AWS CDK example mit Swagger for Api Gateway
 date: '2020-04-05'
 image: 'swagger.png'
 tags: ['eng', '2020', 'aws', 'swagger', 'cdk', 'cfd', 'github', 'travis', 'postman']
-gerUrl: https://martinmueller.dev/cdk-swagger
+gerUrl: https://martinmueller.dev/blog/cdk-swagger
 pruneLength: 50
 ---
 

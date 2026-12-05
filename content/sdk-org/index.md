@@ -4,7 +4,7 @@ show: "no"
 date: "2022-05-11"
 # image: "title.png"
 tags: ["de", "2022", "aws", "sdk", "organizations"] #nofeed
-engUrl: https://martinmueller.dev/sdk-org-eng
+engUrl: https://martinmueller.dev/blog/sdk-org-eng
 pruneLength: 50
 ---
 

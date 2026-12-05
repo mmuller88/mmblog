@@ -4,7 +4,7 @@ show: 'no'
 date: '2021-02-11'
 image: 'git.jpg'
 tags: ['de', '2021', 'github']
-engUrl: https://martinmueller.dev/github-scrum-eng
+engUrl: https://martinmueller.dev/blog/github-scrum-eng
 pruneLength: 50
 ---
 

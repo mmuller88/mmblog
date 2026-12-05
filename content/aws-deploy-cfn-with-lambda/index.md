@@ -4,7 +4,7 @@ show: "yes"
 date: '2021-06-07'
 # image: 'version-prs.png'
 tags: ['de', '2021', 'projen', 'cdk', 'aws'] #nofeed
-engUrl: https://martinmueller.dev/aws-deploy-cfn-with-lambda-eng
+engUrl: https://martinmueller.dev/blog/aws-deploy-cfn-with-lambda-eng
 pruneLength: 50
 ---
 

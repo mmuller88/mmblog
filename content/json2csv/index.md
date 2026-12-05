@@ -4,7 +4,7 @@ show: 'no'
 date: '2022-01-01'
 image: 'dia.png'
 tags: ['de', '2022', 'lambda', 'aws', 'cdk', 'etl', 'nofeed']  #'nofeed'
-engUrl: https://martinmueller.dev/json2csv-eng
+engUrl: https://martinmueller.dev/blog/json2csv-eng
 pruneLength: 50
 ---
 

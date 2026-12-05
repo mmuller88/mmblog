@@ -4,7 +4,7 @@ description: "Folien zu The AI Factory That Never Sleeps — OpenClaw, Telegram,
 show: "no"
 date: "2026-10-13"
 tags: ["de", "2026", "serverless", "openclaw", "talks"]
-gerUrl: https://martinmueller.dev/serverlessdays-milano-2026-slides
+gerUrl: https://martinmueller.dev/blog/serverlessdays-milano-2026-slides
 pruneLength: 50
 ---
 

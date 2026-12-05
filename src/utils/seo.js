@@ -17,11 +17,12 @@ export const createSlug = (title) => {
  */
 export const isAlfrescoTechPath = (pathname = "") => {
  const path = String(pathname).toLowerCase()
+ const blog = path.startsWith("/blog/") ? path.slice("/blog".length) : path
  return (
-  path.startsWith("/alf-") ||
-  path.startsWith("/alfresco-") ||
-  path.startsWith("/adf-app") ||
-  path.startsWith("/start-script")
+  blog.startsWith("/alf-") ||
+  blog.startsWith("/alfresco-") ||
+  blog.startsWith("/adf-app") ||
+  blog.startsWith("/start-script")
  )
 }
 

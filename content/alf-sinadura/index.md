@@ -4,7 +4,7 @@ show: "no"
 date: '2020-08-14'
 image: 'sig.png'
 tags: ['de', '2020', 'addon', 'acs', 'alfresco', 'docker-compose']
-engUrl: https://martinmueller.dev/alf-sinadura-eng
+engUrl: https://martinmueller.dev/blog/alf-sinadura-eng
 pruneLength: 50
 ---
 # Gesponsort bei [PMGA Tech](www.pmga.tech)

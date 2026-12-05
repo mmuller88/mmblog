@@ -4,7 +4,7 @@ show: 'no'
 date: '2021-04-08'
 image: 'ddb-qs.jpg'
 tags: ['de', '2021', 'projen', 'cdk', 'quicksight', 'aws'] #nofeed
-engUrl: https://martinmueller.dev/cdk-ddb-quicksight-eng
+engUrl: https://martinmueller.dev/blog/cdk-ddb-quicksight-eng
 pruneLength: 50
 ---
 

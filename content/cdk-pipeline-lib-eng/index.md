@@ -3,7 +3,7 @@ title: AWS CDK - PipelineApp - A Library for Staging Pipelines
 date: '2020-10-24'
 image: 'staging.png'
 tags: ['eng', '2020', 'aws', 'cdk']
-gerUrl: https://martinmueller.dev/cdk-pipeline-lib
+gerUrl: https://martinmueller.dev/blog/cdk-pipeline-lib
 pruneLength: 50
 ---
 

@@ -5,7 +5,7 @@ show: "yes"
 date: "2026-11-16"
 image: "team-hanse.jpg"
 tags: ["de", "2026", "ki", "hackathon"]
-engUrl: https://martinmueller.dev/hanseatic-hackathon-2026
+engUrl: https://martinmueller.dev/blog/hanseatic-hackathon-2026
 pruneLength: 50
 ---
 

@@ -58,6 +58,9 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      - name: Blog URL tests
+        run: node --test scripts/blog-url.test.js
+
       - name: Install site deps
         if: steps.changes.outputs.site == 'true'
         run: npm ci
@@ -69,6 +72,14 @@ jobs:
       - name: Smoke
         if: steps.changes.outputs.site == 'true'
         run: npm run test:smoke
+
+      - name: Compose viewer request
+        if: steps.changes.outputs.site == 'true' || steps.changes.outputs.infra == 'true'
+        run: node scripts/compose-viewer-request.js
+
+      - name: Viewer function matches repo
+        if: steps.changes.outputs.site == 'true' || steps.changes.outputs.infra == 'true'
+        run: git diff --exit-code -- infra/lib/viewer-request.js infra/lib/blog-redirect-slugs.json
 
   deploy:
     if: github.event_name != 'pull_request' && github.actor != 'dependabot[bot]'
@@ -199,8 +210,28 @@ jobs:
         if: steps.run.outputs.site == 'true'
         run: npm run test:smoke
 
+      # Slugs come from content/, the function from the template. Compose
+      # before synth so a content-only push or a template-only edit cannot
+      # deploy a stale viewer function. Drift forces CDK even when the path
+      # filter did not mark infra.
+      - name: Compose viewer request
+        if: steps.run.outputs.site == 'true' || steps.run.outputs.infra == 'true'
+        run: node scripts/compose-viewer-request.js
+
+      - name: Viewer function drift
+        id: viewer
+        if: steps.run.outputs.site == 'true' || steps.run.outputs.infra == 'true'
+        run: |
+          set -euo pipefail
+          changed=false
+          if ! git diff --quiet -- infra/lib/viewer-request.js infra/lib/blog-redirect-slugs.json; then
+            changed=true
+            echo "composed viewer function differs from git; CDK will deploy it"
+          fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+
       - name: CDK synth
-        if: steps.run.outputs.infra == 'true'
+        if: steps.run.outputs.infra == 'true' || steps.viewer.outputs.changed == 'true'
         working-directory: infra
         run: npx cdk synth --quiet -c manageDns=true
 
@@ -212,7 +243,7 @@ jobs:
           aws-region: ${{ env.AWS_REGION }}
 
       - name: CDK deploy
-        if: steps.run.outputs.infra == 'true'
+        if: steps.run.outputs.infra == 'true' || steps.viewer.outputs.changed == 'true'
         working-directory: infra
         run: npx cdk deploy --require-approval never -c manageDns=true --outputs-file cdk-outputs.json
 

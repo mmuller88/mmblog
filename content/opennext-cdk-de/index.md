@@ -18,7 +18,7 @@ tags:
     "de",
     "2026",
   ]
-engUrl: https://martinmueller.dev/opennext-cdk
+engUrl: https://martinmueller.dev/blog/opennext-cdk
 pruneLength: 50
 ---
 

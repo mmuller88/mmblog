@@ -4,7 +4,7 @@ description: "Martin Müller auf AWS re:Invent in Las Vegas, 1.–2. Dez. 2026 �
 show: "yes"
 date: "2026-11-20"
 tags: ["de", "2026", "prowler", "aws", "security", "reinvent"]
-engUrl: https://martinmueller.dev/prowler-reinvent-2026
+engUrl: https://martinmueller.dev/blog/prowler-reinvent-2026
 pruneLength: 50
 ---
 

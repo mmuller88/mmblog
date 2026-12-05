@@ -42,7 +42,7 @@ gatsby-node.js     # Page creation, GraphQL schema
 
 ## Content Structure
 
-Posts live in `content/{slug}/index.md` with frontmatter:
+Posts live in `content/{slug}/index.md` with frontmatter. Public URL is **`/blog/{slug}/`** except legal/resume folders (`impressum`, `datenschutz`, `resume`, `resume-de`) which stay at `/{slug}/`. Old root post URLs 301 to `/blog/...` via CloudFront viewer function.
 
 ```yaml
 ---
@@ -89,7 +89,8 @@ Brand colors defined in `tailwind.config.js`:
 
 Posts are queried via `allMarkdownRemark`. Key fields:
 - `frontmatter`: title, date, tags, image, show, engUrl, gerUrl
-- `fields.slug`: URL path (auto-generated from folder name)
+- `fields.slug`: URL path (`/blog/{folder}/` or root for legal/resume)
+- `fields.contentFolder`: content directory name
 - `excerpt`, `html`: content
 
 ## Adding a New Post

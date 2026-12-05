@@ -4,7 +4,7 @@ show: "no"
 date: "2022-04-29"
 image: "title.png"
 tags: ["de", "2022", "builder"] #nofeed
-engUrl: https://martinmueller.dev/aws-builder-eng
+engUrl: https://martinmueller.dev/blog/aws-builder-eng
 pruneLength: 50 #du
 ---
 

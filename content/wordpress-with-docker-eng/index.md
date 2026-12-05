@@ -3,7 +3,7 @@ title: Wordpress with Docker
 date: '2021-07-03'
 image: 'docker-wordpress.png'
 tags: ['eng', '2021', 'github', 'docker', 'wordpress'] #nofeed
-gerUrl: https://martinmueller.dev/wordpress-with-docker
+gerUrl: https://martinmueller.dev/blog/wordpress-with-docker
 pruneLength: 50
 ---
 

@@ -4,7 +4,7 @@ show: 'no'
 date: '2021-07-03'
 image: 'docker-wordpress.png'
 tags: ['de', '2021', 'github', 'docker', 'wordpress'] #nofeed
-engUrl: https://martinmueller.dev/wordpress-with-docker-eng
+engUrl: https://martinmueller.dev/blog/wordpress-with-docker-eng
 pruneLength: 50
 ---
 

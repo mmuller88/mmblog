@@ -13,7 +13,7 @@ tags:
     "eng",
     "2026",
   ]
-gerUrl: https://martinmueller.dev/aws-esc-de
+gerUrl: https://martinmueller.dev/blog/aws-esc-de
 audio: "audio.mp3"
 audioTiming: "audio-timing.json"
 pruneLength: 50
