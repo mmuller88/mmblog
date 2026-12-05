@@ -20,6 +20,8 @@ re:Invent is not a single hall. AWS spreads keynotes, sessions, and expo floors 
 
 For a first-timer, the mental model is simple: pick what you owe your week to (for me, **booth hours**), then steal time for sessions between shifts.
 
+![Expo aisle at re:Invent — scale of the show floor](expo-aisle.jpg)
+
 ## Booth 1420: fans, walk-bys, and swag that actually helped
 
 Traffic fell into two buckets.
@@ -28,7 +30,7 @@ Traffic fell into two buckets.
 
 **Walk-by traffic.** The aisle is loud and fast. **Stickers** and **sleeping masks** were not gimmicks. They were a way to start a ten-second conversation that sometimes turned into a real tool evaluation.
 
-![Wide view of the Prowler booth at The Venetian](booth-venetian.jpg)
+![At the Prowler booth (AWS re:Invent shirt)](booth-venetian.jpg)
 
 The questions that came up again and again:
 
@@ -44,7 +46,9 @@ Less keynote theater, more shop floor. A lot of **honest competitive comparisons
 
 Open source mattered because **trust was already there** before the slide deck. The job at the booth was to connect that trust to a **clear next step**, not to re-sell fear.
 
-![At the Prowler booth, re:Invent 2026](booth-selfie.jpg)
+![At the Prowler booth with the Resolve AI team](booth-resolveai.jpg)
+
+![Gold jacket day at booth 1420](booth-selfie.jpg)
 
 ## How I paced the week
 

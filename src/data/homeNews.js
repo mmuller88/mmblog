@@ -2,8 +2,8 @@
 export const homeNewsItems = [
  {
   id: "reinvent-2026",
-  enabled: false,
-  thumbUrl: "/aws-reinvent-2026-first-time/booth-floor.jpg?v=1",
+  enabled: true,
+  thumbUrl: "/aws-reinvent-2026-first-time/booth-floor.jpg?v=3",
   video: {
    src: "/reinvent-2026/prowler-pitch.mp4?v=1",
    poster: "/reinvent-2026/prowler-pitch.jpg?v=1",

@@ -20,6 +20,8 @@ re:Invent ist kein einzelner Saal. AWS verteilt Keynotes, Sessions und Expo-Flä
 
 Als Einsteiger hilft ein einfaches Modell: Was ist die Pflicht dieser Woche? (für mich **Standzeiten**). Den Rest holst du zwischen den Schichten.
 
+![Expo-Gang auf der re:Invent — Größe der Messe](expo-aisle.jpg)
+
 ## Stand 1420: Fans, Vorbeilauf, Swag mit Funktion
 
 Der Traffic teilte sich in zwei Gruppen.
@@ -28,7 +30,7 @@ Der Traffic teilte sich in zwei Gruppen.
 
 **Vorbeilauf.** Der Gang ist laut und schnell. **Sticker** und **Schlafmasken** waren keine Gags, sondern der Einstieg in ein zehnsekündiges Gespräch, das manchmal zur echten Tool-Evaluierung wurde.
 
-![Weitwinkel am Prowler-Stand im Venetian](booth-venetian.jpg)
+![Am Prowler-Stand (AWS-re:Invent-Shirt)](booth-venetian.jpg)
 
 Wiederkehrende Fragen:
 
@@ -44,7 +46,9 @@ Weniger Keynote-Theater, mehr Shop Floor. Viel **ehrlicher Wettbewerbsvergleich*
 
 Open Source half, weil **Vertrauen schon da war**, bevor die Folie kam. Am Stand ging es darum, das mit einem **klaren nächsten Schritt** zu verbinden, nicht Angst zu verkaufen.
 
-![Am Prowler-Stand, re:Invent 2026](booth-selfie.jpg)
+![Am Prowler-Stand mit dem Resolve-AI-Team](booth-resolveai.jpg)
+
+![Gold-Jacket-Tag am Stand 1420](booth-selfie.jpg)
 
 ## Wie ich die Woche getaktet habe
 
