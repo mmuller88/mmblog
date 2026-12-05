@@ -2,8 +2,8 @@
 export const homeNewsItems = [
  {
   id: "reinvent-2026",
-  enabled: true,
-  thumbUrl: "/aws-reinvent-2026-first-time/booth-venetian.jpg?v=1",
+  enabled: false,
+  thumbUrl: "/aws-reinvent-2026-first-time/booth-floor.jpg?v=1",
   video: {
    src: "/reinvent-2026/prowler-pitch.mp4?v=1",
    poster: "/reinvent-2026/prowler-pitch.jpg?v=1",
@@ -13,7 +13,7 @@ export const homeNewsItems = [
    title: "My first AWS re:Invent — Prowler booth 1420",
    subtitle: "Two days at The Venetian expo hall",
    body:
-    "First-time re:Invent: fans, walk-by traffic, OSS trust, and what teams asked about prioritization, audits, and Prowler Cloud vs the CLI.",
+    "First-time re:Invent: fans, walk-by traffic, OSS trust, and how Prowler stacked up against other tools on people's shortlists.",
    summaryHint: "Tap to expand",
    slidesLabel: "Prowler.com",
    postLabel: "Read the recap",
@@ -29,7 +29,7 @@ export const homeNewsItems = [
    title: "Meine erste AWS re:Invent — Prowler-Stand 1420",
    subtitle: "Zwei Tage in den Venetian Expo-Hallen",
    body:
-    "Erstes Mal re:Invent: Fans, Vorbeilauf, OSS-Vertrauen — und die Fragen zu Priorisierung, Audits und Prowler Cloud vs. CLI.",
+    "Erstes Mal re:Invent: Fans, Vorbeilauf, OSS-Vertrauen — und wie Prowler in Tool-Vergleichen auf der Shortlist ankam.",
    summaryHint: "Aufklappen",
    slidesLabel: "Prowler.com",
    postLabel: "Zum Rückblick",

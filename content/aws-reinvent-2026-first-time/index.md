@@ -1,17 +1,18 @@
 ---
 title: "My first AWS re:Invent — two days on the Prowler booth"
 description: "First-time re:Invent in Las Vegas: one badge, many buildings, booth 1420 at The Venetian, and what I learned from Prowler fans and walk-by traffic."
-show: "yes"
+show: "no"
 date: "2026-12-05"
-image: "booth-venetian.jpg"
+image: "booth-floor.jpg"
 tags: ["eng", "2026", "aws", "reinvent", "prowler", "security"]
 gerUrl: https://martinmueller.dev/aws-reinvent-2026-first-time-de
 pruneLength: 50
+audio: "audio.mp3"
 ---
 
 This was my **first AWS re:Invent**. I flew home from Las Vegas with sore feet, a pile of notes, and the feeling that I had only seen a slice of the show on purpose. I spent **Tuesday and Wednesday** on the **[Prowler](https://prowler.com)** booth (**1420**) in **The Venetian** expo halls. The conference runs **Monday through Friday** across many Strip properties. I kept my trip short and put the stand first.
 
-![Prowler booth at AWS re:Invent, The Venetian](booth-venetian.jpg)
+![Prowler branding at booth 1420, AWS re:Invent](booth-floor.jpg)
 
 ## One conference, many buildings
 
@@ -23,27 +24,25 @@ For a first-timer, the mental model is simple: pick what you owe your week to (f
 
 Traffic fell into two buckets.
 
-**People who came for Prowler on purpose.** Many already knew the **open-source CLI** and the **Slack community**. Some had used Prowler for years. The tone was often "we know you, we like you" before anyone opened a laptop.
+**People who came for Prowler on purpose.** Many already knew the project from **[open source on GitHub](https://github.com/prowler-cloud/prowler)** and the **[Slack community](https://goto.prowler.com/slack)**. Some had used Prowler for years. The tone was often "we know you, we like you" before anyone opened a laptop.
 
-**Walk-by traffic.** The aisle is loud and fast. **Stickers** and **sleeping masks** were not gimmicks. They were a way to start a ten-second conversation that sometimes turned into a real posture discussion.
+**Walk-by traffic.** The aisle is loud and fast. **Stickers** and **sleeping masks** were not gimmicks. They were a way to start a ten-second conversation that sometimes turned into a real tool evaluation.
 
-![On the expo floor at the Prowler booth](booth-floor.jpg)
+![Wide view of the Prowler booth at The Venetian](booth-venetian.jpg)
 
 The questions that came up again and again:
 
-- How do we **prioritize** when everything is red?
-- How do we get **evidence** for audits without another spreadsheet war?
-- What is **open source** vs **Prowler Cloud** (and [Prowler Hub](https://hub.prowler.com) for extending checks)?
+- How does **Prowler compare** to the other cloud security / CSPM tools you are already evaluating?
+- **Multi-cloud and coverage:** AWS-only point products vs. one engine across clouds and SaaS.
+- What is **open source and the CLI** vs **Prowler Cloud** (and [Prowler Hub](https://hub.prowler.com) for extending checks)?
 
 On the product side, **[Prowler Cloud](https://prowler.com/prowler-cloud/)** matches what we heard at the booth: **find every risk, fix the few that matter first**. Read-only connect, the same engine as the CLI, **ThreatScore**, attack paths, **Lighthouse AI**, and **MCP** for teams that want managed multi-cloud posture without giving up inspectable checks.
 
 ## Conversations I will remember
 
-Less keynote theater, more shop floor.
+Less keynote theater, more shop floor. A lot of **honest competitive comparisons**: what competitors do well, where teams felt gaps, and whether an **OSS-backed** stack changed the conversation.
 
-Builders wanted to **run scans themselves** (CI/CD, developers self-serving checks) while security still needs **overview and sign-off**. Security folks wanted **scale**: too many accounts, too many frameworks, too little time.
-
-Open source mattered because **trust was already there**. The job at the booth was to connect that trust to **what to do next quarter**, not to re-sell fear.
+Open source mattered because **trust was already there** before the slide deck. The job at the booth was to connect that trust to a **clear next step**, not to re-sell fear.
 
 ![At the Prowler booth, re:Invent 2026](booth-selfie.jpg)
 
@@ -55,13 +54,15 @@ I was on stand **two days**, not the full week. Evenings were for decompressing,
 
 ## Takeaways
 
-1. **Security shows up in almost every IT role**, but many orgs still concentrate execution in a dedicated security team. Good tools bridge that gap.
-2. **Community open source** opens the door. Implementation (where checks live in CI, how you prioritize, how you prove compliance) is the longer conversation.
+1. **Evaluations are comparative.** People rarely show up without a shortlist. Open source and community credibility are part of that scorecard.
+2. **Community open source** opens the door: [GitHub](https://github.com/prowler-cloud/prowler) and [Slack](https://goto.prowler.com/slack) showed up in origin stories, not just marketing.
 3. **Human hooks beat slides** for cold traffic. One honest question beats a mountain of swag with no follow-up.
 
 ## Links
 
-- Pre-event note (still useful for context): [Meet me at the Prowler booth](/prowler-reinvent-2026/)
+- Pre-event note: [Meet me at the Prowler booth](/prowler-reinvent-2026/)
+- **Prowler open source:** [github.com/prowler-cloud/prowler](https://github.com/prowler-cloud/prowler)
+- **Community Slack:** [goto.prowler.com/slack](https://goto.prowler.com/slack)
 - **Prowler Cloud** (free to start): [prowler.com/prowler-cloud](https://prowler.com/prowler-cloud/?utm_source=martinmueller&utm_medium=blog)
 - **Contact:** [martinmueller.dev/contact](https://martinmueller.dev/contact)
 
