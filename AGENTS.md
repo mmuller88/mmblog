@@ -153,6 +153,12 @@ After deploy: `CALENDLY_PAT=… CALENDLY_WEBHOOK_SIGNING_KEY=… ./scripts/setup
 - Likes: DynamoDB via `GET|POST /api/likes`
 - DNS: Route53 zone already in this account. First deploy uses `manageDns=false`. Cutover: delete Netlify apex/www records, `cdk deploy -c manageDns=true`
 
+## SEO scorecard (GSC → CloudWatch)
+
+- Lambda `infra/lambda/seo-scorecard.ts`, daily **06:15 UTC** → SES `SEO_EMAIL` + namespace `Mmblog/Seo`
+- CloudWatch dashboard **`MmblogSeo`**: DACH keyword scorecard (DE, 28d) + **top 10 `/blog/*` posts** (global GSC: 7d / 28d / 365d clicks + impressions)
+- Keywords: `infra/lambda/seo-keywords.ts`; tests: `npm run test:seo-report` (in `infra/`)
+
 **First-time (laptop):**
 
 ```bash
