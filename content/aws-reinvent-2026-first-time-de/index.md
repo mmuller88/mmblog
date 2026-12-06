@@ -1,7 +1,7 @@
 ---
 title: "Meine erste AWS re:Invent — zwei Tage am Prowler-Stand"
 description: "Erstes Mal re:Invent in Las Vegas: ein Badge, viele Gebäude, Stand 1420 im Venetian — und was ich von Prowler-Fans und Vorbeiläufern mitnehme."
-show: "no"
+show: "yes"
 date: "2026-12-05"
 image: "booth-floor.jpg"
 tags: ["de", "2026", "aws", "reinvent", "prowler", "security"]

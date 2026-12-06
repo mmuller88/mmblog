@@ -1,7 +1,7 @@
 ---
 title: "My first AWS re:Invent — two days on the Prowler booth"
 description: "First-time re:Invent in Las Vegas: one badge, many buildings, booth 1420 at The Venetian, and what I learned from Prowler fans and walk-by traffic."
-show: "no"
+show: "yes"
 date: "2026-12-05"
 image: "booth-floor.jpg"
 tags: ["eng", "2026", "aws", "reinvent", "prowler", "security"]
