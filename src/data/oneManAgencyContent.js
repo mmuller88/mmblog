@@ -166,6 +166,8 @@ export const oneManAgencyContent = {
      body:
       "Platform for HDI brokers: invite a firm, run a security questionnaire, connect AWS, Azure, GCP, and Microsoft 365 read-only, and score the risk for underwriting.",
      stack: ["Questionnaires", "Four-cloud scan", "Underwriting score"],
+     href: "https://www.hdi.global/insurance/business-infrastructure/cyber/cyquins/",
+     linkLabel: "hdi.global — Cyquins",
      video: {
       src: "/one-man-agency/cyquins-pitch.mp4?v=1",
       poster: "/one-man-agency/cyquins-pitch.jpg",
@@ -484,6 +486,8 @@ export const oneManAgencyContent = {
      body:
       "Plattform für HDI-Broker: Firma einladen, Security-Fragebogen, read-only Anbindung von AWS, Azure, GCP und Microsoft 365, Risiko-Score fürs Underwriting.",
      stack: ["Fragebögen", "Vier-Cloud-Scan", "Underwriting-Score"],
+     href: "https://www.hdi.global/insurance/business-infrastructure/cyber/cyquins/",
+     linkLabel: "hdi.global — Cyquins",
      video: {
       src: "/one-man-agency/cyquins-pitch.mp4?v=1",
       poster: "/one-man-agency/cyquins-pitch.jpg",
