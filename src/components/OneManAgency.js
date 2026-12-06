@@ -320,16 +320,16 @@ const OneManAgency = ({ content, location }) => {
           <p className="mb-4 flex-grow text-base leading-relaxed text-gray-700 dark:text-gray-300">
            {item.body}
           </p>
-          <ul className="m-0 mb-4 flex list-none flex-wrap gap-2 p-0">
+          <div className="agency-stack-chips">
            {item.stack.map((chip) => (
-            <li
+            <span
              key={chip}
-             className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-200"
+             className="agency-stack-chip rounded-full bg-blue-50 text-slate-700 dark:bg-slate-800 dark:text-slate-200"
             >
              {chip}
-            </li>
+            </span>
            ))}
-          </ul>
+          </div>
           {item.href ? (
            <p className="mb-0">
             <a

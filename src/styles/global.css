@@ -72,3 +72,22 @@ html.dark .tags a {
   border-color: #334155;
   color: #e5e7eb;
 }
+
+/* Unlayered: layout.css ul/li margins beat @layer utilities — agency stack chips */
+.agency-stack-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+.agency-stack-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  font-weight: 500;
+}
