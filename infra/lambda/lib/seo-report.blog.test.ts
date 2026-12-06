@@ -68,4 +68,42 @@ describe("measureRows blog path fallback", () => {
     )
     assert.equal(rows[0]?.clicks, 4)
   })
+
+  it("matches legacy root URL when scorecard path has /blog/", () => {
+    const rows = measureRows(
+      [{ tag: "p2", keyword: "opennext", path: "/blog/opennext-cdk-de/" }],
+      [
+        {
+          page: "https://martinmueller.dev/opennext-cdk-de/",
+          query: "opennext",
+          clicks: 3,
+          impressions: 30,
+        },
+      ]
+    )
+    assert.equal(rows[0]?.clicks, 3)
+    assert.equal(rows[0]?.impressions, 30)
+  })
+
+  it("sums canonical and legacy during migration", () => {
+    const rows = measureRows(
+      [{ tag: "p2", keyword: "opennext", path: "/blog/opennext-cdk-de/" }],
+      [
+        {
+          page: "https://martinmueller.dev/blog/opennext-cdk-de/",
+          query: "opennext",
+          clicks: 2,
+          impressions: 20,
+        },
+        {
+          page: "https://martinmueller.dev/opennext-cdk-de/",
+          query: "opennext",
+          clicks: 1,
+          impressions: 10,
+        },
+      ]
+    )
+    assert.equal(rows[0]?.clicks, 3)
+    assert.equal(rows[0]?.impressions, 30)
+  })
 })

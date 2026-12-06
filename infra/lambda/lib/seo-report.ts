@@ -92,7 +92,11 @@ const hitKey = (path: string, query: string): string =>
 
 const pathsForScorecard = (path: string): string[] => {
   if (path === "/") return [path]
-  if (path.startsWith("/blog/")) return [path, path.slice("/blog".length)]
+  if (path.startsWith("/blog/")) {
+    const legacy = path.slice("/blog".length)
+    if (legacy.length > 1) return [path, legacy]
+    return [path]
+  }
   return [path, `/blog${path}`]
 }
 
