@@ -15,6 +15,21 @@ const ROOT = path.join(__dirname, "..")
 const CONTENT = path.join(ROOT, "content")
 const HASH_NAME = "audio.hash"
 
+function providerFor(fm) {
+  const name = (fm && fm.audioProvider) || "google"
+  if (name === "google") return require("./tts/google")
+  if (name === "elevenlabs") return require("./tts/elevenlabs")
+  throw new Error(`unknown audioProvider: ${name}`)
+}
+
+function postProvider(postDir) {
+  const indexMd = path.join(postDir, "index.md")
+  if (!fs.existsSync(indexMd)) return null
+  const fm = matter(fs.readFileSync(indexMd, "utf8")).data
+  if (!fm.audio || fm.audio !== "audio.mp3") return null
+  return providerFor(fm)
+}
+
 function listPostDirs() {
   if (!fs.existsSync(CONTENT)) return []
   return fs
@@ -115,25 +130,30 @@ async function main() {
   const bucket = process.env.AUDIO_CACHE_BUCKET
   const cache = bucket ? createS3Cache(bucket) : null
 
-  if (!cache && !provider.isConfigured()) {
-    console.warn(
-      "[generate-audio] Skip: set GOOGLE_TTS_CREDENTIALS (base64 SA JSON) or GOOGLE_APPLICATION_CREDENTIALS"
-    )
-    process.exit(0)
-  }
-
   const dirs = targets.length
     ? targets.map((t) => path.resolve(ROOT, t))
     : listPostDirs()
 
-  let generated = 0
-  let hits = 0
+  const jobs = []
   for (const dir of dirs) {
     if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) {
       console.warn(`[generate-audio] not a directory: ${dir}`)
       continue
     }
-    const r = await processPost(dir, { provider, cache, force })
+    jobs.push({ dir, provider: postProvider(dir) || provider })
+  }
+
+  if (!cache && jobs.length && jobs.every((job) => !job.provider.isConfigured())) {
+    console.warn(
+      "[generate-audio] Skip: no TTS credentials and no AUDIO_CACHE_BUCKET"
+    )
+    process.exit(0)
+  }
+
+  let generated = 0
+  let hits = 0
+  for (const { dir, provider: postTts } of jobs) {
+    const r = await processPost(dir, { provider: postTts, cache, force })
     if (r.ok && r.cached) hits += 1
     else if (r.ok) generated += 1
   }
@@ -148,4 +168,4 @@ if (require.main === module) {
   })
 }
 
-module.exports = { processPost }
+module.exports = { processPost, providerFor }

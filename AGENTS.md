@@ -56,10 +56,11 @@ gerUrl: /path         # optional: link to German version
 showContact: "no"     # optional: hide contact form
 pruneLength: 50       # optional: excerpt length
 audio: "audio.mp3"    # optional: show player; MP3 generated in CI (gitignored)
+audioProvider: elevenlabs # optional: cloned voice; default is Google Neural2
 ---
 ```
 
-**Audio:** `audio: "audio.mp3"` + GH secret `GOOGLE_TTS_CREDENTIALS` (base64 service account JSON) or `GOOGLE_APPLICATION_CREDENTIALS`. Voices: `en-US-Neural2-D` (eng), `de-DE-Neural2-B` (de). Hash is provider + voice + paragraphs + pipeline version (`scripts/audio-cache.js`). CI reads stack output `AudioCacheBucketName` into `AUDIO_CACHE_BUCKET` and reuses `s3://<bucket>/<folder>/<hash>/`. A hit needs no TTS creds. `--force` regenerates. Local: `AUDIO_CACHE_BUCKET=…` plus SSO credentials. `npm run test:audio`.
+**Audio:** `audio: "audio.mp3"`. Default voices: `en-US-Neural2-D` (eng), `de-DE-Neural2-B` (de), via `GOOGLE_TTS_CREDENTIALS` or `GOOGLE_APPLICATION_CREDENTIALS`. `audioProvider: elevenlabs` uses the cloned voice in `scripts/tts/elevenlabs.js` (Eleven v4). Auth: `ELEVENLABS_API_KEY` or a logged-in `elevenlabs` CLI. Hash is provider + voice + paragraphs + pipeline version (`scripts/audio-cache.js`). CI reads stack output `AudioCacheBucketName` into `AUDIO_CACHE_BUCKET` and reuses `s3://<bucket>/<folder>/<hash>/`. A hit needs no TTS creds. `--force` regenerates. Local: `AUDIO_CACHE_BUCKET=…` plus SSO credentials. `npm run test:audio`.
 
 **Key tags:**
 - `eng` - English posts (included in /rss.xml)

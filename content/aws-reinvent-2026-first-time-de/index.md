@@ -8,6 +8,8 @@ tags: ["de", "2026", "aws", "reinvent", "prowler", "security"]
 engUrl: https://martinmueller.dev/blog/aws-reinvent-2026-first-time
 pruneLength: 50
 audio: "audio.mp3"
+audioTiming: "audio-timing.json"
+audioProvider: elevenlabs
 ---
 
 **Erstes Mal AWS re:Invent.** Ich bin aus Las Vegas mit müden Füßen, vielen Notizen und dem Gefühl zurückgekommen, bewusst nur einen Ausschnitt der Messe gesehen zu haben. **Dienstag und Mittwoch** war ich am **[Prowler](https://prowler.com)**-Stand **1420** in den **Expo-Hallen des Venetian**. Die Konferenz läuft **Montag bis Freitag** über viele Hotels an der Strip. Ich habe die Reise kurz gehalten und den Stand in den Mittelpunkt gestellt.

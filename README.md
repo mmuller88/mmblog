@@ -6,6 +6,8 @@ Posts opt in with frontmatter `audio: "audio.mp3"`. CI runs `npm run generate-au
 
 Audio is generated once per content hash (provider, voice, paragraphs, pipeline version) and reused. CI stores objects in the `AudioCache` S3 bucket (`AUDIO_CACHE_BUCKET`, stack output `AudioCacheBucketName`) at `<folder>/<hash>/`. A hit needs no TTS credentials. A miss without credentials skips that post. Without `AUDIO_CACHE_BUCKET`, generation stays local. `--force` regenerates and overwrites the cache entry. Old hashes are kept, so a revert is a hit.
 
+`audioProvider: elevenlabs` narrates that post with the cloned voice (Eleven v4). Other posts stay on Google. A cache hit needs no ElevenLabs key. A miss needs `ELEVENLABS_API_KEY` or a logged-in `elevenlabs` CLI.
+
 ### Create GCP project and enable TTS
 
 1. Create project (use a **globally unique** project id, e.g. `mmblog` or `mmblog-audio`):
