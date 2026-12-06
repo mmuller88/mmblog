@@ -364,18 +364,42 @@ export class MmblogStack extends Stack {
   }
 
   private seoDashboard(): void {
-    const search = (metricName: string): cloudwatch.MathExpression =>
+    const keywordSearch = (metricName: string): cloudwatch.MathExpression =>
       new cloudwatch.MathExpression({
         expression: `SEARCH('{Mmblog/Seo,Keyword} MetricName="${metricName}"', 'Average', 86400)`,
         label: "${PROP('Dim.Keyword')}",
         period: Duration.days(1),
       })
-    const graph = (title: string, metricName: string): cloudwatch.GraphWidget =>
+    const keywordGraph = (
+      title: string,
+      metricName: string
+    ): cloudwatch.GraphWidget =>
       new cloudwatch.GraphWidget({
         title,
         width: 24,
         height: 6,
-        left: [search(metricName)],
+        left: [keywordSearch(metricName)],
+      })
+
+    const blogSearch = (
+      metricName: string,
+      window: string
+    ): cloudwatch.MathExpression =>
+      new cloudwatch.MathExpression({
+        expression: `SEARCH('{Mmblog/Seo,Page,Window} MetricName="${metricName}" Window="${window}"', 'Maximum', 86400)`,
+        label: "${PROP('Dim.Page')}",
+        period: Duration.days(1),
+      })
+    const blogGraph = (
+      title: string,
+      metricName: string,
+      window: string
+    ): cloudwatch.GraphWidget =>
+      new cloudwatch.GraphWidget({
+        title,
+        width: 24,
+        height: 6,
+        left: [blogSearch(metricName, window)],
       })
 
     const dashboard = new cloudwatch.Dashboard(this, "SeoDashboard", {
@@ -386,13 +410,25 @@ export class MmblogStack extends Stack {
     dashboard.addWidgets(
       new cloudwatch.TextWidget({
         markdown:
-          "GSC ist 28 Tage, Land Deutschland, und hinkt etwa drei Tage hinterher.",
+          "Scorecard: GSC 28d, DE. Blog-Top-10: global GSC, nur /blog/*, Fenster 7d / 28d / 365d. GSC hinkt ~3 Tage.",
         width: 24,
         height: 2,
       })
     )
-    dashboard.addWidgets(graph("Impressions (28d, DE)", "Impressions"))
-    dashboard.addWidgets(graph("Clicks (28d, DE)", "Clicks"))
+    dashboard.addWidgets(keywordGraph("Scorecard impressions (28d, DE)", "Impressions"))
+    dashboard.addWidgets(keywordGraph("Scorecard clicks (28d, DE)", "Clicks"))
+    for (const window of ["7d", "28d", "365d"] as const) {
+      dashboard.addWidgets(
+        blogGraph(`Blog clicks top 10 (${window}, global)`, "BlogClicks", window)
+      )
+      dashboard.addWidgets(
+        blogGraph(
+          `Blog impressions top 10 (${window}, global)`,
+          "BlogImpressions",
+          window
+        )
+      )
+    }
   }
 
   private grantSeoMetrics(fn: NodejsFunction): void {

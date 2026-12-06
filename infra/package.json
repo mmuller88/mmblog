@@ -7,7 +7,8 @@
     "synth": "cdk synth",
     "deploy": "cdk deploy --require-approval never",
     "diff": "cdk diff",
-    "test:health": "tsx lambda/run-health.ts"
+    "test:health": "tsx lambda/run-health.ts",
+    "test:seo-report": "node --import tsx --test lambda/lib/seo-report.blog.test.ts"
   },
   "dependencies": {
     "@aws-sdk/client-cloudwatch": "^3.1178.0",
