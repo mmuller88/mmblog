@@ -5,6 +5,7 @@
   "version": "0.1.0",
   "author": "Martin Mueller <office@martinmueller.dev>",
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1185.0",
     "@giscus/react": "^3.1.0",
     "@google-cloud/text-to-speech": "^7.2.0",
     "gatsby": "^5.13.1",
@@ -59,6 +60,7 @@
     "test": "echo \"Write tests! -> https://gatsby.dev/unit-testing\"",
     "test:smoke": "node scripts/smoke-build.js",
     "test:blog-url": "node --test scripts/blog-url.test.js",
+    "test:audio": "node --test scripts/audio-cache.test.js",
     "video:aws": "npm --prefix misc/videos/aws-promo run render",
     "video:vibe": "npm --prefix misc/videos/vibe-promo run render",
     "video:security": "npm --prefix misc/videos/security-promo run render",

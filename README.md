@@ -2,7 +2,9 @@
 
 ## Blog audio (Google Cloud TTS)
 
-Posts opt in with frontmatter `audio: "audio.mp3"`. CI runs `npm run generate-audio` before `gatsby build`; `audio.mp3` is gitignored and produced on the build machine.
+Posts opt in with frontmatter `audio: "audio.mp3"`. CI runs `npm run generate-audio` before `gatsby build`. `audio.mp3`, `audio-timing.json`, and `audio.hash` are gitignored.
+
+Audio is generated once per content hash (provider, voice, paragraphs, pipeline version) and reused. CI stores objects in the `AudioCache` S3 bucket (`AUDIO_CACHE_BUCKET`, stack output `AudioCacheBucketName`) at `<folder>/<hash>/`. A hit needs no TTS credentials. A miss without credentials skips that post. Without `AUDIO_CACHE_BUCKET`, generation stays local. `--force` regenerates and overwrites the cache entry. Old hashes are kept, so a revert is a hit.
 
 ### Create GCP project and enable TTS
 
@@ -44,7 +46,8 @@ Build already runs `generate-audio` via `npm run build` ([netlify.toml](netlify.
 ### Local
 
 - With credentials: set `GOOGLE_TTS_CREDENTIALS` or point `GOOGLE_APPLICATION_CREDENTIALS` at a JSON key file, then `npm run generate-audio` or `npm run generate-audio -- content/some-post --force`.
-- Without credentials: `generate-audio` skips; `gatsby build` still works, but the player only appears after MP3s exist.
+- Use the S3 cache: `AUDIO_CACHE_BUCKET=<AudioCacheBucketName> npm run generate-audio` with AWS credentials (SSO or `aws_access_keys.sh`). Region defaults to `us-east-1`.
+- Without credentials and without `AUDIO_CACHE_BUCKET`: `generate-audio` skips; `gatsby build` still works, but the player only appears after MP3s exist.
 
 Voices: English `en-US-Neural2-D`, German `de-DE-Neural2-B` (when post tags include `de`).
 

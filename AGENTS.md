@@ -8,8 +8,8 @@ Personal tech blog by Martin Mueller. Gatsby 5 + React 18 + Tailwind CSS. Hosted
 
 ```bash
 npm run dev             # local dev server (localhost:8000)
-npm run build           # generate-audio (skip if no GCP creds) + gatsby build
-npm run generate-audio  # Google Cloud TTS → content/**/audio.mp3 (opt-in posts)
+npm run build           # generate-audio (S3 cache, else skip without GCP creds) + gatsby build
+npm run generate-audio  # Google TTS → content/**/audio.mp3; S3 cache if AUDIO_CACHE_BUCKET set
 npm run serve           # serve production build
 npm run format          # prettier formatting
 npm run typecheck       # infra tsc (also pre-commit + pre-push)
@@ -59,7 +59,7 @@ audio: "audio.mp3"    # optional: show player; MP3 generated in CI (gitignored)
 ---
 ```
 
-**Audio:** `audio: "audio.mp3"` + GH secret `GOOGLE_TTS_CREDENTIALS` (base64 service account JSON) or `GOOGLE_APPLICATION_CREDENTIALS`. Voices: `en-US-Neural2-D` (eng), `de-DE-Neural2-B` (de). `npm run generate-audio -- --force` to regenerate.
+**Audio:** `audio: "audio.mp3"` + GH secret `GOOGLE_TTS_CREDENTIALS` (base64 service account JSON) or `GOOGLE_APPLICATION_CREDENTIALS`. Voices: `en-US-Neural2-D` (eng), `de-DE-Neural2-B` (de). Hash is provider + voice + paragraphs + pipeline version (`scripts/audio-cache.js`). CI reads stack output `AudioCacheBucketName` into `AUDIO_CACHE_BUCKET` and reuses `s3://<bucket>/<folder>/<hash>/`. A hit needs no TTS creds. `--force` regenerates. Local: `AUDIO_CACHE_BUCKET=…` plus SSO credentials. `npm run test:audio`.
 
 **Key tags:**
 - `eng` - English posts (included in /rss.xml)

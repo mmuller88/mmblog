@@ -83,6 +83,16 @@ export class MmblogStack extends Stack {
       autoDeleteObjects: false,
     })
 
+    // Content-hashed MP3s. Old hashes stay so a revert is a cache hit.
+    const audioCacheBucket = new s3.Bucket(this, "AudioCache", {
+      blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
+      encryption: s3.BucketEncryption.S3_MANAGED,
+      enforceSSL: true,
+      objectOwnership: s3.ObjectOwnership.BUCKET_OWNER_ENFORCED,
+      removalPolicy: RemovalPolicy.RETAIN,
+      autoDeleteObjects: false,
+    })
+
     const likesTable = new dynamodb.Table(this, "Likes", {
       partitionKey: { name: "slug", type: dynamodb.AttributeType.STRING },
       billingMode: dynamodb.BillingMode.PAY_PER_REQUEST,
@@ -282,6 +292,8 @@ export class MmblogStack extends Stack {
     })
 
     siteBucket.grantReadWrite(deployRole)
+    audioCacheBucket.grantRead(deployRole)
+    audioCacheBucket.grantPut(deployRole)
     deployRole.addToPolicy(
       new iam.PolicyStatement({
         actions: ["cloudfront:CreateInvalidation"],
@@ -317,6 +329,9 @@ export class MmblogStack extends Stack {
     )
 
     new CfnOutput(this, "BucketName", { value: siteBucket.bucketName })
+    new CfnOutput(this, "AudioCacheBucketName", {
+      value: audioCacheBucket.bucketName,
+    })
     new CfnOutput(this, "DistributionId", {
       value: distribution.distributionId,
     })
@@ -493,6 +508,11 @@ export class MmblogStack extends Stack {
     for (const id of DEPLOY_ROLE_IAM5_ACKS) {
       Validations.of(deployRole).acknowledge({ id, reason: deployRoleReason })
     }
+    Validations.of(deployRole).acknowledge({
+      id: "AwsSolutions-IAM5[Resource::<AudioCache05BDCF99.Arn>/*]",
+      reason:
+        "GitHub OIDC deploy reads and writes hashed blog audio; objects are not deleted",
+    })
 
     const dnsCutoverReason =
       "deleteExisting replaces legacy Netlify apex/www during DNS cutover"

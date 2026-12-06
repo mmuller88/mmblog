@@ -65,6 +65,10 @@ jobs:
         if: steps.changes.outputs.site == 'true'
         run: npm ci
 
+      - name: Audio cache tests
+        if: steps.changes.outputs.site == 'true'
+        run: npm run test:audio
+
       - name: Build site
         if: steps.changes.outputs.site == 'true'
         run: npm run build
@@ -200,11 +204,32 @@ jobs:
         if: steps.run.outputs.site == 'true'
         run: npm ci
 
+      - name: Configure AWS credentials
+        if: steps.run.outputs.aws == 'true'
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Audio cache bucket
+        id: audio-cache
+        if: steps.run.outputs.site == 'true'
+        run: |
+          set -euo pipefail
+          bucket=$(aws cloudformation describe-stacks --stack-name MmblogStack \
+            --query "Stacks[0].Outputs[?OutputKey=='AudioCacheBucketName'].OutputValue" --output text)
+          if [ "$bucket" = "None" ] || [ "$bucket" = "null" ]; then
+            bucket=""
+          fi
+          echo "bucket=$bucket" >> "$GITHUB_OUTPUT"
+          echo "audio cache bucket=${bucket:-none}"
+
       - name: Build site
         if: steps.run.outputs.site == 'true'
         run: npm run build
         env:
           GOOGLE_TTS_CREDENTIALS: ${{ secrets.GOOGLE_TTS_CREDENTIALS }}
+          AUDIO_CACHE_BUCKET: ${{ steps.audio-cache.outputs.bucket }}
 
       - name: Smoke
         if: steps.run.outputs.site == 'true'
@@ -234,13 +259,6 @@ jobs:
         if: steps.run.outputs.infra == 'true' || steps.viewer.outputs.changed == 'true'
         working-directory: infra
         run: npx cdk synth --quiet -c manageDns=true
-
-      - name: Configure AWS credentials
-        if: steps.run.outputs.aws == 'true'
-        uses: aws-actions/configure-aws-credentials@v6
-        with:
-          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
-          aws-region: ${{ env.AWS_REGION }}
 
       - name: CDK deploy
         if: steps.run.outputs.infra == 'true' || steps.viewer.outputs.changed == 'true'
