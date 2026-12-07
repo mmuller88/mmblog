@@ -108,7 +108,14 @@ async function processPost(postDir, { provider, cache, force }) {
   console.log(
     `[generate-audio] ${folder} — ${paragraphs.length} paragraphs, ${voice.name || voice}`
   )
-  const { mp3, timing } = await provider.synthesize(paragraphs, voice)
+  const synthOpts =
+    provider.id === "elevenlabs"
+      ? {
+          partialFile: path.join(postDir, "audio.elevenlabs-partial.json"),
+          contentHash: hash,
+        }
+      : {}
+  const { mp3, timing } = await provider.synthesize(paragraphs, voice, synthOpts)
   if (cache) await cache.put(folder, hash, { mp3, timing })
   writeAudio(postDir, hash, mp3, timing)
 
@@ -152,13 +159,22 @@ async function main() {
 
   let generated = 0
   let hits = 0
+  let failed = 0
   for (const { dir, provider: postTts } of jobs) {
-    const r = await processPost(dir, { provider: postTts, cache, force })
-    if (r.ok && r.cached) hits += 1
-    else if (r.ok) generated += 1
+    try {
+      const r = await processPost(dir, { provider: postTts, cache, force })
+      if (r.ok && r.cached) hits += 1
+      else if (r.ok) generated += 1
+    } catch (err) {
+      failed += 1
+      console.error(`[generate-audio] failed: ${path.relative(ROOT, dir)}`, err.message || err)
+    }
   }
 
-  console.log(`[generate-audio] done, generated: ${generated}, cache hits: ${hits}`)
+  console.log(
+    `[generate-audio] done, generated: ${generated}, cache hits: ${hits}, failed: ${failed}`
+  )
+  if (failed) process.exit(1)
 }
 
 if (require.main === module) {

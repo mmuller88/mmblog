@@ -62,6 +62,7 @@ public
 **/audio.mp3
 **/audio-timing.json
 **/audio.hash
+**/audio.elevenlabs-partial.json
 
 # Mac files
 .DS_Store

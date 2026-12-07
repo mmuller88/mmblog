@@ -9,7 +9,9 @@ Personal tech blog by Martin Mueller. Gatsby 5 + React 18 + Tailwind CSS. Hosted
 ```bash
 npm run dev             # local dev server (localhost:8000)
 npm run build           # generate-audio (S3 cache, else skip without GCP creds) + gatsby build
-npm run generate-audio  # Google TTS → content/**/audio.mp3; S3 cache if AUDIO_CACHE_BUCKET set
+npm run generate-audio  # all posts with audio: — Google unless audioProvider: elevenlabs
+npm run generate-audio:elevenlabs-priority  # local: SEO top posts only (ElevenLabs)
+# npm run generate-audio -- content/openclaw-eng  # single folder
 npm run serve           # serve production build
 npm run format          # prettier formatting
 npm run typecheck       # infra tsc (also pre-commit + pre-push)
@@ -60,7 +62,7 @@ audioProvider: elevenlabs # optional: cloned voice; default is Google Neural2
 ---
 ```
 
-**Audio:** `audio: "audio.mp3"`. Default voices: `en-US-Neural2-D` (eng), `de-DE-Neural2-B` (de), via `GOOGLE_TTS_CREDENTIALS` or `GOOGLE_APPLICATION_CREDENTIALS`. `audioProvider: elevenlabs` uses the cloned voice in `scripts/tts/elevenlabs.js` (Eleven v4). Auth: `ELEVENLABS_API_KEY` or a logged-in `elevenlabs` CLI. Hash is provider + voice + paragraphs + pipeline version (`scripts/audio-cache.js`). CI reads stack output `AudioCacheBucketName` into `AUDIO_CACHE_BUCKET` and reuses `s3://<bucket>/<folder>/<hash>/`. A hit needs no TTS creds. `--force` regenerates. Local: `AUDIO_CACHE_BUCKET=…` plus SSO credentials. `npm run test:audio`.
+**Audio:** `audio: "audio.mp3"`. Default voices: `en-US-Neural2-D` (eng), `de-DE-Neural2-B` (de), via `GOOGLE_TTS_CREDENTIALS` or `GOOGLE_APPLICATION_CREDENTIALS`. `audioProvider: elevenlabs` uses the cloned voice in `scripts/tts/elevenlabs.js` (Eleven v4). Auth: `ELEVENLABS_API_KEY` or a logged-in `elevenlabs` CLI. Low CLI quota: `ELEVENLABS_MAX_CHARS=2400` (credits ≈ chars per request). CI: optional GH secret `ELEVENLABS_API_KEY`. Hash is provider + voice + paragraphs + pipeline version (`scripts/audio-cache.js`). CI reads stack output `AudioCacheBucketName` into `AUDIO_CACHE_BUCKET` and reuses `s3://<bucket>/<folder>/<hash>/`. A hit needs no TTS creds. `--force` regenerates. Local: `AUDIO_CACHE_BUCKET=…` plus SSO credentials. `npm run test:audio`.
 
 **Key tags:**
 - `eng` - English posts (included in /rss.xml)

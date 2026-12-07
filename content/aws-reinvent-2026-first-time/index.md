@@ -10,6 +10,13 @@ pruneLength: 50
 audio: "audio.mp3"
 audioTiming: "audio-timing.json"
 audioProvider: elevenlabs
+faq:
+  - q: "Where was the Prowler booth at AWS re:Invent 2026?"
+    a: "Booth 1420 in the expo halls at The Venetian on the Las Vegas Strip campus. re:Invent spreads across several hotels; our stand was on the open floor at The Venetian."
+  - q: "What did booth visitors ask about Prowler?"
+    a: "How Prowler compares to other CSPM tools, multi-cloud coverage versus AWS-only products, and what stays open source (CLI, GitHub) versus Prowler Cloud and Prowler Hub."
+  - q: "How many days was this a first-time re:Invent trip on the booth?"
+    a: "Two booth days (Tuesday and Wednesday), with stand duty first and sessions in between—not the full Monday–Friday week."
 ---
 
 This was my **first AWS re:Invent**. I flew home from Las Vegas with sore feet, a pile of notes, and the feeling that I had only seen a slice of the show on purpose. I spent **Tuesday and Wednesday** on the **[Prowler](https://prowler.com)** booth (**1420**) in **The Venetian** expo halls. The conference runs **Monday through Friday** across many Strip properties. I kept my trip short and put the stand first.

@@ -4,11 +4,19 @@
  * Timing comes from character alignment, one mark per audio block.
  */
 
+const fs = require("fs")
 const { execFileSync } = require("child_process")
 
 const VOICE_ID = "xpzxGf9TgIC8DzayqqKA"
 const MODEL_ID = "eleven_v4"
-const MAX_CHARS = 9000
+const DEFAULT_MAX_CHARS = 9000
+
+function maxCharsPerChunk() {
+  const raw = process.env.ELEVENLABS_MAX_CHARS
+  if (raw == null || raw === "") return DEFAULT_MAX_CHARS
+  const n = Number.parseInt(raw, 10)
+  return Number.isFinite(n) && n > 0 ? n : DEFAULT_MAX_CHARS
+}
 const SEP = "\n\n"
 
 let configured
@@ -118,15 +126,52 @@ function convert(text, voice) {
   }
 }
 
-async function synthesize(paragraphs, voice) {
-  const chunks = chunkParagraphs(paragraphs)
-  const buffers = []
-  const timing = []
-  let offset = 0
+function loadPartial(partialFile, contentHash, chunkCount) {
+  if (!partialFile || !contentHash || !fs.existsSync(partialFile)) return null
+  try {
+    const saved = JSON.parse(fs.readFileSync(partialFile, "utf8"))
+    if (saved.contentHash !== contentHash || saved.nextChunk >= chunkCount) return null
+    return {
+      nextChunk: saved.nextChunk,
+      buffers: saved.buffers.map((b) => Buffer.from(b, "base64")),
+      timing: saved.timing,
+      offset: saved.offset,
+    }
+  } catch {
+    return null
+  }
+}
 
-  console.log(`[generate-audio] ${chunks.length} chunk(s), ${voice.name} ${voice.languageCode}`)
+function savePartial(partialFile, contentHash, payload) {
+  if (!partialFile || !contentHash) return
+  fs.writeFileSync(
+    partialFile,
+    JSON.stringify({
+      contentHash,
+      nextChunk: payload.nextChunk,
+      buffers: payload.buffers.map((b) => b.toString("base64")),
+      timing: payload.timing,
+      offset: payload.offset,
+    })
+  )
+}
 
-  for (const chunk of chunks) {
+async function synthesize(paragraphs, voice, options = {}) {
+  const { partialFile, contentHash } = options
+  const chunks = chunkParagraphs(paragraphs, maxCharsPerChunk())
+  const resumed = loadPartial(partialFile, contentHash, chunks.length)
+  const buffers = resumed ? resumed.buffers : []
+  const timing = resumed ? resumed.timing : []
+  let offset = resumed ? resumed.offset : 0
+  const startChunk = resumed ? resumed.nextChunk : 0
+
+  console.log(
+    `[generate-audio] ${chunks.length} chunk(s), ${voice.name} ${voice.languageCode}` +
+      (startChunk ? `, resume at ${startChunk + 1}` : "")
+  )
+
+  for (let ci = startChunk; ci < chunks.length; ci++) {
+    const chunk = chunks[ci]
     const { mp3, alignment } = convert(chunk.texts.join(SEP), voice)
     for (const row of timingFromAlignment(chunk.texts, alignment)) {
       timing.push({
@@ -136,8 +181,15 @@ async function synthesize(paragraphs, voice) {
     }
     buffers.push(mp3)
     offset += alignmentDuration(alignment)
+    savePartial(partialFile, contentHash, {
+      nextChunk: ci + 1,
+      buffers,
+      timing,
+      offset,
+    })
   }
 
+  if (partialFile && fs.existsSync(partialFile)) fs.unlinkSync(partialFile)
   return { mp3: Buffer.concat(buffers), timing }
 }
 

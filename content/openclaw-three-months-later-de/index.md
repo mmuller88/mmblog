@@ -7,6 +7,11 @@ audio: "audio.mp3"
 tags: ["de", "2026", "openclaw", "ai", "automation", "mcp", "cursor"]
 pruneLength: 50
 engUrl: https://martinmueller.dev/blog/openclaw-three-months-later
+faq:
+  - q: "Was ist nach drei Monaten OpenClaw gelandet?"
+    a: "Blog-Entwürfe aus Sprachnachrichten, Code aus GitHub-Issues mit Freigabe, zweisprachige Rechnungs-PDFs, SEO- und Compliance-Reports, Telegram-Topics pro Projekt und Vortrags-Entwürfe."
+  - q: "Worin unterscheidet sich das Setup von einem normalen Chatbot?"
+    a: "Es wirkt eher wie ein kleines Ops-Team: dauerhafter Kontext, Tool-Zugriff und Abläufe, die nicht bei jedem Mal bei null anfangen."
 ---
 
 Im [April habe ich über OpenClaw geschrieben](https://martinmueller.dev/openclaw-de) — mein selbst gehosteter KI-Agent auf einem [Hostinger](https://www.hostinger.com/de?REFERRALCODE=MARTINMUELLER)-VPS, angebunden an Telegram, E-Mail, Kalender und GitHub. Der Post endete mit einer kurzen „What's Next“-Liste. Drei Monate später ist das meiste umgesetzt — und das Setup fühlt sich weniger wie ein Chatbot und mehr wie ein kleines Ops-Team an.

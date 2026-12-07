@@ -4,7 +4,11 @@ description: "OpenClaw selbst hosten: API-Keys, Postfach und Shell auf dem VPS. 
 show: "no"
 date: "2026-09-26"
 tags: ["de", "2026", "openclaw", "security", "dsgvo", "vps"]
+engUrl: https://martinmueller.dev/blog/openclaw-security-eng
 pruneLength: 50
+audio: "audio.mp3"
+audioTiming: "audio-timing.json"
+audioProvider: elevenlabs
 faq:
   - q: "Was ist OpenClaw und wie hostet man es sicher?"
     a: "OpenClaw ist eine Open-Source-KI-Agent-Plattform auf eigener Infrastruktur. Sicher hosten heißt, Keys aus der Config zu nehmen, ausgehende Mail nur nach explizitem OK zu erlauben und die Shell nicht offen auf dem Host laufen zu lassen. Der Gateway-Port 18789 bleibt localhost-only."

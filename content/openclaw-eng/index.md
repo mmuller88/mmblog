@@ -6,8 +6,16 @@ image: "index.png"
 tags: ["openclaw", "ai", "automation", "devops", "eng", "2026"] #nofeed
 audio: "audio.mp3"
 audioTiming: "audio-timing.json"
+audioProvider: elevenlabs
 gerUrl: https://martinmueller.dev/blog/openclaw-de
 pruneLength: 50
+faq:
+  - q: "What is OpenClaw?"
+    a: "An open-source AI agent platform you host on your own infrastructure. You connect chat channels and tools; it keeps context across sessions like a persistent assistant."
+  - q: "How does this post host OpenClaw?"
+    a: "On a Hostinger VPS in Docker, with Telegram as the main interface—wired to email, calendar, and GitHub."
+  - q: "What does OpenClaw automate here?"
+    a: "Routine work such as GitHub issue triage and email management. The post lists each use case in detail."
 ---
 
 I've been running [OpenClaw](https://openclaw.ai) on a [Hostinger](https://www.hostinger.com?REFERRALCODE=MARTINMUELLER) VPS for about a month now, and it has fundamentally changed how I work. What started as "let me try this AI agent thing" turned into a powerful assistant that saves me hours every week by automating routine tasks — from GitHub issue triage to email management.

@@ -7,6 +7,11 @@ image: "team-hanse.jpg"
 tags: ["de", "2026", "ki", "hackathon"]
 engUrl: https://martinmueller.dev/blog/hanseatic-hackathon-2026
 pruneLength: 50
+faq:
+  - q: "Was hat Team Hanse beim Hanseatic Hackathon 2026 gebaut?"
+    a: "Einen Ideen-Enricher für die Stadtwerke Lübeck: zwei Agenten reichern spärliche SharePoint-Ideen in etwa 13 Sekunden an, der Mensch gibt frei."
+  - q: "Welcher Stack stand hinter dem Hackathon-Projekt?"
+    a: "FastAPI, LangChain, Next.js und Modelle auf myLab—in 48 Stunden im Bauforum der TH Lübeck."
 ---
 
 48 Stunden im Bauforum der TH Lübeck. Sechs Cases aus der Region. Team Hanse hat den Case der Stadtwerke Lübeck genommen.

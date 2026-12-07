@@ -2,7 +2,7 @@
 
 ## Blog audio (Google Cloud TTS)
 
-Posts opt in with frontmatter `audio: "audio.mp3"`. CI runs `npm run generate-audio` before `gatsby build`. `audio.mp3`, `audio-timing.json`, and `audio.hash` are gitignored.
+Posts opt in with frontmatter `audio: "audio.mp3"`. CI runs `npm run generate-audio` before `gatsby build` (every post with `audio: "audio.mp3"`). Locally, pass folders after `--` or use `npm run generate-audio:elevenlabs-priority` for SEO top posts on ElevenLabs only. `audio.mp3`, `audio-timing.json`, and `audio.hash` are gitignored.
 
 Audio is generated once per content hash (provider, voice, paragraphs, pipeline version) and reused. CI stores objects in the `AudioCache` S3 bucket (`AUDIO_CACHE_BUCKET`, stack output `AudioCacheBucketName`) at `<folder>/<hash>/`. A hit needs no TTS credentials. A miss without credentials skips that post. Without `AUDIO_CACHE_BUCKET`, generation stays local. `--force` regenerates and overwrites the cache entry. Old hashes are kept, so a revert is a hit.
 

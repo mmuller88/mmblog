@@ -51,6 +51,7 @@
     "generate-talks-feed": "node scripts/generate-talks-feed.js",
     "validate:talks": "node scripts/validate-talks-content.js",
     "generate-audio": "node scripts/generate-audio.js",
+    "generate-audio:elevenlabs-priority": "node scripts/generate-audio.js content/aws-reinvent-2026-first-time content/aws-reinvent-2026-first-time-de content/openclaw-eng content/openclaw-sicherheit-de content/openclaw-security-eng content/aws-deploy-cfn-with-lambda-eng content/cdk-example-eng",
     "dev": "gatsby develop",
     "develop": "gatsby develop",
     "format": "prettier --write src/**/*.{js,jsx}",

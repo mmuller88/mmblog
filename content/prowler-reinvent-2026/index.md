@@ -6,6 +6,11 @@ date: "2026-11-20"
 tags: ["eng", "2026", "prowler", "aws", "security", "reinvent"]
 gerUrl: https://martinmueller.dev/blog/prowler-reinvent-2026-de
 pruneLength: 50
+faq:
+  - q: "When is Martin Mueller at AWS re:Invent 2026?"
+    a: "December 1–2, 2026 in Las Vegas, on the Prowler booth as a Prowler partner."
+  - q: "Who should say hi at the Prowler booth?"
+    a: "Prowler users and contributors, cloud security practitioners, open-source community folks, and teams weighing a read-only posture review or multi-cloud onboarding."
 ---
 
 ![AWS re:Invent — meet me at the Prowler booth](/reinvent-2026/prowler-reinvent-hero.jpg?v=2)

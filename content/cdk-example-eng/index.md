@@ -6,6 +6,9 @@ image: 'cloud.jpg'
 tags: ['eng', '2020', 'aws', 'lambda', 'cdk', 'cfd', 'github', 'travis', 'postman']
 gerUrl: http://martinmueller.dev/cdk-example
 pruneLength: 50
+audio: "audio.mp3"
+audioTiming: "audio-timing.json"
+audioProvider: elevenlabs
 ---
 
 Ahoy AWS folks

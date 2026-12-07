@@ -20,6 +20,13 @@ tags:
   ]
 gerUrl: https://martinmueller.dev/blog/opennext-cdk-de
 pruneLength: 50
+faq:
+  - q: "What is OpenNext with AWS CDK?"
+    a: "OpenNext packages a Next.js app for AWS Lambda and CloudFront. CDK defines the stacks. You get pay-per-request hosting without running next start on always-on ECS Fargate tasks."
+  - q: "When is OpenNext + CDK better than ECS Fargate for Next.js?"
+    a: "For MVPs and low traffic: no baseline of tasks, ALB, and VPC cost. Fargate still fits when you need always-on capacity or long-running work after product-market fit."
+  - q: "What production app does the post use as an example?"
+    a: "qr-plakat.de—a DACH SaaS for print-ready posters with changeable QR scan URLs, deployed in eu-central-1 with OpenNext 4.x and CDK."
 ---
 
 I usually ship Next.js as Docker `standalone` on **ECS Fargate** — ALB, VPC, always-on tasks. For an MVP like [qr-plakat.de](https://qr-plakat.de) I went **OpenNext 4.x + AWS CDK** instead. Cheaper to run, faster to iterate. If the product works, I might switch to Fargate.

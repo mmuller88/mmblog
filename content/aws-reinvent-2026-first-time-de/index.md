@@ -10,6 +10,13 @@ pruneLength: 50
 audio: "audio.mp3"
 audioTiming: "audio-timing.json"
 audioProvider: elevenlabs
+faq:
+  - q: "Wo war der Prowler-Stand auf der AWS re:Invent 2026?"
+    a: "Stand 1420 in den Expo-Hallen des Venetian auf dem Strip-Campus. re:Invent verteilt sich über mehrere Hotels; unser Stand lag auf der offenen Messefläche im Venetian."
+  - q: "Worüber haben Besucher am Prowler-Stand gefragt?"
+    a: "Wie Prowler im Vergleich zu anderen CSPM-Tools abschneidet, Multi-Cloud-Abdeckung versus reine AWS-Tools, und was Open Source (CLI, GitHub) bleibt versus Prowler Cloud und Prowler Hub."
+  - q: "Wie viele Tage war das die erste re:Invent mit Standdienst?"
+    a: "Zwei Standtage (Dienstag und Mittwoch), Stand zuerst, Sessions dazwischen—nicht die volle Montag-bis-Freitag-Woche."
 ---
 
 **Erstes Mal AWS re:Invent.** Ich bin aus Las Vegas mit müden Füßen, vielen Notizen und dem Gefühl zurückgekommen, bewusst nur einen Ausschnitt der Messe gesehen zu haben. **Dienstag und Mittwoch** war ich am **[Prowler](https://prowler.com)**-Stand **1420** in den **Expo-Hallen des Venetian**. Die Konferenz läuft **Montag bis Freitag** über viele Hotels an der Strip. Ich habe die Reise kurz gehalten und den Stand in den Mittelpunkt gestellt.

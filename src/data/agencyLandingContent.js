@@ -1481,6 +1481,10 @@ export const agencyLandingContent = {
       label: "OpenClaw, three months later",
       href: "/openclaw-three-months-later/",
      },
+     {
+      label: "OpenClaw security on your VPS",
+      href: "/openclaw-security-eng/",
+     },
     ],
    },
    deliverables: {

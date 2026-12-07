@@ -5,6 +5,9 @@ date: '2021-06-07'
 tags: ['eng', '2021', 'projen', 'cdk', 'aws'] #nofeed
 gerUrl: https://martinmueller.dev/blog/aws-deploy-cfn-with-lambda
 pruneLength: 50
+audio: "audio.mp3"
+audioTiming: "audio-timing.json"
+audioProvider: elevenlabs
 ---
 
 Hi Folks!
