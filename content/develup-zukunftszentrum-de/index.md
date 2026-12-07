@@ -3,7 +3,7 @@ title: "DeveLUP Zukunftszentrum — warum Ludwigslust mein Anker für KI und Com
 description: "Das DeveLUP im Landkreis Ludwigslust-Parchim: Räume, Netzwerk, Gründungszentrum — und was mir der Standort für AI Builder, KI-Stammtisch und Praxis statt Buzzword schon gebracht hat."
 show: "no"
 date: "2026-12-07"
-image: "deve-lup.jpg"
+image: "develup-booth-04.jpeg"
 tags: ["de", "2026", "develup", "ludwigslust", "ki", "community", "mecklenburg-vorpommern"]
 pruneLength: 50
 audio: "audio.mp3"
@@ -11,7 +11,7 @@ audio: "audio.mp3"
 
 Ich arbeite viel remote: Kunden in DACH und darüber hinaus, Cloud, Security, Agents. Trotzdem brauche ich einen **festen Ort auf dem Land**, an dem Menschen zusammenkommen, die *bauen* wollen — nicht nur Folien zeigen. Für mich ist das das **[DeveLUP Zukunftszentrum](https://deve-lup.de/)** in **Ludwigslust**, **Garnisonsstraße 7**, mitten im **Landkreis Ludwigslust-Parchim**, genau zwischen Hamburg und Berlin.
 
-![DeveLUP Zukunftszentrum Ludwigslust](deve-lup.jpg)
+![DeveLUP auf der AWS re:Invent — Stand und Gespräche](develup-booth-04.jpeg)
 
 ## Was das DeveLUP anbietet
 
@@ -25,6 +25,8 @@ Laut [deve-lup.de](https://deve-lup.de/) ist DeveLUP das **Zukunftszentrum** der
 
 **Veranstaltungskalender.** Offizielle Termine und Partner-Events unter [deve-lup.de/veranstaltungen](https://deve-lup.de/veranstaltungen/) — gut, um zu sehen, was in der Region läuft.
 
+![DeveLUP-Stand, re:Invent](develup-booth-02.jpeg)
+
 ## Was mir DeveLUP konkret gebracht hat
 
 **AI Builder in Lulu.** Unser Meetup ([meetup.com/ai-builder-in-lulu-und-umgebung](https://www.meetup.com/ai-builder-in-lulu-und-umgebung/)) hat im DeveLUP eine **Heimat**: abends hybrid, Pizza, Demos, ehrliche Learnings zu KI-Tools und Agents — ohne Konferenz-Hype.
@@ -33,17 +35,23 @@ Laut [deve-lup.de](https://deve-lup.de/) ist DeveLUP das **Zukunftszentrum** der
 
 **Sichtbarkeit für MV.** Als Freelancer mit internationalem Kundenstamm wirkt ein Standort in Mecklenburg-Vorpommern oft unsichtbar. DeveLUP macht **Regionalität zum Feature**: Digitalisierung und KI sind hier Chefsache — in KMU, Verwaltung und beim Mittelstand.
 
-**Kontrast zur Großstadt.** Nach Messen oder reinen Online-Wochen ist der Reset wichtig: zurück an einen Tisch, deutsch/englisch gemischt, Fragen wie „wie setze ich das bei uns mit 40 Leuten um?“ — genau die Fragen, die in Vegas selten vorkommen.
+**Kontrast zur Großstadt.** Nach Messen oder reinen Online-Wochen ist der Reset wichtig: zurück an einen Tisch, deutsch/englisch gemischt, Fragen wie „wie setze ich das bei uns mit 40 Leuten um?“ — genau die Fragen, die auf großen Messen seltener vorkommen.
 
 Kurz: DeveLUP ist für mich nicht Dekoration im Footer, sondern **Infrastruktur für Community und Lernen**.
 
-## Ein Satz zu re:Invent (mit Bildern)
+## Danke, Henrik
 
-Anfang Dezember war ich kurz auf der **AWS re:Invent** am **Prowler**-Stand — ein anderer Maßstab, gleiche Motivation: ehrliche Gespräche über Cloud-Security. Zwischendurch dachte ich an unsere Runden in der Garnisonsstraße. Der technische Rückblick steht separat unter [Meine erste AWS re:Invent](/aws-reinvent-2026-first-time-de/); hier nur zwei Eindrücke von der Messe.
+Das läuft nicht von allein. **Henrik Wegner** treibt das DeveLUP Zukunftszentrum mit enormem Einsatz voran — Veranstaltungen koordinieren, Gründer:innen an Bord holen, Partner im Landkreis verbinden, Räume nutzbar machen. Ohne seine Arbeit wäre die **Garnisonsstraße 7** für uns weniger der feste Treffpunkt, den wir gewohnt sind. Danke, Henrik — für Zuverlässigkeit, Offenheit und dafür, dass Lulu nicht nur auf der Landkarte steht, sondern auf der Karte der Leute, die wirklich etwas ausprobieren.
 
-![Prowler-Stand, AWS re:Invent](booth-floor.jpg)
+![DeveLUP-Stand](develup-booth-03.jpeg)
 
-![Expo-Gang, re:Invent](booth-venetian.jpg)
+![Gespräche am DeveLUP-Stand](develup-booth-05.jpeg)
+
+## Kurz: re:Invent und zurück nach Lulu
+
+Anfang Dezember war ich auf der **AWS re:Invent** — unter anderem am **Prowler**-Stand und beim **DeveLUP**-Auftritt vor Ort. Die Messe ist laut und groß; der technische Rückblick steht unter [Meine erste AWS re:Invent](/aws-reinvent-2026-first-time-de/). Was hängen bleibt: derselbe Ton wie in Ludwigslust — Praxis, Fragen, Menschen die mitmachen. Nächster sinnvoller Schritt ist wieder **DeveLUP**, nicht die Strip.
+
+![DeveLUP, re:Invent](develup-booth-01.jpeg)
 
 ## Wer mitmachen will
 
