@@ -7,6 +7,7 @@ import {
 
 const AWS_CERT_IMAGE =
   "/one-man-agency/aws-certified-solutions-architect-professional.png"
+const PCSC_BADGE_IMAGE = "/one-man-agency/pcsc-practitioner.png"
 const AWS_LOGO = "/one-man-agency/aws-logo.svg"
 
 const OneManAgencyTrust = ({ trust }) => {
@@ -18,10 +19,10 @@ const OneManAgencyTrust = ({ trust }) => {
         <SectionHeading id="aws-credentials" className="mb-6">
           {trust.credentialsHeading}
         </SectionHeading>
-        <div className="mx-auto mb-14 flex max-w-3xl flex-col items-stretch justify-center gap-6 sm:flex-row sm:items-center">
+        <div className="mx-auto mb-14 grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-3">
           <a
             href={trust.sapHref}
-            className="flex flex-1 flex-col items-center gap-3 rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm transition-shadow hover:shadow-md dark:border-slate-700 dark:bg-slate-900"
+            className="flex flex-col items-center gap-3 rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm transition-shadow hover:shadow-md dark:border-slate-700 dark:bg-slate-900"
           >
             <img
               src={AWS_CERT_IMAGE}
@@ -33,11 +34,29 @@ const OneManAgencyTrust = ({ trust }) => {
             </p>
             <p className="mb-0 text-xs text-brand">{trust.verifyLabel}</p>
           </a>
+          {trust.pcscHref ? (
+            <a
+              href={trust.pcscHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-col items-center gap-3 rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm transition-shadow hover:shadow-md dark:border-slate-700 dark:bg-slate-900"
+            >
+              <img
+                src={PCSC_BADGE_IMAGE}
+                alt={trust.pcscAlt}
+                className="mb-0 size-28 object-contain"
+              />
+              <p className="mb-0 text-sm font-semibold text-gray-800 dark:text-gray-200">
+                {trust.pcscTitle}
+              </p>
+              <p className="mb-0 text-xs text-brand">{trust.pcscVerifyLabel}</p>
+            </a>
+          ) : null}
           <a
             href={trust.partnerHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-1 flex-col items-center justify-center gap-3 rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm transition-shadow hover:shadow-md dark:border-slate-600"
+            className="flex flex-col items-center justify-center gap-3 rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm transition-shadow hover:shadow-md dark:border-slate-600"
           >
             <img
               src={AWS_LOGO}

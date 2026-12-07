@@ -94,10 +94,15 @@ export const oneManAgencyContent = {
    ],
   },
   trust: {
-   credentialsHeading: "AWS credentials",
+   credentialsHeading: "Credentials & AWS Partner",
    sapAlt: "AWS Certified Solutions Architect – Professional",
    sapHref: "/aws-cert/",
    verifyLabel: "Verify certification →",
+   pcscHref:
+    "https://academy.prowler.com/verify/PCSC-2026-KA4W-Z2Y7",
+   pcscAlt: "PCSC Practitioner — Prowler Cloud Security Champion",
+   pcscTitle: "PCSC Practitioner",
+   pcscVerifyLabel: "Verify badge →",
    partnerLabel: "AWS Partner Network",
    partnerSub: "APN member — consulting & solutions on AWS",
    partnerHref: "https://aws.amazon.com/partners/",
@@ -414,10 +419,15 @@ export const oneManAgencyContent = {
    ],
   },
   trust: {
-   credentialsHeading: "AWS-Zertifizierung & Partner",
+   credentialsHeading: "Zertifizierungen & Partner",
    sapAlt: "AWS Certified Solutions Architect – Professional",
    sapHref: "/aws-cert/",
    verifyLabel: "Zertifikat prüfen →",
+   pcscHref:
+    "https://academy.prowler.com/verify/PCSC-2026-KA4W-Z2Y7",
+   pcscAlt: "PCSC Practitioner — Prowler Cloud Security Champion",
+   pcscTitle: "PCSC Practitioner",
+   pcscVerifyLabel: "Badge prüfen →",
    partnerLabel: "AWS Partner Network",
    partnerSub: "APN-Mitglied — Beratung & Lösungen auf AWS",
    partnerHref: "https://aws.amazon.com/partners/",
