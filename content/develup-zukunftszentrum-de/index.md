@@ -3,7 +3,7 @@ title: "DeveLUP Zukunftszentrum — warum Ludwigslust mein Anker für KI und Com
 description: "Das DeveLUP im Landkreis Ludwigslust-Parchim: Räume, Netzwerk, Gründungszentrum — und was mir der Standort für AI Builder, KI-Stammtisch und Praxis statt Buzzword schon gebracht hat."
 show: "no"
 date: "2026-12-07"
-image: "develup-booth-04.jpeg"
+image: "deve-lup.jpg"
 tags: ["de", "2026", "develup", "ludwigslust", "ki", "community", "mecklenburg-vorpommern"]
 pruneLength: 50
 audio: "audio.mp3"
@@ -11,7 +11,7 @@ audio: "audio.mp3"
 
 Ich arbeite viel remote: Kunden in DACH und darüber hinaus, Cloud, Security, Agents. Trotzdem brauche ich einen **festen Ort auf dem Land**, an dem Menschen zusammenkommen, die *bauen* wollen — nicht nur Folien zeigen. Für mich ist das das **[DeveLUP Zukunftszentrum](https://deve-lup.de/)** in **Ludwigslust**, **Garnisonsstraße 7**, mitten im **Landkreis Ludwigslust-Parchim**, genau zwischen Hamburg und Berlin.
 
-![DeveLUP auf der AWS re:Invent — Stand und Gespräche](develup-booth-04.jpeg)
+![DeveLUP Zukunftszentrum Ludwigslust](deve-lup.jpg)
 
 ## Was das DeveLUP anbietet
 
@@ -24,8 +24,6 @@ Laut [deve-lup.de](https://deve-lup.de/) ist DeveLUP das **Zukunftszentrum** der
 **Netzwerk vor Ort.** Wirtschaftsförderung, Digitalisierungslotsen, andere Akteure im Gebäude. Gespräche entstehen im Flur, nicht nur auf LinkedIn.
 
 **Veranstaltungskalender.** Offizielle Termine und Partner-Events unter [deve-lup.de/veranstaltungen](https://deve-lup.de/veranstaltungen/) — gut, um zu sehen, was in der Region läuft.
-
-![DeveLUP-Stand, re:Invent](develup-booth-02.jpeg)
 
 ## Was mir DeveLUP konkret gebracht hat
 
@@ -41,21 +39,19 @@ Kurz: DeveLUP ist für mich nicht Dekoration im Footer, sondern **Infrastruktur 
 
 ## Danke, Henrik
 
-Das läuft nicht von allein. **Henrik Wegner** treibt das DeveLUP Zukunftszentrum mit enormem Einsatz voran — Veranstaltungen koordinieren, Gründer:innen an Bord holen, Partner im Landkreis verbinden, Räume nutzbar machen. Ohne seine Arbeit wäre die **Garnisonsstraße 7** für uns weniger der feste Treffpunkt, den wir gewohnt sind. Danke, Henrik — für Zuverlässigkeit, Offenheit und dafür, dass Lulu nicht nur auf der Landkarte steht, sondern auf der Karte der Leute, die wirklich etwas ausprobieren.
-
-![DeveLUP-Stand](develup-booth-03.jpeg)
-
-![Gespräche am DeveLUP-Stand](develup-booth-05.jpeg)
+Das läuft nicht von allein. **[Henrik Wegner](https://www.linkedin.com/company/deve-lup/)** ([Kontakt](https://deve-lup.de/kontakt/)) treibt das DeveLUP Zukunftszentrum mit enormem Einsatz voran — Veranstaltungen koordinieren, Gründer:innen an Bord holen, Partner im Landkreis verbinden, Räume nutzbar machen. Ohne seine Arbeit wäre die **Garnisonsstraße 7** für uns weniger der feste Treffpunkt, den wir gewohnt sind. Danke, Henrik — für Zuverlässigkeit, Offenheit und dafür, dass Lulu nicht nur auf der Landkarte steht, sondern auf der Karte der Leute, die wirklich etwas ausprobieren.
 
 ## Kurz: re:Invent und zurück nach Lulu
 
 Anfang Dezember war ich auf der **AWS re:Invent** — unter anderem am **Prowler**-Stand und beim **DeveLUP**-Auftritt vor Ort. Die Messe ist laut und groß; der technische Rückblick steht unter [Meine erste AWS re:Invent](/aws-reinvent-2026-first-time-de/). Was hängen bleibt: derselbe Ton wie in Ludwigslust — Praxis, Fragen, Menschen die mitmachen. Nächster sinnvoller Schritt ist wieder **DeveLUP**, nicht die Strip.
 
-![DeveLUP, re:Invent](develup-booth-01.jpeg)
+![DeveLUP-Stand auf der re:Invent](develup-booth-04.jpeg)
+
+![Gespräche am DeveLUP-Stand, re:Invent](develup-booth-01.jpeg)
 
 ## Wer mitmachen will
 
-- **DeveLUP:** [deve-lup.de](https://deve-lup.de/) — Kalender, Kontakt, Gründungsangebote  
+- **DeveLUP:** [deve-lup.de](https://deve-lup.de/) — Kalender, [Kontakt](https://deve-lup.de/kontakt/), Gründungsangebote  
 - **AI Builder Meetup:** [meetup.com/ai-builder-in-lulu-und-umgebung](https://www.meetup.com/ai-builder-in-lulu-und-umgebung/)  
 - Vor Ort: einfach in der **Garnisonsstraße 7** Hallo sagen, wenn ein Event läuft  
 
