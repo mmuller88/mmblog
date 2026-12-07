@@ -17,23 +17,27 @@ faq:
     a: "Start unter /one-man-agency-de/ für Leistungen und Cases, /talks/ für Vorträge, /contact/ für eine direkte Nachricht."
 ---
 
-**Unten zum Anhören** — wenn du lieber Audio willst. Diese Seite ist der feste Link für ein kurzes Intro von Startseite oder Landingpages. Interaktives Nachfragen per KI kann später dazukommen; bis dahin sind Text und Kontakt der zuverlässige Weg.
-
 ![Martin Müller](joint.jpg)
 
-## Das Skript (Inhalt des Audios)
+Hallo — ich bin **Martin Müller**. Ich baue und betreibe **Cloud- und KI-Systeme** für Teams, die echte Umsetzung von Senior-Leuten wollen, nicht nur Folien und Account-Management. Über meine **[One-Man Agency](/one-man-agency-de/)** bekommst du Agentur-Qualität von einer Person plus KI-Werkzeug — ohne Bench-Zeit, ohne Aufschlag.
 
-Hallo — ich bin **Martin Müller**. Ich baue und betreibe **Cloud- und KI-Systeme** für Teams, die echte Umsetzung von Senior-Leuten wollen, nicht nur Folien und Account-Management.
+## Was ich für dich tun kann
 
-**martinmueller.dev** ist mein Arbeitsjournal: Blogposts aus realen Engagements — AWS, Security, Agents und das, was ich gerade offen lerne. Den Hiring-Pitch gebündelt findest du bei **[One-Man Agency](/one-man-agency-de/)** — Agency-Qualität, eine Person plus KI-Werkzeug, ohne Bench-Zeit und Markup.
+- **AWS** — Architektur, CDK, Serverless, Migrationen, Kosten und Stabilität
+- **Security-Audit** — Scope, Review, Report, Fix (Prowler-zertifiziert)
+- **DevOps-Audit** — Pipeline erfassen, Lücken finden, Roadmap liefern
+- **KI-Agents & Vibe Coding** — vom Prototyp zum produktiven Agent-Workflow
+- **Lokale & EU-KI** — passendes Modell wählen und DSGVO-konform hosten
+- **SEO / GEO & ChatGPT Ads** — gefunden werden in Suchmaschinen und KI-Assistenten
 
-Ich spreche auf Community-Events; die Folien liegen unter **[Talks](/talks/)**. Wenn es passt, **[melde dich](/contact/)** — kurz Stack, Zeitrahmen und was „fertig“ heißt reicht.
+Echte Cases wie **HalloCasa** und **HDI Cyquins** findest du auf der [Agency-Seite](/one-man-agency-de/).
 
-Danke fürs Vorbeischauen. Lies einen Post, schau auf der Agency-Seite vorbei, oder schreib — je nachdem, wo du stehst.
+## Frag meinen KI-Assistenten
 
-## Links
+Du hast gleich eine Frage? **Scroll ans Ende dieser Seite** — dort wartet ein interaktiver KI-Chat. Frag nach Leistungen, Preismodellen, bisherigen Projekten oder ob dein Vorhaben passt. Er antwortet sofort, rund um die Uhr.
 
-- **[One-Man Agency](/one-man-agency-de/)** — Leistungen, Cases, Arbeitsweise  
-- **[Talks](/talks/)** — Folien und Events  
-- **[Kontakt](/contact/)** — Gespräch starten  
-- **English:** [/blog/site-intro/](/site-intro/)
+## Mehr
+
+**martinmueller.dev** ist auch mein Arbeitsjournal: Blogposts aus realen Projekten — AWS, Security, Agents. Ich spreche auf Community-Events; die Folien liegen unter **[Talks](/talks/)**. Wenn es passt, **[melde dich](/contact/)** — kurz Stack, Zeitrahmen und was „fertig“ heißt reicht.
+
+- **English:** [/blog/site-intro/](/blog/site-intro/)

@@ -17,23 +17,27 @@ faq:
     a: "Start at /one-man-agency/ for services and case studies, browse /talks/ for speaking, or use /contact/ for a direct message."
 ---
 
-**Listen below** if you prefer audio. This page is the home for a short intro you can link from the homepage or landing pages — more interactive Q&A may come later; for now, text and contact stay the reliable path.
-
 ![Martin Müller](joint.jpg)
 
-## The script (what the audio says)
+Hi — I'm **Martin Müller**. I build and run **cloud and AI systems** for teams that want senior hands-on work, not a thick account layer. Through my **[One-Man Agency](/one-man-agency/)** you get agency-quality delivery from one expert plus AI tooling — no bench time, no markup.
 
-Hi — I'm **Martin Müller**. I build and run **cloud and AI systems** for teams that want senior hands-on work, not a thick account layer.
+## What I can do for you
 
-**martinmueller.dev** is my working notebook: blog posts from real engagements — AWS, security, agents, and whatever I'm learning in the open. If you want the hiring pitch in one place, that's **[One-Man Agency](/one-man-agency/)** — agency-quality delivery, one expert plus AI tooling, priced without bench time and markup.
+- **AWS** — architecture, CDK, serverless, migrations, cost and reliability
+- **Security audit** — scope, review, report, fix (Prowler-certified)
+- **DevOps audit** — map your pipeline, find gaps, deliver a roadmap
+- **AI agents & vibe coding** — from prototype to production-ready agent workflows
+- **Local & EU AI** — pick the right model and host it compliantly
+- **SEO / GEO & ChatGPT Ads** — get found by search engines and AI assistants
 
-I speak at community events; the deck catalog lives under **[Talks](/talks/)**. When something is a fit, **[get in touch](/contact/)** — short note on your stack, timeline, and what "done" looks like is enough.
+Real case studies like **HalloCasa** and **HDI Cyquins** are on the [agency page](/one-man-agency/).
 
-Thanks for stopping by. Read a post, skim the agency page, or reach out — whatever matches where you are.
+## Ask my AI assistant
 
-## Links
+Got a question right now? **Scroll to the end of this page** — there's an interactive AI chat. Ask about my services, pricing models, past projects, or whether your project is a fit. It answers instantly, day or night.
 
-- **[One-Man Agency](/one-man-agency/)** — services, case studies, how I work  
-- **[Talks](/talks/)** — slides and events  
-- **[Contact](/contact/)** — start a conversation  
-- **German version:** [/blog/site-intro-de/](/site-intro-de/)
+## More
+
+**martinmueller.dev** is also my working notebook: blog posts from real engagements — AWS, security, agents. I speak at community events; slides live under **[Talks](/talks/)**. When something fits, **[get in touch](/contact/)** — a short note on your stack, timeline, and what "done" looks like is enough.
+
+- **German version:** [/blog/site-intro-de/](/blog/site-intro-de/)
