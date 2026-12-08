@@ -6,7 +6,10 @@ const HeadingAnchorLink = ({
  id,
  onCopied,
  className = "!opacity-60 hover:!opacity-100 focus:!opacity-100",
+ variant = "blog",
 }) => {
+ const baseClass =
+  variant === "home" ? "home-section-anchor" : "heading-anchor"
  const onClick = (e) => {
   e.preventDefault()
   const el = document.getElementById(id)
@@ -26,7 +29,9 @@ const HeadingAnchorLink = ({
   <a
    href={`#${id}`}
    onClick={onClick}
-   className={`heading-anchor ${className}`}
+   className={
+    variant === "home" ? baseClass : `${baseClass} ${className}`.trim()
+   }
    aria-label="Copy link to this section"
    dangerouslySetInnerHTML={{ __html: ANCHOR_SVG }}
   />

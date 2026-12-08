@@ -27,11 +27,7 @@ const HomeAnchorHeading = ({
   <>
    <h2 id={id} className={`relative scroll-mt-8 ${className}`}>
     <span className="inline-flex items-center gap-1">
-     <HeadingAnchorLink
-      id={id}
-      onCopied={onCopied}
-      className="heading-anchor--always-visible"
-     />
+     <HeadingAnchorLink id={id} onCopied={onCopied} variant="home" />
      {children}
     </span>
    </h2>

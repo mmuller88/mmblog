@@ -57,12 +57,44 @@ a.heading-audio-play:focus {
   color: #06aced;
 }
 
-/* Homepage section headings: anchor always visible (blog posts stay hover-only) */
-a.heading-anchor.heading-anchor--always-visible {
-  opacity: 0.6;
+/* Homepage section headings (no hover-only opacity — separate from blog anchors) */
+a.home-section-anchor {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: content-box;
+  width: 20px;
+  height: 20px;
+  margin: 0 0.35rem 0 0;
+  padding: 0;
+  border: 0;
+  vertical-align: text-top;
+  color: #6b7280;
+  opacity: 1;
+  transition: color 0.15s ease;
+  text-decoration: none;
+  line-height: 0;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
-a.heading-anchor.heading-anchor--always-visible:hover,
-a.heading-anchor.heading-anchor--always-visible:focus {
-  opacity: 1;
+a.home-section-anchor svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+a.home-section-anchor:hover,
+a.home-section-anchor:focus {
+  color: #06aced;
+}
+
+.dark a.home-section-anchor {
+  color: #cbd5e1;
+}
+
+.dark a.home-section-anchor:hover,
+.dark a.home-section-anchor:focus {
+  color: #06aced;
 }
