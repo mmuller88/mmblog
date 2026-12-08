@@ -15,7 +15,7 @@ const COPY = {
  de: {
   title: "90-Sekunden-Intro",
   teaser:
-   "Audio + Text: wer ich bin, Startup-Fokus, Leistungen — und der KI-Assistent auf dieser Site.",
+   "Audio + Text: wer ich bin, Startups & KMUs, Leistungen — und der KI-Assistent auf dieser Site.",
   cta: "Intro anhören & lesen",
   href: "/blog/site-intro-de/",
   langLabel: "Sprache",
