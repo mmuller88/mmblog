@@ -150,7 +150,13 @@ const HomeNewsBanner = () => {
  if (!items.length) return null
 
  return (
-  <div className="mb-10 flex flex-col gap-4">
+  <section
+   id="home-news"
+   aria-label="News"
+   className="mb-10 scroll-mt-8"
+   data-testid="home-news"
+  >
+   <div className="flex flex-col gap-4">
    {items.map((item) => (
     <NewsCard
      key={item.id}
@@ -166,7 +172,8 @@ const HomeNewsBanner = () => {
     isDe={lang === "de"}
     onClose={closeZoom}
    />
-  </div>
+   </div>
+  </section>
  )
 }
 

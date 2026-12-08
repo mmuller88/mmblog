@@ -29,13 +29,13 @@ const HomeSiteIntro = ({ homeLang, onLangChange }) => {
 
  return (
   <section
-   aria-labelledby="home-site-intro"
-   className="mb-8 rounded-xl border border-gray-200 bg-gray-50 p-4 dark:border-slate-600 dark:bg-slate-800/80 sm:p-5"
+   aria-labelledby="home-intro"
+   className="mb-8 scroll-mt-8 rounded-xl border border-gray-200 bg-gray-50 p-4 dark:border-slate-600 dark:bg-slate-800/80 sm:p-5"
    data-testid="home-site-intro"
   >
    <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
     <h2
-     id="home-site-intro"
+     id="home-intro"
      className="mb-0 font-sans text-xl font-bold text-gray-900 dark:text-gray-100 sm:text-2xl"
     >
      {copy.title}
