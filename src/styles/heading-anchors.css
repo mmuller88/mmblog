@@ -56,3 +56,13 @@ a.heading-audio-play:hover,
 a.heading-audio-play:focus {
   color: #06aced;
 }
+
+/* Homepage section headings: anchor always visible (blog posts stay hover-only) */
+a.heading-anchor.heading-anchor--always-visible {
+  opacity: 0.6;
+}
+
+a.heading-anchor.heading-anchor--always-visible:hover,
+a.heading-anchor.heading-anchor--always-visible:focus {
+  opacity: 1;
+}

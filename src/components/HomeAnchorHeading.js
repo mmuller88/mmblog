@@ -30,7 +30,7 @@ const HomeAnchorHeading = ({
      <HeadingAnchorLink
       id={id}
       onCopied={onCopied}
-      className="!opacity-60 hover:!opacity-100 focus:!opacity-100"
+      className="heading-anchor--always-visible"
      />
      {children}
     </span>
