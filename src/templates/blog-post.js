@@ -16,6 +16,10 @@ import {
  truncateText,
 } from "../utils/seo"
 import { engagementPathForFolder } from "../utils/blogPaths"
+import {
+ shouldAutoplayAudio,
+ clearAudioAutoplayIntent,
+} from "../utils/audioAutoplay"
 // import ContactForm from "../components/contactform"
 import KoFi from "../components/KoFi"
 import TableOfContents from "../components/TableOfContents"
@@ -349,6 +353,26 @@ function BlogPost(props) {
   audio.addEventListener("play", onPlay)
   return () => audio.removeEventListener("play", onPlay)
  }, [audioUrl])
+
+ useEffect(() => {
+  if (!audioUrl || !shouldAutoplayAudio(props.location.search)) return undefined
+
+  const audio = audioRef.current
+  if (!audio) return undefined
+
+  const start = () => {
+   clearAudioAutoplayIntent()
+   audio.play().catch(() => {})
+  }
+
+  if (audio.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+   start()
+   return undefined
+  }
+
+  audio.addEventListener("canplay", start, { once: true })
+  return () => audio.removeEventListener("canplay", start)
+ }, [audioUrl, props.location.search, props.location.key])
 
  // Enhanced SEO data
  const content = props.data.markdownRemark.html

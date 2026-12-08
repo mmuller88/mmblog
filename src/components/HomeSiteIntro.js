@@ -1,5 +1,6 @@
 import React from "react"
 import { Link } from "gatsby"
+import { markAudioAutoplayFromClick } from "../utils/audioAutoplay"
 
 const COPY = {
  en: {
@@ -72,8 +73,10 @@ const HomeSiteIntro = ({ homeLang, onLangChange }) => {
    </div>
    <p className="mb-4 text-gray-700 dark:text-gray-300">{copy.teaser}</p>
    <Link
-    to={copy.href}
+    to={`${copy.href}?play=1`}
+    onClick={markAudioAutoplayFromClick}
     className="inline-flex items-center justify-center rounded-lg bg-brand-solid px-5 py-2.5 text-sm font-semibold text-white no-underline shadow-md transition-all duration-200 hover:bg-brand-solidHover hover:text-white hover:no-underline dark:bg-white dark:text-slate-900 dark:hover:bg-gray-100"
+    data-testid="home-intro-cta"
    >
     {copy.cta}
    </Link>
