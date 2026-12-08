@@ -6,7 +6,7 @@ const COPY = {
  en: {
   title: "90-second intro",
   teaser:
-   "Audio + text: who I am, startup focus, services — and the AI assistant on this site.",
+   "Audio + text: who I am, startups & SMBs, services — and the AI assistant on this site.",
   cta: "Listen & read intro",
   href: "/blog/site-intro/",
   langLabel: "Language",

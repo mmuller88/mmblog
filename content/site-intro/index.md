@@ -21,7 +21,7 @@ faq:
 
 Hi — I'm **Martin Müller**. I build and run **cloud and AI systems** for teams that want senior hands-on work, not a thick account layer. Through my **[One-Man Agency](/one-man-agency/)** you get agency-quality delivery from one expert plus AI tooling — no bench time, no markup.
 
-My focus: **startups**. Early-stage teams need to ship fast without hiring a full platform team — I help you get from idea to a secure, scalable product on AWS, with AI where it actually pays off, and stay with you as you grow.
+My focus: **startups & SMBs**. Early-stage teams and growing small businesses need to ship fast without hiring a full platform team — I help you get from idea to a secure, scalable product on AWS, with AI where it actually pays off, and stay with you as you grow.
 
 ## What I can do for you
 

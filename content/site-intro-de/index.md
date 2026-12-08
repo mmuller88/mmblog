@@ -21,7 +21,7 @@ faq:
 
 Hallo — ich bin **Martin Müller**. Ich baue und betreibe **Cloud- und KI-Systeme** für Teams, die echte Umsetzung von Senior-Leuten wollen, nicht nur Folien und Account-Management. Über meine **[One-Man Agency](/one-man-agency-de/)** bekommst du Agentur-Qualität von einer Person plus KI-Werkzeug — ohne Bench-Zeit, ohne Aufschlag.
 
-Mein Fokus: **Startups**. Junge Teams müssen schnell liefern, ohne gleich ein ganzes Plattform-Team einzustellen — ich bringe dich von der Idee zum sicheren, skalierbaren Produkt auf AWS, mit KI dort, wo sie sich wirklich lohnt, und begleite dich beim Wachsen.
+Mein Fokus: **Startups & KMUs**. Junge Teams und wachsende Mittelständler müssen schnell liefern, ohne gleich ein ganzes Plattform-Team einzustellen — ich bringe dich von der Idee zum sicheren, skalierbaren Produkt auf AWS, mit KI dort, wo sie sich wirklich lohnt, und begleite dich beim Wachsen.
 
 ## Was ich für dich tun kann
 
