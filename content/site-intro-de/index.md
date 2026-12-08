@@ -36,7 +36,7 @@ Echte Cases wie **HalloCasa** und **HDI Cyquins** findest du auf der [Agency-Sei
 
 ## Frag meinen KI-Assistenten
 
-Du hast gleich eine Frage? **Scroll ans Ende dieser Seite** — dort wartet ein interaktiver KI-Chat. Frag nach Leistungen, Preismodellen, bisherigen Projekten oder ob dein Vorhaben passt. Er antwortet sofort, rund um die Uhr.
+Du hast gleich eine Frage? Nutze den **KI-Assistenten** — die Chat-Blase **unten rechts** auf dieser Site. Frag nach Leistungen, Preismodellen, bisherigen Projekten oder ob dein Vorhaben passt. Er antwortet sofort, rund um die Uhr.
 
 ## Mehr
 

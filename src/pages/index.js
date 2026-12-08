@@ -1,15 +1,29 @@
 import React from "react"
-import { Link, graphql } from "gatsby"
+import { Link, graphql, navigate } from "gatsby"
 import "./post.css"
 import Layout from "../components/layout"
 import MetaTags from "../components/Metatags"
 import HomeAgencyPitch from "../components/HomeAgencyPitch"
 import HomeNewsBanner from "../components/HomeNewsBanner"
+import HomeSiteIntro from "../components/HomeSiteIntro"
 import { generateStructuredData } from "../utils/seo"
+import {
+ homeLangPostTag,
+ readHomeLangFromWindow,
+} from "../utils/homeLang"
 
-const homeTitle = "Martin Mueller — AWS CDK, Serverless & GEO"
-const homeDescription =
- "AWS CDK, serverless, and GEO for visibility in Google and AI answers. Field notes and consulting by Martin Mueller, AWS Solutions Architect."
+const HOME_META = {
+ en: {
+  title: "Martin Mueller — AWS CDK, Serverless & GEO",
+  description:
+   "AWS CDK, serverless, and GEO for visibility in Google and AI answers. Field notes and consulting by Martin Mueller, AWS Solutions Architect.",
+ },
+ de: {
+  title: "Martin Mueller — AWS CDK, Serverless & GEO",
+  description:
+   "AWS CDK, Serverless und GEO für Sichtbarkeit in Google und KI-Antworten. Feldnotizen und Beratung von Martin Mueller, AWS Solutions Architect.",
+ },
+}
 
 export const PreviewPost = (props) => {
  //   if (!props.node) return null
@@ -42,24 +56,50 @@ export const PreviewPost = (props) => {
 }
 
 const IndexPage = (props) => {
- const postList = props.data.posts
+ const allEdges = props.data.posts.edges
  const siteUrl = props.data.site.siteMetadata.siteUrl
+ const [homeLang, setHomeLangState] = React.useState(readHomeLangFromWindow)
+
+ React.useEffect(() => {
+  const sync = () => setHomeLangState(readHomeLangFromWindow())
+  window.addEventListener("popstate", sync)
+  return () => window.removeEventListener("popstate", sync)
+ }, [])
+
+ const setHomeLang = (next) => {
+  const lang = next === "de" ? "de" : "en"
+  setHomeLangState(lang)
+  const params = new URLSearchParams(
+   typeof window !== "undefined" ? window.location.search : ""
+  )
+  if (lang === "de") params.set("lang", "de")
+  else params.delete("lang")
+  const search = params.toString()
+  navigate(search ? `/?${search}` : "/", { replace: true })
+ }
+
+ const postTag = homeLangPostTag(homeLang)
+ const postList = allEdges.filter(({ node }) =>
+  (node.frontmatter.tags || []).includes(postTag)
+ )
+ const meta = HOME_META[homeLang]
 
  return (
   <Layout>
    <MetaTags
-    title={homeTitle}
-    description={homeDescription}
+    title={meta.title}
+    description={meta.description}
     url={siteUrl}
     pathname="/"
     isArticle={false}
     extraJsonLd={generateStructuredData.person({
      url: siteUrl,
-     description: homeDescription,
+     description: meta.description,
     })}
    />
+   <HomeSiteIntro homeLang={homeLang} onLangChange={setHomeLang} />
    <HomeNewsBanner />
-   <HomeAgencyPitch />
+   <HomeAgencyPitch homeLang={homeLang} />
    <div className="href">
     <a href={`tags/de`}>de</a>, <a href={`tags/eng`}>eng</a>,{" "}
     <a href={`tags`}>tags</a>,{" "}
@@ -89,8 +129,8 @@ const IndexPage = (props) => {
    </div>
    {/* <iframe width="560" height="315" src="https://www.youtube.com/embed/4JYaGylXEMc" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe> */}
    <div>
-    {postList.edges.map(({ node }, i) => {
-     return <PreviewPost node={node} i={i} />
+    {postList.map(({ node }, i) => {
+     return <PreviewPost node={node} i={i} key={node.fields.slug} />
     })}
    </div>
   </Layout>
@@ -112,7 +152,7 @@ export const pageQuery = graphql`
     fileAbsolutePath: { regex: "/content/" }
     frontmatter: {
      show: { ne: "no" }
-     tags: { in: ["eng"] }
+     tags: { in: ["eng", "de"] }
     }
    }
   ) {
@@ -133,6 +173,7 @@ export const pageQuery = graphql`
        }
       }
       show
+      tags
      }
     }
    }

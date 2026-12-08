@@ -36,7 +36,7 @@ Real case studies like **HalloCasa** and **HDI Cyquins** are on the [agency page
 
 ## Ask my AI assistant
 
-Got a question right now? **Scroll to the end of this page** — there's an interactive AI chat. Ask about my services, pricing models, past projects, or whether your project is a fit. It answers instantly, day or night.
+Got a question right now? Use the **AI assistant** — the chat bubble **bottom right** on this site. Ask about my services, pricing models, past projects, or whether your project is a fit. It answers instantly, day or night.
 
 ## More
 
