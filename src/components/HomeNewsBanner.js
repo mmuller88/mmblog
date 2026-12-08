@@ -2,6 +2,7 @@ import React, { useCallback, useState } from "react"
 import { Link } from "gatsby"
 import { homeNewsItems } from "../data/homeNews"
 import ImageLightbox from "./ImageLightbox"
+import HomeAnchorHeading from "./HomeAnchorHeading"
 
 const langs = ["en", "de"]
 
@@ -149,13 +150,18 @@ const HomeNewsBanner = () => {
  const items = homeNewsItems.filter((item) => item.enabled)
  if (!items.length) return null
 
+ const newsTitle = lang === "de" ? "Aktuelles" : "News"
+ const copiedToast = lang === "de" ? "Kopiert!" : "Copied!"
+
  return (
   <section
-   id="home-news"
-   aria-label="News"
-   className="mb-10 scroll-mt-8"
+   aria-labelledby="home-news"
+   className="mb-10"
    data-testid="home-news"
   >
+   <HomeAnchorHeading id="home-news" copiedLabel={copiedToast}>
+    {newsTitle}
+   </HomeAnchorHeading>
    <div className="flex flex-col gap-4">
    {items.map((item) => (
     <NewsCard

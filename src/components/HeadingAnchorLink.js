@@ -13,7 +13,7 @@ const HeadingAnchorLink = ({
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" })
   const { origin, pathname, search } = window.location
   window.history.replaceState(null, "", `${pathname}${search}#${id}`)
-  const url = `${origin}${pathname}#${id}`
+  const url = `${origin}${pathname}${search}#${id}`
   if (navigator.clipboard?.writeText) {
    navigator.clipboard
     .writeText(url)

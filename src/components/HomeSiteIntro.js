@@ -1,6 +1,7 @@
 import React from "react"
 import { Link } from "gatsby"
 import { markAudioAutoplayFromClick } from "../utils/audioAutoplay"
+import HomeAnchorHeading from "./HomeAnchorHeading"
 
 const COPY = {
  en: {
@@ -11,6 +12,7 @@ const COPY = {
   href: "/blog/site-intro/",
   langLabel: "Language",
   deSwitch: "Deutsch",
+  copiedToast: "Copied!",
  },
  de: {
   title: "90-Sekunden-Intro",
@@ -20,6 +22,7 @@ const COPY = {
   href: "/blog/site-intro-de/",
   langLabel: "Sprache",
   deSwitch: "Deutsch",
+  copiedToast: "Kopiert!",
  },
 }
 
@@ -34,12 +37,13 @@ const HomeSiteIntro = ({ homeLang, onLangChange }) => {
    data-testid="home-site-intro"
   >
    <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-    <h2
+    <HomeAnchorHeading
      id="home-intro"
      className="mb-0 font-sans text-xl font-bold text-gray-900 dark:text-gray-100 sm:text-2xl"
+     copiedLabel={copy.copiedToast}
     >
      {copy.title}
-    </h2>
+    </HomeAnchorHeading>
     <div
      className="flex items-center gap-2 text-sm"
      role="group"
