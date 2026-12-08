@@ -8,6 +8,8 @@ tags: ["de", "2026", "intro", "nofeed"]
 engUrl: https://martinmueller.dev/blog/site-intro
 pruneLength: 50
 audio: "audio.mp3"
+audioTiming: "audio-timing.json"
+audioProvider: elevenlabs
 faq:
   - q: "Wer ist Martin Müller?"
     a: "AI-Agent-Builder und AWS Community Builder — Full-Stack-Beratung, Cloud-Security und OpenClaw-nahe Automatisierung. Sitz in Deutschland, Kunden in DACH und international."
