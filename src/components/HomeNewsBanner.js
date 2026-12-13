@@ -131,25 +131,43 @@ const NewsCard = ({ item, lang, setLang, onZoom }) => {
       <p className="mb-5 text-base leading-relaxed text-violet-100/95">
        {copy.body}
       </p>
-      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
-       <a
-        href={copy.deckUrl}
-        className="inline-flex items-center justify-center rounded-lg bg-teal-400 px-5 py-3 text-center font-semibold text-violet-950 no-underline shadow-md transition hover:bg-teal-300 hover:text-violet-950 hover:no-underline"
-       >
-        {copy.slidesLabel}
-       </a>
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+       {copy.deckUrl ? (
+        <a
+         href={copy.deckUrl}
+         className="inline-flex items-center justify-center rounded-lg bg-teal-400 px-5 py-3 text-center font-semibold text-violet-950 no-underline shadow-md transition hover:bg-teal-300 hover:text-violet-950 hover:no-underline"
+        >
+         {copy.slidesLabel}
+        </a>
+       ) : (
+        <a
+         href={copy.eventUrl}
+         className="inline-flex items-center justify-center rounded-lg bg-teal-400 px-5 py-3 text-center font-semibold text-violet-950 no-underline shadow-md transition hover:bg-teal-300 hover:text-violet-950 hover:no-underline"
+        >
+         {copy.eventLabel}
+        </a>
+       )}
        <Link
         to={copy.postPath}
         className="inline-flex items-center justify-center rounded-lg border-2 border-white/70 bg-white/10 px-5 py-3 font-semibold text-white no-underline backdrop-blur-sm transition hover:border-white hover:bg-white/20 hover:text-white hover:no-underline"
        >
         {copy.postLabel}
        </Link>
-       <a
-        href={copy.eventUrl}
-        className="inline-flex items-center justify-center px-2 py-3 text-sm font-medium text-violet-200 underline-offset-4 hover:text-white hover:underline"
-       >
-        {copy.eventLabel}
-       </a>
+       {copy.deckUrl ? (
+        <a
+         href={copy.eventUrl}
+         className="inline-flex items-center justify-center px-2 py-3 text-sm font-medium text-violet-200 underline-offset-4 hover:text-white hover:underline"
+        >
+         {copy.eventLabel}
+        </a>
+       ) : copy.linkedinUrl ? (
+        <a
+         href={copy.linkedinUrl}
+         className="inline-flex items-center justify-center px-2 py-3 text-sm font-medium text-violet-200 underline-offset-4 hover:text-white hover:underline"
+        >
+         {copy.linkedinLabel || "LinkedIn"}
+        </a>
+       ) : null}
       </div>
      </div>
     </div>

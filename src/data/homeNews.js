@@ -10,15 +10,14 @@ export const homeNewsItems = [
    title: "Wed 16 Dec — live AWS agent re:Cap (KI Stammtisch)",
    subtitle: "~30 min · hybrid · AI Builder Meetup, Ludwigslust",
    body:
-    "Not a blog post — a live session. I’ll walk through the agent storyline AWS used at re:Invent 2026 (models & harnesses → meaning/Context → Greenlight & registry → ops), using my Stammtisch deck. Q&A after. RSVP on Meetup (ai-builder-in-lulu). Want to run a re:Cap for your user group or company? I’ll help on LinkedIn.",
+    "Not a blog post — a live session. I’ll walk through the agent storyline AWS used at re:Invent 2026 (models & harnesses → meaning/Context → Greenlight & registry → ops). Q&A after. Want to run a re:Cap for your user group or company? I’ll help on LinkedIn.",
    summaryHint: "Tap to expand",
-   slidesLabel: "Preview slides",
    postLabel: "KI Stammtisch talks",
    postPath: "/talks/ki-stammtisch/",
    eventLabel: "Meetup RSVP",
    eventUrl: "https://www.meetup.com/ai-builder-in-lulu-und-umgebung/",
-   deckUrl:
-    "https://mmuller88.github.io/presentations/ki-stammtisch-reinvent-2026/?utm_source=martinmueller&utm_medium=home",
+   linkedinLabel: "LinkedIn",
+   linkedinUrl: "https://www.linkedin.com/in/martinmuellerdev/",
    videoTitle: "AWS re:Invent 2026 re:Cap Kit — Agentic AI",
    imageAlt:
     "Official AWS re:Invent 2026 re:Cap Kit slide — Agentic AI edition (community presenter deck)",
