@@ -94,9 +94,9 @@ const NewsCard = ({ item, lang, setLang, onZoom }) => {
      </div>
     </div>
    </summary>
-   <div className="border-t border-white/10 p-6 sm:p-8">
-    <div className="flex flex-col gap-6 lg:flex-row lg:items-center">
-     <div className="mx-auto w-full max-w-xl shrink-0">
+   <div className="border-t border-white/10 p-4 sm:p-6">
+    <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-2 md:gap-6">
+     <div className="min-w-0 md:max-w-none">
       {item.video ? (
        <video
         key={`${item.id}-${lang}`}
@@ -105,19 +105,26 @@ const NewsCard = ({ item, lang, setLang, onZoom }) => {
         preload="metadata"
         poster={item.video.poster}
         aria-label={copy.videoTitle}
-        className="mb-0 aspect-video w-full rounded-xl bg-violet-950 object-contain"
+        className="mb-0 aspect-video w-full max-h-[min(50vh,280px)] rounded-xl bg-violet-950 object-contain md:max-h-none"
        >
         <source src={item.video.src} type="video/mp4" />
        </video>
       ) : (
-       <img
-        src={item.thumbUrl}
-        alt={copy.imageAlt}
-        className="mb-0 aspect-video w-full rounded-xl bg-violet-950 object-cover"
-       />
+       <button
+        type="button"
+        aria-label={zoomLabel}
+        className="!m-0 block w-full cursor-zoom-in !appearance-none !border-0 !bg-transparent !p-0"
+        onClick={() => onZoom({ src: item.thumbUrl, alt: copy.imageAlt })}
+       >
+        <img
+         src={item.thumbUrl}
+         alt={copy.imageAlt}
+         className="mb-0 max-h-48 w-full rounded-xl bg-white/95 object-contain p-2 sm:max-h-56 md:max-h-[min(42vh,320px)] md:min-h-[200px]"
+        />
+       </button>
       )}
      </div>
-     <div className="min-w-0 flex-1 text-center lg:text-left">
+     <div className="min-w-0 text-left">
       <p className="mb-3 text-lg font-semibold text-violet-200">
        {copy.subtitle}
       </p>
