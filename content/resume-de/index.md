@@ -20,6 +20,7 @@ Begeisterter Full Stack Entwickler. Ich mag es viele unterschiedliche und nützl
 
 - AWS Professional Solution Architect certified [![pic](../resume/cert.png) Verification Link](https://martinmueller.dev/aws-cert)
 - Prowler **PCSC Practitioner** (Prowler Cloud Security Champion) [![Badge](../resume/pcsc-practitioner.png) Prüfen](https://academy.prowler.com/verify/PCSC-2026-KA4W-Z2Y7)
+- Prowler **PCSC Course Completed** (Prowler Cloud Security Champion) [![Badge](../resume/pcsc-course.png) Prüfen](https://academy.prowler.com/verify/PCSC-2026-K6QK-S1WB)
 - AWS Community Builder
 - TypeScript, Java, JavaScript, Angular, React
 - AWS Lambda, EC2, CDK, DynamoDB and many more

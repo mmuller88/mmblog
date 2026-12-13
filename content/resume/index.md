@@ -23,6 +23,7 @@ Passionate about making AI agents practical and production-ready. From LLM orche
 
 - 🏆 AWS Professional Solution Architect certified [![pic](../resume/cert.png) Verification Link](https://martinmueller.dev/aws-cert)
 - 🛡️ Prowler **PCSC Practitioner** (Prowler Cloud Security Champion) [![badge](../resume/pcsc-practitioner.png) Verify](https://academy.prowler.com/verify/PCSC-2026-KA4W-Z2Y7)
+- 🛡️ Prowler **PCSC Course Completed** (Prowler Cloud Security Champion) [![badge](../resume/pcsc-course.png) Verify](https://academy.prowler.com/verify/PCSC-2026-K6QK-S1WB)
 - ☁️ AWS Community Builder (since 2022)
 - 🤖 **AI & Agents:** OpenClaw, LLM orchestration, MCP (Model Context Protocol), RAG, Vector DBs
 - ⚡ **Cloud:** AWS CDK, Lambda, DynamoDB, S3, ECS, CloudFront, Bedrock, AgentCore

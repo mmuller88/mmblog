@@ -8,6 +8,7 @@ import {
 const AWS_CERT_IMAGE =
   "/one-man-agency/aws-certified-solutions-architect-professional.png"
 const PCSC_BADGE_IMAGE = "/one-man-agency/pcsc-practitioner.png"
+const PCSC_COURSE_BADGE_IMAGE = "/one-man-agency/pcsc-course.png"
 const AWS_LOGO = "/one-man-agency/aws-logo.svg"
 
 const OneManAgencyTrust = ({ trust }) => {
@@ -19,7 +20,7 @@ const OneManAgencyTrust = ({ trust }) => {
         <SectionHeading id="aws-credentials" className="mb-6">
           {trust.credentialsHeading}
         </SectionHeading>
-        <div className="mx-auto mb-14 grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-3">
+        <div className="mx-auto mb-14 grid max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <a
             href={trust.sapHref}
             className="flex flex-col items-center gap-3 rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm transition-shadow hover:shadow-md dark:border-slate-700 dark:bg-slate-900"
@@ -34,24 +35,40 @@ const OneManAgencyTrust = ({ trust }) => {
             </p>
             <p className="mb-0 text-xs text-brand">{trust.verifyLabel}</p>
           </a>
-          {trust.pcscHref ? (
-            <a
-              href={trust.pcscHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex flex-col items-center gap-3 rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm transition-shadow hover:shadow-md dark:border-slate-700 dark:bg-slate-900"
-            >
-              <img
-                src={PCSC_BADGE_IMAGE}
-                alt={trust.pcscAlt}
-                className="mb-0 size-28 object-contain"
-              />
-              <p className="mb-0 text-sm font-semibold text-gray-800 dark:text-gray-200">
-                {trust.pcscTitle}
-              </p>
-              <p className="mb-0 text-xs text-brand">{trust.pcscVerifyLabel}</p>
-            </a>
-          ) : null}
+          {[
+            trust.pcscHref && {
+              href: trust.pcscHref,
+              img: PCSC_BADGE_IMAGE,
+              alt: trust.pcscAlt,
+              title: trust.pcscTitle,
+            },
+            trust.pcscCourseHref && {
+              href: trust.pcscCourseHref,
+              img: PCSC_COURSE_BADGE_IMAGE,
+              alt: trust.pcscCourseAlt,
+              title: trust.pcscCourseTitle,
+            },
+          ]
+            .filter(Boolean)
+            .map((badge) => (
+              <a
+                key={badge.href}
+                href={badge.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col items-center gap-3 rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm transition-shadow hover:shadow-md dark:border-slate-700 dark:bg-slate-900"
+              >
+                <img
+                  src={badge.img}
+                  alt={badge.alt}
+                  className="mb-0 size-28 object-contain"
+                />
+                <p className="mb-0 text-sm font-semibold text-gray-800 dark:text-gray-200">
+                  {badge.title}
+                </p>
+                <p className="mb-0 text-xs text-brand">{trust.pcscVerifyLabel}</p>
+              </a>
+            ))}
           <a
             href={trust.partnerHref}
             target="_blank"

@@ -102,6 +102,10 @@ export const oneManAgencyContent = {
     "https://academy.prowler.com/verify/PCSC-2026-KA4W-Z2Y7",
    pcscAlt: "PCSC Practitioner — Prowler Cloud Security Champion",
    pcscTitle: "PCSC Practitioner",
+   pcscCourseHref:
+    "https://academy.prowler.com/verify/PCSC-2026-K6QK-S1WB",
+   pcscCourseAlt: "PCSC Course Completed — Prowler Cloud Security Champion",
+   pcscCourseTitle: "PCSC Course Completed",
    pcscVerifyLabel: "Verify badge →",
    partnerLabel: "AWS Partner Network",
    partnerSub: "APN member — consulting & solutions on AWS",
@@ -427,6 +431,10 @@ export const oneManAgencyContent = {
     "https://academy.prowler.com/verify/PCSC-2026-KA4W-Z2Y7",
    pcscAlt: "PCSC Practitioner — Prowler Cloud Security Champion",
    pcscTitle: "PCSC Practitioner",
+   pcscCourseHref:
+    "https://academy.prowler.com/verify/PCSC-2026-K6QK-S1WB",
+   pcscCourseAlt: "PCSC Course Completed — Prowler Cloud Security Champion",
+   pcscCourseTitle: "PCSC Course Completed",
    pcscVerifyLabel: "Badge prüfen →",
    partnerLabel: "AWS Partner Network",
    partnerSub: "APN-Mitglied — Beratung & Lösungen auf AWS",
