@@ -1,6 +1,46 @@
 /** Newest first. Flip `enabled` to false to take one item down. */
 export const homeNewsItems = [
  {
+  id: "develup-reinvent-recap-dec-2026",
+  enabled: true,
+  thumbUrl: "/develup-meetup/develup-ludwigslust.jpg?v=1",
+  video: null,
+  en: {
+   badge: "Meetup",
+   title: "re:Invent KI recap — AI Builder at DeveLUP, Wed 16 Dec",
+   subtitle: "18:00–21:00 · hybrid · Garnisonsstraße 7, Ludwigslust",
+   body:
+    "At the next AI Builder meetup I walk through my AWS re:Invent agent recap (Ergo, Context, Greenlight, ops) — same story as the slides, casual Stammtisch format. RSVP: meetup.com/ai-builder-in-lulu-und-umgebung. Want to co-present or prepare a re:Cap for your team, user group, or company? Message me on LinkedIn.",
+   summaryHint: "Tap to expand",
+   slidesLabel: "Slides (deck)",
+   postLabel: "About DeveLUP",
+   postPath: "/blog/develup-zukunftszentrum-de/",
+   eventLabel: "LinkedIn",
+   eventUrl: "https://www.linkedin.com/in/martinmuellerdev/",
+   deckUrl:
+    "https://mmuller88.github.io/presentations/ki-stammtisch-reinvent-2026/?utm_source=martinmueller&utm_medium=home",
+   videoTitle: "DeveLUP Zukunftszentrum Ludwigslust",
+   imageAlt: "DeveLUP Zukunftszentrum in Ludwigslust",
+  },
+  de: {
+   badge: "Stammtisch",
+   title: "re:Invent-KI-Recap — AI Builder im DeveLUP, Mi 16. Dez.",
+   subtitle: "18:00–21:00 · hybrid · Garnisonsstraße 7, Ludwigslust",
+   body:
+    "Beim nächsten KI-Stammtisch AI Builder zeige ich meinen AWS-re:Invent-Rückblick zu Agenten (Ergo, Context, Greenlight, Betrieb) — dieselbe Story wie in den Folien, locker zum Mitreden. Du willst dabei sein, mitpräsentieren oder einen re:Cap für Team, Community oder Firma vorbereiten? Schreib mir auf LinkedIn — ich helfe gern bei Struktur und Fokus.",
+   summaryHint: "Aufklappen",
+   slidesLabel: "Folien (Deck)",
+   postLabel: "Zum DeveLUP-Post",
+   postPath: "/blog/develup-zukunftszentrum-de/",
+   eventLabel: "LinkedIn",
+   eventUrl: "https://www.linkedin.com/in/martinmuellerdev/",
+   deckUrl:
+    "https://mmuller88.github.io/presentations/ki-stammtisch-reinvent-2026/?utm_source=martinmueller&utm_medium=home",
+   videoTitle: "DeveLUP Zukunftszentrum Ludwigslust",
+   imageAlt: "DeveLUP Zukunftszentrum in Ludwigslust",
+  },
+ },
+ {
   id: "reinvent-2026",
   enabled: true,
   thumbUrl: "/aws-reinvent-2026-first-time/booth-floor.jpg?v=3",
@@ -39,51 +79,6 @@ export const homeNewsItems = [
    deckUrl: "https://prowler.com?utm_source=martinmueller&utm_medium=home",
    videoTitle: "Prowler-Pitch, 30 Sekunden",
    imageAlt: "Prowler-Stand auf der AWS re:Invent, The Venetian",
-  },
- },
- {
-  id: "hanseatic-2026",
-  enabled: true,
-  thumbUrl: "/hanseatic-hackathon/team-hanse.jpg",
-  video: {
-   src: "/hanseatic-hackathon/ideen-enricher-pitch.mp4?v=1",
-   poster: "/hanseatic-hackathon/ideen-enricher-pitch.jpg?v=1",
-  },
-  en: {
-   badge: "News",
-   title: "Hanseatic Hackathon Lübeck, 13–14 Nov 2026",
-   subtitle: "Ideen-Enricher for Stadtwerke Lübeck",
-   body:
-    "48 hours at the Bauforum, TH Lübeck. Team Hanse built an Ideen-Enricher: ideas arrive with 4 of 24 fields, two agents propose the rest with a source, and a person decides.",
-   summaryHint: "Tap to expand",
-   slidesLabel: "View slides",
-   postLabel: "Read the recap",
-   postPath: "/blog/hanseatic-hackathon-2026/",
-   eventLabel: "Program",
-   eventUrl:
-    "https://hanse-innovation-campus.de/de/hanseatic-hackathon-2026-programm",
-   deckUrl:
-    "https://mmuller88.github.io/presentations/ki-stammtisch-hanseatic-2026/?utm_source=martinmueller&utm_medium=home",
-   videoTitle: "Ideen-Enricher pitch, 48 seconds",
-   imageAlt: "Team Hanse at the Hanseatic Hackathon",
-  },
-  de: {
-   badge: "Neu",
-   title: "Hanseatic Hackathon Lübeck, 13.–14. Nov. 2026",
-   subtitle: "Ideen-Enricher für die Stadtwerke Lübeck",
-   body:
-    "48 Stunden im Bauforum der TH Lübeck. Team Hanse hat einen Ideen-Enricher gebaut: Ideen kommen mit 4 von 24 Feldern, zwei Agenten schlagen den Rest mit Quelle vor, der Mensch entscheidet.",
-   summaryHint: "Aufklappen",
-   slidesLabel: "Folien",
-   postLabel: "Zum Beitrag",
-   postPath: "/blog/hanseatic-hackathon-2026-de/",
-   eventLabel: "Programm",
-   eventUrl:
-    "https://hanse-innovation-campus.de/de/hanseatic-hackathon-2026-programm",
-   deckUrl:
-    "https://mmuller88.github.io/presentations/ki-stammtisch-hanseatic-2026/?utm_source=martinmueller&utm_medium=home",
-   videoTitle: "Ideen-Enricher-Pitch, 48 Sekunden",
-   imageAlt: "Team Hanse beim Hanseatic Hackathon",
   },
  },
 ]
