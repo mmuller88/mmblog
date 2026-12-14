@@ -11,19 +11,19 @@
     "test:seo-report": "node --import tsx --test lambda/lib/seo-report.blog.test.ts"
   },
   "dependencies": {
-    "@aws-sdk/client-cloudwatch": "^3.1178.0",
-    "@aws-sdk/client-dynamodb": "^3.1178.0",
-    "@aws-sdk/client-secrets-manager": "^3.1178.0",
-    "@aws-sdk/client-sesv2": "^3.1178.0",
-    "@aws-sdk/lib-dynamodb": "^3.1178.0",
+    "@aws-sdk/client-cloudwatch": "^3.1189.0",
+    "@aws-sdk/client-dynamodb": "^3.1189.0",
+    "@aws-sdk/client-secrets-manager": "^3.1189.0",
+    "@aws-sdk/client-sesv2": "^3.1189.0",
+    "@aws-sdk/lib-dynamodb": "^3.1189.0",
     "aws-cdk-lib": "^2.278.0",
     "cdk-nag": "^3.1.0",
     "constructs": "^10.4.2"
   },
   "devDependencies": {
-    "@types/aws-lambda": "^8.10.164",
-    "@types/node": "^26.6.11",
-    "aws-cdk": "^2.1149.0",
+    "@types/aws-lambda": "^8.10.165",
+    "@types/node": "^26.6.12",
+    "aws-cdk": "^2.1150.0",
     "esbuild": "^0.28.2",
     "ts-node": "^10.9.2",
     "tsx": "^4.20.0",
