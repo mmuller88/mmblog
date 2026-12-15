@@ -9,6 +9,15 @@ pruneLength: 50
 audio: "audio.mp3"
 audioTiming: "audio-timing.json"
 audioProvider: elevenlabs
+faq:
+  - q: "What does this CDK example deploy?"
+    a: "A TypeScript CDK app based on the AWS sample with API Gateway, Lambda, and DynamoDB CRUD. The repo is github.com/mmuller88/cdk-example."
+  - q: "What do you need before the first deploy?"
+    a: "An AWS account, IAM access keys, Node, NPM, and the AWS CDK CLI. Local deploys use ~/.aws/credentials. The post uses region eu-west-2."
+  - q: "How does Travis deploy it?"
+    a: "A push to master runs the same install, build, and cdk deploy steps. Travis holds the AWS keys plus the CDK account and region as encrypted environment variables."
+  - q: "How is the API tested after deploy?"
+    a: "Postman collections run in CI with Newman. They call the API Gateway REST API and check status codes and response values."
 ---
 
 Ahoy AWS folks

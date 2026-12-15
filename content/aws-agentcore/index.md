@@ -8,6 +8,7 @@ tags: [ "aws", "ai-agent", "agentcore", "bedrock", "eng", "2026"] #nofeed
 pruneLength: 50
 audio: "audio.mp3"
 audioTiming: "audio-timing.json"
+audioProvider: elevenlabs
 faq:
   - q: "What is AWS Bedrock AgentCore?"
     a: "AgentCore is AWS's managed runtime for AI agents. Think of it as 'Fargate for AI agents' - you bring your container, AWS handles scaling, networking, and infrastructure. It provides container-based deployment, VPC networking, managed Chromium browser for web automation, built-in conversation memory, and SSE streaming for real-time updates."

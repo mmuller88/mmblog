@@ -16,6 +16,7 @@ tags:
 gerUrl: https://martinmueller.dev/blog/aws-esc-de
 audio: "audio.mp3"
 audioTiming: "audio-timing.json"
+audioProvider: elevenlabs
 pruneLength: 50
 faq:
   - q: "What is the AWS European Sovereign Cloud (ESC)?"
@@ -134,8 +135,8 @@ Common pattern: not org-wide big bang, but **sovereignty-critical workloads** �
 
 ![SCHUFA: sovereign credit data platform](case-finance.png)
 
-**Sector:** Financial data / credit bureau  
-**Why ESC:** 69 million consumer records; isolated EU infra, EU-only staff, no access from outside Europe — sovereignty without sacrificing innovation.  
+**Sector:** Financial data / credit bureau
+**Why ESC:** 69 million consumer records; isolated EU infra, EU-only staff, no access from outside Europe — sovereignty without sacrificing innovation.
 **What is known:**
 
 - Migration from **on-premises and other cloud workloads** to ESC
@@ -150,8 +151,8 @@ Common pattern: not org-wide big bang, but **sovereignty-critical workloads** �
 
 ![Diehl Metering: sovereign metering data platform](case-metering.png)
 
-**Sector:** Smart metering (water/energy), B2B2G  
-**Why ESC:** Public-sector customers (utilities, waterworks) require EU data residency and EU operations.  
+**Sector:** Smart metering (water/energy), B2B2G
+**Why ESC:** Public-sector customers (utilities, waterworks) require EU data residency and EU operations.
 **What is known:**
 
 - **Smart metering data platform** on ESC
@@ -167,8 +168,8 @@ Common pattern: not org-wide big bang, but **sovereignty-critical workloads** �
 
 ![Healthcare: sovereign AI research](case-health.png)
 
-**Sector:** University medicine / research  
-**Why ESC:** Health data at scale under German and European sovereignty expectations.  
+**Sector:** University medicine / research
+**Why ESC:** Health data at scale under German and European sovereignty expectations.
 **What is known:**
 
 - **IKIM** (Institute for AI in Medicine) uses ESC as foundation for AI research
@@ -181,8 +182,8 @@ Common pattern: not org-wide big bang, but **sovereignty-critical workloads** �
 
 ### Medizinische Universität Lausitz – Carl Thiem — regional health ecosystem
 
-**Sector:** Healthcare / research (Brandenburg)  
-**Why ESC:** Sovereign digital foundation for the "healthcare model region Lusatia".  
+**Sector:** Healthcare / research (Brandenburg)
+**Why ESC:** Sovereign digital foundation for the "healthcare model region Lusatia".
 **What is known:**
 
 - Connecting **hospitals, research, regional partners**
@@ -195,8 +196,8 @@ Common pattern: not org-wide big bang, but **sovereignty-critical workloads** �
 
 ### ITZBund — federal IT
 
-**Sector:** Public sector  
-**Why ESC:** Central federal IT provider — strictest protection and sovereignty requirements.  
+**Sector:** Public sector
+**Why ESC:** Central federal IT provider — strictest protection and sovereignty requirements.
 **What is known:** Commitment to ESC with full AWS service catalog; **no** public workload list (expected for federal IT).
 
 **Source:** [AWS ESC Customers](https://aws.eu/european-sovereign-cloud/customers/)
@@ -205,8 +206,8 @@ Common pattern: not org-wide big bang, but **sovereignty-critical workloads** �
 
 ### EWE AG — energy
 
-**Sector:** Energy / utilities  
-**Why ESC:** Sensitive utility data and critical infrastructure; sovereignty as platform strategy.  
+**Sector:** Energy / utilities
+**Why ESC:** Sensitive utility data and critical infrastructure; sovereignty as platform strategy.
 **What is known:** ESC as part of **platform strategy** — no single named product, but clear strategic bet.
 
 **Source:** [AWS ESC Customers](https://aws.eu/european-sovereign-cloud/customers/) · [AWS Launch Press Release](https://press.aboutamazon.com/aws/2026/1/aws-launches-aws-european-sovereign-cloud-and-announces-expansion-across-europe)
@@ -215,8 +216,8 @@ Common pattern: not org-wide big bang, but **sovereignty-critical workloads** �
 
 ### Eterno Health — health SaaS (hybrid thinking)
 
-**Sector:** Outpatient care / practice software  
-**Why ESC:** Digitizing outpatient care across Europe — customers with explicit sovereignty requirements.  
+**Sector:** Outpatient care / practice software
+**Why ESC:** Digitizing outpatient care across Europe — customers with explicit sovereignty requirements.
 **What is known:**
 
 - Full stack on standard AWS today; ESC as **additional option** for sovereignty-sensitive deployments

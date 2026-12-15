@@ -2,9 +2,21 @@
 title: My first Experience with Powertools for AWS Lambda (TypeScript)
 show: "yes"
 date: "2023-12-24"
-image: "powerHero.png" 
+image: "powerHero.png"
 tags: ["eng", "2023", "aws", "powertools"]
+audio: "audio.mp3"
+audioTiming: "audio-timing.json"
+audioProvider: elevenlabs
 pruneLength: 50
+faq:
+  - q: "What is Powertools for AWS Lambda?"
+    a: "Utilities, patterns, and practices for Lambda in Python, TypeScript, Java, and .NET. Logging, tracing, and custom metrics are the pieces I started with."
+  - q: "Why did I adopt the Powertools logger?"
+    a: "It writes structured logs with levels I can query in CloudWatch Logs Insights. I use it on a Lambda that calls Bedrock and checks the model response."
+  - q: "Which other Powertools features did I try?"
+    a: "Parameters, so far to read Secrets Manager values defined in the CDK stack, and idempotency, which looked useful for cutting repeat Bedrock calls."
+  - q: "Does idempotency work with a Lambda response stream?"
+    a: "Not when I wrote this. Idempotency and Lambda stream responses could not be combined."
 ---
 
 Hi there,
@@ -50,7 +62,7 @@ Powertools has ana amazing Discord community. Make sure to not miss it!:
 - [Discord](https://discord.gg/82CkmT97ja)
 
 [Lee Gilmore](https://github.com/leegilmorecode):
-- https://github.com/leegilmorecode/embedded-aws-cloudwatch-dashboards/tree/main 
+- https://github.com/leegilmorecode/embedded-aws-cloudwatch-dashboards/tree/main
 
 ## Conclusion
 
@@ -69,4 +81,3 @@ OR
 And don't forget to visit my site
 
 <a href="https://martinmueller.dev"><img src="https://martinmueller.dev/static/84caa5292a6d0c37c48ae280d04b5fa6/a7715/joint.jpg" alt="drawing" width="400"/></a>
-

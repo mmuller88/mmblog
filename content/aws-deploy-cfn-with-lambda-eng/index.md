@@ -8,6 +8,15 @@ pruneLength: 50
 audio: "audio.mp3"
 audioTiming: "audio-timing.json"
 audioProvider: elevenlabs
+faq:
+  - q: "Why not run cdk deploy with context for each EC2?"
+    a: "Context is fixed after synth, so every user or VM type needs a new template and a full deploy. That is too slow when an API should create instances on demand."
+  - q: "How does the Lambda deploy the EC2 stack?"
+    a: "CDK synths the EC2 stack to a CloudFormation template. The NodejsFunction copies that JSON into the bundle. The handler reads it and calls createStack, updateStack, or deleteStack."
+  - q: "What triggers create, update, or delete?"
+    a: "A DynamoDB stream. A new image creates or updates the stack named stack-{userId}-{vmType}. An old image with no new image deletes it."
+  - q: "What do the CloudFormation parameters change?"
+    a: "userIdParam and vmTypeParam set the instance name and the UserId and VmType tags, so a frontend can find that customer's VM."
 ---
 
 Hi Folks!

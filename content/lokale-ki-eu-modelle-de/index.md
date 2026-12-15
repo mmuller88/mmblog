@@ -6,6 +6,8 @@ date: "2026-11-15"
 image: "index.png"
 tags: ["de", "2026", "ki", "llm", "dsgvo", "eu-hosting"]
 audio: "audio.mp3"
+audioTiming: "audio-timing.json"
+audioProvider: elevenlabs
 pruneLength: 50
 faq:
   - q: "Was ist lokale KI?"

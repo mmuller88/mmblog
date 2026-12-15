@@ -6,6 +6,7 @@ date: "2026-09-19"
 image: "index.png"
 audio: "audio.mp3"
 audioTiming: "audio-timing.json"
+audioProvider: elevenlabs
 tags: ["eng", "2026", "chatgpt", "ads", "openai", "marketing", "growth"]
 gerUrl: https://martinmueller.dev/blog/chatgpt-ads-learnings-de
 pruneLength: 50
