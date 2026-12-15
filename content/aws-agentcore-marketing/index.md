@@ -5,6 +5,15 @@ date: "2026-01-09"
 image: "robot-climbing.png"
 tags: [ "aws", "ai-agent", "agentcore", "bedrock", "eng", "2026", "nofeed"] #nofeed
 pruneLength: 50
+faq:
+  - q: "What is AWS Bedrock AgentCore?"
+    a: "AWS's managed runtime for AI agents. You bring a container; AWS handles scaling, networking, and infrastructure. This post treats it as Fargate for agents."
+  - q: "What did AgentCore run for ai-secure.dev?"
+    a: "A compliance scanner. The agent opens the site in AgentCore Browser, checks headers, TLS, and DNS, and returns a report for frameworks such as ISO 27001, NIST, SOC 2, and COBIT."
+  - q: "How does local development match production?"
+    a: "The same Docker image runs locally and in AgentCore. Local browsing uses a Playwright MCP image. Production uses AgentCore Browser, a managed Chromium, so you do not operate Playwright yourself."
+  - q: "How does this post keep scans cheap?"
+    a: "Haiku for simple turns, Sonnet for audits, message caching for about 90% off repeated context, and extended thinking left off unless a call needs it."
 ---
 
 ## Learnings
@@ -92,8 +101,8 @@ Scan Report
 // Simple tasks → Haiku (~10x cheaper)
 // Complex tasks → Sonnet
 const classification = classifyTask(prompt)
-const model = classification.complexity === 'simple' 
-  ? 'claude-haiku-4-5' 
+const model = classification.complexity === 'simple'
+  ? 'claude-haiku-4-5'
   : 'claude-sonnet-4-5'
 ```
 

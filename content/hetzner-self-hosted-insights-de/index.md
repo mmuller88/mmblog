@@ -20,6 +20,15 @@ engUrl: https://martinmueller.dev/blog/hetzner-self-hosted-insights
 audio: "audio.mp3"
 audioTiming: "audio-timing.json"
 pruneLength: 50
+faq:
+  - q: "Welcher Observability-Stack läuft auf Hetzner?"
+    a: "OpenTelemetry-Ingest, Grafana LGTM (Prometheus, Loki, Tempo) und Grafana Alloy auf den Static- und Supabase-VMs. Browser-RUM sowie Edge-Function-Traces und -Logs landen im selben Stack."
+  - q: "Verlässt Prod-Telemetrie die EU?"
+    a: "Nein. Metriken, Logs, Traces und Kostendaten bleiben auf den Hetzner-VMs. Dieses Setup schickt sie nicht an ein APM-SaaS von Drittanbietern."
+  - q: "Wie werden die Hetzner-Kosten überwacht?"
+    a: "Ein Production-Costs-Dashboard zieht live Hetzner-API-Preise nach Prometheus. Ein Grafana-Alert mailt Ops, wenn die geschätzten Infra-Kosten 50 Euro im Monat erreichen."
+  - q: "Wie prüfen KI-Agenten die Prod?"
+    a: "Grafana MCP mit einem read-only Viewer-Token. Der Agent führt PromQL und LogQL aus, sucht Dashboards und listet Alerts. Tool-Freigabe bleibt an. Infra-Änderungen laufen weiter über OpenTofu und CI."
 ---
 
 **Teil 1:** [EU-Produktion auf Hetzner](/hetzner-eu-production-de)

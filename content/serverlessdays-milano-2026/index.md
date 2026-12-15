@@ -6,6 +6,15 @@ date: "2026-10-14"
 image: "recap.jpg"
 tags: ["serverless", "aws", "openclaw", "nofeed"]
 pruneLength: 80
+faq:
+  - q: "When and where was ServerlessDays Milano 2026?"
+    a: "13 October 2026 at WAO Romolo C30, Viale Cassala. Independent and community-run, hosted by OverNet."
+  - q: "What was the talk?"
+    a: "The AI Factory That Never Sleeps: OpenClaw on a VPS, Telegram topics, GitHub from plan to PR to CI, and where AWS still fits. Slides are at mmuller88.github.io/presentations/milan-2026-ai-factory/."
+  - q: "Who keynoted?"
+    a: "Luca Mezzalira on serverless not being what you think, and Julian Wood on serverless compute for more kinds of workloads, including Lambda Web Functions."
+  - q: "Who ran the day?"
+    a: "Marco Giuseppini, Federico Tensi, and Dennis Dore, with volunteers on registration, AV, and MC. Headline sponsors Eleva and beSharp, gold sponsor Docebo."
 ---
 
 <!-- Publish: set show to "yes", add tag eng, drop nofeed. -->

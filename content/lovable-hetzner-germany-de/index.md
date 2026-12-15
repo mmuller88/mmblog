@@ -23,6 +23,15 @@ engUrl: https://martinmueller.dev/blog/lovable-hetzner-germany
 audio: "audio.mp3"
 audioTiming: "audio-timing.json"
 pruneLength: 50
+faq:
+  - q: "Warum reicht Lovables Standard-Hosting für DACH-Käufer oft nicht?"
+    a: "Netlify plus managed Supabase ist zum Bauen in Ordnung. B2B-Reviews in Deutschland, Österreich und der Schweiz wollen oft einen benennbaren Ort für Prod, Login und Daten, nicht eine US-Cloud-Region mit EU-Label."
+  - q: "Muss man Lovable verlassen?"
+    a: "Nein. Weiter in Lovable shippen. Dazu eine DACH-Prod auf Hetzner: React-App, self-hosted Supabase und Postgres auf EU-VMs. Dev bleibt auf dem Lovable-Stack."
+  - q: "Welche Open-Source-Software läuft in dieser Prod?"
+    a: "OpenTofu, React, nginx, self-hosted Supabase, Postgres und Grafana LGTM (Prometheus, Loki, Tempo) mit OpenTelemetry. Käufer können die Komponenten im Security-Review benennen."
+  - q: "Ist das eine DSGVO- oder Schweizer-Datenschutz-Beratung?"
+    a: "Nein. Es geht um die praktische Frage, wo Prod läuft. Die Schweiz liegt außerhalb der DSGVO. Hetzner, deutsches Unternehmen mit EU-Rechenzentren, ist für viele Schweizer Käufer eine glaubwürdige Antwort, kein Compliance-Versprechen."
 ---
 
 Du hast mit **Lovable** gebaut — React-App, Supabase-Auth, Postgres. Es funktioniert. Dann fragt dein erster **DACH**-Kunde oder Pilot: *Wo läuft Prod? Wo liegen Login und Daten?* Die Frage kommt in **Deutschland**, **Österreich** und der **Schweiz** im B2B schnell — besonders in HR, Health, Finance und allem, was Procurement oder ein Security-Fragebogen berührt.

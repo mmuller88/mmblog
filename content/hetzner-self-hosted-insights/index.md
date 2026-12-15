@@ -20,6 +20,15 @@ gerUrl: https://martinmueller.dev/blog/hetzner-self-hosted-insights-de
 audio: "audio.mp3"
 audioTiming: "audio-timing.json"
 pruneLength: 50
+faq:
+  - q: "What observability stack runs on Hetzner?"
+    a: "OpenTelemetry ingest, Grafana LGTM (Prometheus, Loki, Tempo), and Grafana Alloy on the static and Supabase VMs. Browser RUM plus edge-function traces and logs land in the same stack."
+  - q: "Does production telemetry leave the EU?"
+    a: "No. Metrics, logs, traces, and cost data stay on the Hetzner VMs. This setup does not send them to a third-party APM SaaS."
+  - q: "How is Hetzner spend watched?"
+    a: "A Production Costs dashboard pulls live Hetzner API prices into Prometheus. A Grafana alert emails ops when estimated infra cost hits EUR 50 per month."
+  - q: "How do AI agents inspect prod?"
+    a: "Grafana MCP with a read-only Viewer token. The agent runs PromQL and LogQL, searches dashboards, and lists alerts. Tool approval stays on. Infra changes still go through OpenTofu and CI."
 ---
 
 **Part 1:** [EU production on Hetzner](/hetzner-eu-production)

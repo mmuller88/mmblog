@@ -23,6 +23,15 @@ gerUrl: https://martinmueller.dev/blog/lovable-hetzner-germany-de
 audio: "audio.mp3"
 audioTiming: "audio-timing.json"
 pruneLength: 50
+faq:
+  - q: "Why is Lovable's default hosting a problem for DACH buyers?"
+    a: "Netlify plus managed Supabase is fine for building. German, Austrian, and Swiss B2B reviews often want a nameable place for prod, login, and data, not a US cloud region labeled EU."
+  - q: "Do you have to leave Lovable?"
+    a: "No. Keep shipping in Lovable. Add a DACH-facing prod on Hetzner: React app, self-hosted Supabase, and Postgres on EU VMs. Dev stays on the Lovable stack."
+  - q: "What open-source software runs in that prod?"
+    a: "OpenTofu, React, nginx, self-hosted Supabase, Postgres, and Grafana LGTM (Prometheus, Loki, Tempo) with OpenTelemetry. Buyers can name those components in a security review."
+  - q: "Does this post give GDPR or Swiss privacy advice?"
+    a: "No. It covers the practical question of where prod runs. Switzerland sits outside GDPR. Hetzner, a German company with EU datacenters, is a credible answer for many Swiss buyers, not a compliance claim."
 ---
 
 You built on **Lovable** — React app, Supabase auth, Postgres. It works. Then your first **DACH** customer or pilot asks: *Where is prod hosted? Where do login and data live?* That question shows up fast in **Germany**, **Austria**, and **Switzerland** B2B — especially HR, health, finance, and anything that touches procurement or a security questionnaire.

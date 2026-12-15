@@ -18,6 +18,15 @@ gerUrl: https://martinmueller.dev/blog/hetzner-eu-production-de
 audio: "audio.mp3"
 audioTiming: "audio-timing.json"
 pruneLength: 50
+faq:
+  - q: "Why did production move to Hetzner?"
+    a: "A German client needed production in the EU they can name: app, login, and Postgres on Hetzner VMs. Dev stayed on Netlify and managed Supabase."
+  - q: "Did the whole stack leave Netlify and Supabase?"
+    a: "No. dev.universe.arc-rider.com still uses Netlify and managed Supabase. Only prod at universe.arc-rider.com runs on Hetzner. The post says that split can land in one weekend."
+  - q: "What runs on the Hetzner prod environment?"
+    a: "The React app, self-hosted login, and Postgres, provisioned with OpenTofu and deployed by GitHub Actions. Observability on a separate VM is Part 2."
+  - q: "What changes when login leaves managed Supabase?"
+    a: "Prod OAuth and magic links need prod URLs and config. Copying the cloud Supabase dev setup is not enough. Dev and prod stay separate."
 ---
 
 **Part 2:** [Self-hosted insights on Hetzner](/hetzner-self-hosted-insights)

@@ -7,6 +7,15 @@ tags: ["peachbase", "ai-agent", "eng", "2026", "nofeed"]
 audio: "audio.mp3"
 audioTiming: "audio-timing.json"
 pruneLength: 50
+faq:
+  - q: "What problem does PeachBase solve in this post?"
+    a: "Context loss across agents and repos. Cursor, ChatGPT, and OpenClaw do not share memory. PeachBase is the layer any MCP client can write to and search."
+  - q: "What is PeachBase?"
+    a: "A serverless vector database in Rust on AWS Lambda. It combines ScaNN vector search with BM25 and hybrid fusion in a single .pdb file, with sub-50ms search past 100K documents."
+  - q: "Do you send embeddings yourself?"
+    a: "Not through the MCP server. It embeds text with Bedrock Titan Text Embeddings V2 (1024 dimensions) on insert and on semantic or hybrid search."
+  - q: "Which clients share that memory?"
+    a: "The post connects Claude Code, Cursor, Kiro, ChatGPT, OpenClaw, OpenAI Codex, and Manus to one endpoint and API key. A note stored in one client is searchable from the others."
 ---
 
 ## The Problem: Context Amnesia Across AI Agents

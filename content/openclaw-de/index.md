@@ -8,6 +8,13 @@ audio: "audio.mp3"
 audioTiming: "audio-timing.json"
 engUrl: https://martinmueller.dev/blog/openclaw-eng
 pruneLength: 50
+faq:
+  - q: "Was ist OpenClaw?"
+    a: "Eine Open-Source-KI-Agent-Plattform auf eigener Infrastruktur. Chat-Kanäle und Tools werden angebunden; der Assistent behält Kontext über Sessions hinweg."
+  - q: "Wie ist OpenClaw in diesem Beitrag gehostet?"
+    a: "Als Docker-Container auf einem Hostinger-VPS, mit Telegram als Hauptschnittstelle, angebunden an E-Mail, Kalender und GitHub."
+  - q: "Was automatisiert OpenClaw hier?"
+    a: "Routinearbeit wie GitHub-Issue-Triage und E-Mail-Management. Der Beitrag beschreibt jeden Use Case im Detail."
 ---
 
 Ich betreibe [OpenClaw](https://openclaw.ai) seit etwa einem Monat auf einem [Hostinger](https://www.hostinger.com/de?REFERRALCODE=MARTINMUELLER) VPS, und es hat meine Arbeitsweise grundlegend verändert. Was als "lass mal dieses AI-Agent-Ding ausprobieren" begann, wurde zu einem leistungsstarken Assistenten, der mir jede Woche Stunden spart — von GitHub-Issue-Triage bis E-Mail-Management.

@@ -7,6 +7,15 @@ tags: ["aws", "ai-agent", "strands", "typescript", "eng", "2026"]
 audio: "audio.mp3"
 audioTiming: "audio-timing.json"
 pruneLength: 50
+faq:
+  - q: "What is the Strands TypeScript SDK?"
+    a: "AWS's TypeScript SDK for production AI agents. It runs the loop of model response, tool calls, and tool results. This post uses it for the security audit agent behind ai-secure.dev."
+  - q: "Why Strands instead of LangChain or a raw model API?"
+    a: "LangChain is large. A raw Anthropic or OpenAI API does not orchestrate tools. Strands stays small, AWS-native, and streaming-first, with enough abstraction to ship."
+  - q: "How does the post cut agent cost?"
+    a: "Simple prompts go to Haiku, audits to Sonnet, and repeated context is cached (about 90% off on cache reads). A typical security audit lands around $0.08 to $0.15 instead of $0.40 or more without routing and caching."
+  - q: "How do users see progress during a long run?"
+    a: "Events stream over Server-Sent Events: text deltas, tool start and finish, and token usage. An OpenAI-compatible adapter also lets Cline chat with the agent before a custom UI exists."
 ---
 
 ## Introduction
@@ -150,7 +159,7 @@ const MODEL_PRICING = {
 
 function calculateCost(modelId, inputTokens, outputTokens, cacheReadTokens) {
   const pricing = MODEL_PRICING[modelId]
-  return (inputTokens * pricing.input + outputTokens * pricing.output 
+  return (inputTokens * pricing.input + outputTokens * pricing.output
           + cacheReadTokens * pricing.cacheRead) / 1_000_000
 }
 ```
@@ -162,38 +171,38 @@ Not every request needs your most powerful model. Route simple tasks to cheaper 
 ```typescript
 function classifyTask(prompt: string) {
   const lower = prompt.toLowerCase()
-  
+
   // Complex patterns → Sonnet
   const complexPatterns = [
     /security|vulnerabil|audit/i,
     /iso\s*27001|compliance/i,
     /investigate|analyze|assess/i,
   ]
-  
+
   // Simple patterns → Haiku (10x cheaper)
   const simplePatterns = [
     /^(hi|hello|hey)/i,
     /^(thanks|thank\s*you)/i,
     /^(yes|no|ok)/i,
   ]
-  
+
   for (const pattern of complexPatterns) {
     if (pattern.test(prompt)) {
       return { complexity: 'complex', model: 'claude-sonnet-4-5' }
     }
   }
-  
+
   for (const pattern of simplePatterns) {
     if (pattern.test(lower)) {
       return { complexity: 'simple', model: 'claude-haiku-4-5' }
     }
   }
-  
+
   // URLs always complex (security audits need full power)
   if (prompt.includes('http://') || prompt.includes('https://')) {
     return { complexity: 'complex', model: 'claude-sonnet-4-5' }
   }
-  
+
   return { complexity: 'complex', model: 'claude-sonnet-4-5' } // Default safe
 }
 ```
@@ -213,11 +222,11 @@ For real-time UX, stream agent events via Server-Sent Events (SSE):
 app.post('/invocations', async (req, res) => {
   res.setHeader('Content-Type', 'text/event-stream')
   res.setHeader('Cache-Control', 'no-cache')
-  
+
   const sendEvent = (type, data) => {
     res.write(`data: ${JSON.stringify({ type, ...data })}\n\n`)
   }
-  
+
   for await (const event of agent.stream(prompt)) {
     // Text streaming
     if (event.type === 'modelContentBlockDeltaEvent') {
@@ -226,7 +235,7 @@ app.post('/invocations', async (req, res) => {
         sendEvent('text', { content: delta.text })
       }
     }
-    
+
     // Tool execution tracking
     if (event.type === 'modelContentBlockStartEvent') {
       const start = event.start
@@ -234,17 +243,17 @@ app.post('/invocations', async (req, res) => {
         sendEvent('tool_start', { tool: start.name })
       }
     }
-    
+
     if (event.type === 'afterToolsEvent') {
       sendEvent('tool_end', { tool: currentTool })
     }
-    
+
     // Token usage
     if (event.type === 'modelMetadataEvent') {
       totalTokens += event.usage?.totalTokens || 0
     }
   }
-  
+
   sendEvent('done', { usage: { totalTokens } })
   res.end()
 })
@@ -268,19 +277,19 @@ This let me iterate on tools and prompts rapidly before touching frontend code.
 ```typescript
 export function createOpenAIAdapter(config) {
   const router = Router()
-  
+
   router.get('/v1/models', (_, res) => {
     res.json({
       data: [{ id: config.modelName, owned_by: 'strands-agents' }]
     })
   })
-  
+
   router.post('/v1/chat/completions', async (req, res) => {
     const { messages, stream } = req.body
     const prompt = extractPromptFromMessages(messages)
-    
+
     const { agent } = config.createAgent()
-    
+
     if (stream) {
       // Stream SSE chunks in OpenAI format
       res.setHeader('Content-Type', 'text/event-stream')
@@ -295,7 +304,7 @@ export function createOpenAIAdapter(config) {
       res.json({ choices: [{ message: { content: response } }] })
     }
   })
-  
+
   return router
 }
 
