@@ -14,7 +14,7 @@ faq:
     a: "Prowler Cloud runs deterministic security checks, so the same configuration always produces the same findings. Lighthouse AI works on top of those findings to explain, prioritize and act on them, while a human stays in control of decisions."
 ---
 
-I just finished the course on [Prowler Academy](https://academy.prowler.com). I work with Prowler every day as a partner and contractor, so I expected a refresher. I ended up learning a lot, and liking Prowler even more than before.
+I just finished the course on [Prowler Academy](https://academy.prowler.com). I'm a **Prowler community member** and use Prowler often, so I expected a refresher. I ended up learning a lot, and liking Prowler even more than before.
 
 ## The more lessons, the more I liked it
 
@@ -45,8 +45,18 @@ Prowler Cloud keeps a human in the loop. The AI can suggest and prepare, but a p
 
 Each lesson ends with a short questionnaire. Many of the wrong answer options are really funny distractors. It sounds like a small detail, but it kept me motivated through the whole course and made me actually read the questions.
 
+## What's next: PCSC certification
+
+Next up for me is the **PCSC** (Prowler Cloud Security Champion) practitioner exam. Finishing the Academy track already comes with a course badge — here's mine:
+
+[![PCSC Course Completed — Prowler Cloud Security Champion](pcsc-course.png)](https://academy.prowler.com/verify/PCSC-2026-K6QK-S1WB)
+
+[Verify the badge on Prowler Academy →](https://academy.prowler.com/verify/PCSC-2026-K6QK-S1WB)
+
+Once I pass the practitioner exam, I'll add that badge here too.
+
 ## Conclusion
 
-If you work in cloud security, or you're thinking about using Prowler, I recommend the course. Even as someone who uses Prowler daily, I came out with a clearer picture of where it's headed: deterministic checks as the foundation, Lighthouse AI on top, integrations into the tools teams already use, and a human making the final call.
+If you work in cloud security, or you're thinking about using Prowler, I recommend the course. Even as someone who uses Prowler often, I came out with a clearer picture of where it's headed: deterministic checks as the foundation, Lighthouse AI on top, integrations into the tools teams already use, and a human making the final call.
 
 Have you done the course too, or are you thinking about it? Let me know. I'm happy to talk about Prowler, Lighthouse AI or MCP setups.
