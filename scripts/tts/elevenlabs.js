@@ -93,7 +93,45 @@ function alignmentDuration(alignment) {
   return ends.length ? ends[ends.length - 1] : 0
 }
 
-function convert(text, voice) {
+function parseConvertResponse(body) {
+  if (!body.audio_base64 || !body.alignment) {
+    throw new Error("ElevenLabs response missing audio or alignment")
+  }
+  return {
+    mp3: Buffer.from(body.audio_base64, "base64"),
+    alignment: body.alignment,
+  }
+}
+
+async function convertViaApi(text, voice) {
+  const apiKey = process.env.ELEVENLABS_API_KEY
+  if (!apiKey) throw new Error("ELEVENLABS_API_KEY is not set")
+  const url = `https://api.elevenlabs.io/v1/text-to-speech/${voice.id}/with-timestamps`
+  const res = await fetch(url, {
+    method: "POST",
+    headers: {
+      "xi-api-key": apiKey,
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify({
+      text,
+      model_id: voice.model,
+      language_code: voice.languageCode,
+      apply_text_normalization: "auto",
+      output_format: "mp3_44100_128",
+    }),
+  })
+  if (!res.ok) {
+    const detail = await res.text().catch(() => "")
+    throw new Error(
+      `ElevenLabs API ${res.status}${detail ? `: ${detail.slice(0, 200)}` : ""}`
+    )
+  }
+  return parseConvertResponse(await res.json())
+}
+
+function convertViaCli(text, voice) {
   const stdout = execFileSync(
     "elevenlabs",
     [
@@ -116,14 +154,14 @@ function convert(text, voice) {
     ],
     { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }
   )
-  const body = JSON.parse(stdout)
-  if (!body.audio_base64 || !body.alignment) {
-    throw new Error("ElevenLabs response missing audio or alignment")
+  return parseConvertResponse(JSON.parse(stdout))
+}
+
+async function convert(text, voice) {
+  if (process.env.ELEVENLABS_API_KEY) {
+    return convertViaApi(text, voice)
   }
-  return {
-    mp3: Buffer.from(body.audio_base64, "base64"),
-    alignment: body.alignment,
-  }
+  return convertViaCli(text, voice)
 }
 
 function loadPartial(partialFile, contentHash, chunkCount) {
@@ -172,7 +210,7 @@ async function synthesize(paragraphs, voice, options = {}) {
 
   for (let ci = startChunk; ci < chunks.length; ci++) {
     const chunk = chunks[ci]
-    const { mp3, alignment } = convert(chunk.texts.join(SEP), voice)
+    const { mp3, alignment } = await convert(chunk.texts.join(SEP), voice)
     for (const row of timingFromAlignment(chunk.texts, alignment)) {
       timing.push({
         p: chunk.indices[row.p],

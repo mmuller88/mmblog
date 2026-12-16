@@ -8,6 +8,7 @@ tags: ["eng", "2026", "prowler", "security", "ai", "mcp"]
 pruneLength: 50
 audio: "audio.mp3"
 audioTiming: "audio-timing.json"
+audioProvider: elevenlabs
 faq:
   - q: "What is Prowler Academy?"
     a: "Prowler Academy (academy.prowler.com) is Prowler's learning platform. The course walks through Prowler and Prowler Cloud, from the basics up to agentic setups with Lighthouse AI, and ends each lesson with a short quiz."
