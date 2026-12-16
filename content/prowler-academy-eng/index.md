@@ -19,7 +19,9 @@ I just finished the course on [Prowler Academy](https://academy.prowler.com). I'
 
 ## The more lessons, the more I liked it
 
-My appreciation grew the further I got through the course. I knew the core of Prowler well, but seeing everything laid out lesson by lesson made it obvious how many features have been added. Things I had only heard about in passing suddenly fit into one picture.
+My appreciation grew the further I got through the course. I paced myself at **two or three lessons a day** — enough to spread the material over several sessions without rushing, but still steady enough that each block felt focused and the ideas stuck.
+
+I knew the core of Prowler well, but seeing everything laid out lesson by lesson made it obvious how many features have been added. Things I had only heard about in passing suddenly fit into one picture.
 
 ## Highlight: agentic Prowler Cloud
 
