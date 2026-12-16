@@ -59,4 +59,6 @@ Once I pass the practitioner exam, I'll add that badge here too.
 
 If you work in cloud security, or you're thinking about using Prowler, I recommend the course. Even as someone who uses Prowler often, I came out with a clearer picture of where it's headed: deterministic checks as the foundation, Lighthouse AI on top, integrations into the tools teams already use, and a human making the final call.
 
-Have you done the course too, or are you thinking about it? Drop a note here, or ask in the **[Prowler community on Slack](https://goto.prowler.com/slack)** — that's where I hang out with other users, and it's a good place for Prowler, Lighthouse AI, or MCP questions.
+Have you done the course too, or are you thinking about it? After the lessons, **[Prowler Cloud](https://prowler.com/prowler-cloud/?utm_source=martinmueller&utm_medium=blog)** is the natural next step to run the same checks in a managed setup (Lighthouse AI, ThreatScore, MCP, and the rest).
+
+Drop a note here, or ask in the **[Prowler community on Slack](https://goto.prowler.com/slack)** — that's where I hang out with other users, and it's a good place for Prowler Cloud, Lighthouse AI, or MCP questions.
