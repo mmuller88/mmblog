@@ -5,6 +5,7 @@ show: "no"
 date: "2026-12-16"
 image: "cover.jpg"
 tags: ["eng", "2026", "prowler", "security", "ai", "mcp"]
+gerUrl: https://martinmueller.dev/blog/prowler-academy-de
 pruneLength: 50
 audio: "audio.mp3"
 audioTiming: "audio-timing.json"
