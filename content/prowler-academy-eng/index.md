@@ -1,7 +1,7 @@
 ---
 title: "Prowler Academy: What I Learned Finishing the Course"
 description: "My experience completing the Prowler Academy course: deterministic checks in Prowler Cloud, Lighthouse AI, MCP integrations with Slack and Jira, and why human in the loop matters."
-show: "no"
+show: "yes"
 date: "2026-12-16"
 image: "cover.jpg"
 tags: ["eng", "2026", "prowler", "security", "ai", "mcp"]

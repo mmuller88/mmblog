@@ -1,7 +1,7 @@
 ---
 title: "Prowler Academy: Was ich nach dem Kurs mitgenommen habe"
 description: "Meine Erfahrung mit dem Prowler-Academy-Kurs: deterministische Checks in Prowler Cloud, Lighthouse AI, MCP mit Slack und Jira, und warum ein Mensch die Entscheidung behält."
-show: "no"
+show: "yes"
 date: "2026-12-16"
 image: "cover.jpg"
 tags: ["de", "2026", "prowler", "security", "ai", "mcp"]
