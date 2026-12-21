@@ -5,9 +5,9 @@
   "version": "0.1.0",
   "author": "Martin Mueller <office@martinmueller.dev>",
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1185.0",
+    "@aws-sdk/client-s3": "^3.1193.0",
     "@giscus/react": "^3.1.0",
-    "@google-cloud/text-to-speech": "^7.2.0",
+    "@google-cloud/text-to-speech": "^7.3.1",
     "gatsby": "^5.13.1",
     "gatsby-plugin-catch-links": "^5.13.0",
     "gatsby-plugin-feed": "^5.13.0",
@@ -37,9 +37,9 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
-    "autoprefixer": "^10.7.0",
-    "postcss": "^8.5.34",
-    "prettier": "^3.10.1"
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.35",
+    "prettier": "^3.10.3"
   },
   "keywords": [
     "gatsby"
