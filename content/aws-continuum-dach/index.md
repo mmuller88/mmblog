@@ -1,6 +1,7 @@
 ---
 title: "AWS Continuum: Continuous Pentests and Supply-Chain Blocking for NIS2 and DORA"
 description: "At re:Invent 2026, AWS made continuous penetration testing and threat modeling generally available and previewed supply-chain blocking for packages and MCP servers. What it means for security teams in DACH, and how it fits next to Prowler."
+image: "cover.jpg"
 show: "no"
 date: "2026-12-25"
 tags: ["eng", "2026", "aws", "security", "prowler", "mcp", "dach", "reinvent"]

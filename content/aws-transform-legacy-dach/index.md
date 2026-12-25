@@ -1,6 +1,7 @@
 ---
 title: "AWS Transform: Agents for Mainframe and Legacy .NET Modernization"
 description: "AWS Transform adds a mainframe modernization build agent and third-party UI component porting for ASP.NET. Why legacy-heavy industries in DACH should look at it now."
+image: "cover.jpg"
 show: "no"
 date: "2026-12-25"
 tags: ["eng", "2026", "aws", "modernization", "ai", "dach", "reinvent"]

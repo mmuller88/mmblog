@@ -1,6 +1,7 @@
 ---
 title: "AgentCore After re:Invent 2026: From Agent Pilot to Production"
 description: "The next-generation AgentCore Runtime is now the default, and AgentCore adds cost visibility per agent and fleet. What it means for companies in DACH that want to move AI agents into production."
+image: "cover.jpg"
 show: "no"
 date: "2026-12-25"
 tags: ["eng", "2026", "aws", "agentcore", "bedrock", "ai", "dach", "reinvent"]

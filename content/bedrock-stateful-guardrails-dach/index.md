@@ -1,6 +1,7 @@
 ---
 title: "Stateful Bedrock Guardrails: Session-Aware Protection for AI Agents"
 description: "Amazon Bedrock Guardrails can now judge each request against the system prompt and session history. Why multi-turn protection matters for AI Act readiness in DACH, and what the preview limits are."
+image: "cover.jpg"
 show: "no"
 date: "2026-12-25"
 tags: ["eng", "2026", "aws", "bedrock", "security", "ai", "dach", "reinvent"]
