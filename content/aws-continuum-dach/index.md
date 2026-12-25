@@ -15,7 +15,7 @@ At re:Invent 2026, **AWS Security Agent** became **AWS Continuum**, and two part
 - **Continuum for penetration testing:** continuous pentests and threat modeling are now **generally available**.
 - **Continuum for software supply chain:** blocking of malicious open-source packages and **MCP servers** is in **public preview**, including in **Europe (Frankfurt)**.
 
-<!-- TODO Martin: personal intro, why this caught my attention -->
+I track AWS security launches as a **Prowler community member** and through production work such as **HDI Cyquins** (cloud posture for cyber-insurance assessments). Continuum closes the gap between quarterly scans and daily deploys — and the **MCP supply-chain** preview matters now that coding agents install packages and servers without someone reviewing each one.
 
 ## Continuous penetration testing
 
@@ -59,14 +59,18 @@ Continuum and [Prowler](/blog/prowler-academy-eng) cover different layers:
 
 Together: Prowler shows whether the cloud is configured securely, Continuum shows whether the application can be broken into and whether your dependencies are safe.
 
-<!-- TODO Martin:
-- hands-on: run Continuum pentest in a CI pipeline (which repo?)
-- compare findings with Prowler on the same account
-- Prowler Lighthouse AI + Continuum findings in one workflow?
-- pricing example per deploy / per package evaluation
-- screenshots
--->
+## Try Continuum with Prowler — hands-on
+
+I help DACH teams with **cloud and application security**, usually starting with **[Prowler](https://prowler.com)** (open source or Prowler Cloud) for configuration and compliance evidence, then adding controls that match how you ship.
+
+If you want to **pilot Continuum** on a sandbox account or non-production pipeline, I can run a bounded engagement:
+
+- **Baseline** the environment with Prowler (IAM, logging, encryption, ISO/NIST/SOC 2/BSI C5 mapping where it applies)
+- **Turn on** Continuum for penetration testing and/or supply-chain blocking on a CI path you choose (Frankfurt where the preview is available)
+- **Compare** Prowler posture findings with Continuum exploit-path and dependency findings so you know which layer to invest in first
+
+Same delivery model as my **[Security Audit](https://martinmueller.dev/one-man-agency/security-audit/)** offer — senior hands-on work, scope in a Statement of Work. [Book a 30-minute call](https://calendly.com/martinmueller_dev/30min) or send a message from that page. German overview: [Security Audit (DE)](https://martinmueller.dev/one-man-agency-de/security-audit/).
 
 ## Conclusion
 
-Security testing in DACH has mostly been an annual pentest report plus quarterly compliance scans. Continuum turns pentests and supply-chain checks into part of the pipeline, and Prowler covers the configuration layer beside it.
+Security testing in DACH has mostly been an annual pentest report plus quarterly compliance scans. Continuum turns pentests and supply-chain checks into part of the pipeline, and Prowler covers the configuration layer beside it. If you want help running that combination once before you buy licenses at scale, the pilot above is the fastest path.
