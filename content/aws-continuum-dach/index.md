@@ -15,7 +15,7 @@ At re:Invent 2026, **AWS Security Agent** became **AWS Continuum**, and two part
 - **Continuum for penetration testing:** continuous pentests and threat modeling are now **generally available**.
 - **Continuum for software supply chain:** blocking of malicious open-source packages and **MCP servers** is in **public preview**, including in **Europe (Frankfurt)**.
 
-I track AWS security launches as a **Prowler community member** and through production work such as **HDI Cyquins** (cloud posture for cyber-insurance assessments). Continuum closes the gap between quarterly scans and daily deploys — and the **MCP supply-chain** preview matters now that coding agents install packages and servers without someone reviewing each one.
+I track AWS security launches as a **Prowler community member** and through production work such as **[HDI Cyquins](/one-man-agency/aws/#hdi-cyquins)** (cloud posture for cyber-insurance assessments). Continuum closes the gap between quarterly scans and daily deploys — and the **MCP supply-chain** preview matters now that coding agents install packages and servers without someone reviewing each one.
 
 ## Continuous penetration testing
 
