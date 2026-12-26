@@ -4,7 +4,7 @@ description: "Auf der re:Invent 2026 hat AWS kontinuierliche Penetrationstests u
 image: "cover.jpg"
 show: "no"
 date: "2026-12-25"
-tags: ["de", "2026", "aws", "security", "mcp", "dach", "reinvent"]
+tags: ["de", "2026", "aws", "security", "prowler", "mcp", "dach", "reinvent"]
 engUrl: https://martinmueller.dev/blog/aws-continuum-dach
 pruneLength: 50
 audio: "audio.mp3"
@@ -13,7 +13,7 @@ faq:
   - q: "Was ist AWS Continuum?"
     a: "AWS Continuum ist der Anwendungs-Security-Service von AWS (früher AWS Security Agent). Enthalten sind kontinuierliche Penetrationstests mit KI-Agenten, Threat Modeling, Workflows für Code-Schwachstellen und — in der Preview — Supply-Chain-Blocking für Pakete und MCP-Server."
   - q: "Worin unterscheidet sich AWS Continuum von CSPM oder Konfigurations-Scans?"
-    a: "CSPM und Konfigurations-Scanner prüfen, ob Accounts und Ressourcen korrekt aufgesetzt sind (IAM, Storage, Logging, Verschlüsselung) über Clouds und Frameworks hinweg. Continuum testet laufende Anwendungen auf ausnutzbare Schwachstellen zum Deploy-Zeitpunkt und kann bösartige Pakete oder MCP-Server vor der Installation blockieren. Andere Schichten — beides gehört in ein Gesamtprogramm."
+    a: "CSPM und Konfigurations-Scanner wie Prowler prüfen, ob Accounts und Ressourcen korrekt aufgesetzt sind (IAM, Storage, Logging, Verschlüsselung) über Clouds und Frameworks hinweg. Continuum testet laufende Anwendungen auf ausnutzbare Schwachstellen zum Deploy-Zeitpunkt und kann bösartige Pakete oder MCP-Server vor der Installation blockieren. Andere Schichten — beides gehört in ein Gesamtprogramm."
   - q: "Ist AWS Continuum multicloud-fähig?"
     a: "Continuum ist ein AWS-Service — AWS-Account und Kontrollebene in AWS sind Pflicht. Penetrationstests können trotzdem Apps auf AWS (öffentlich oder VPC), On-Prem, Hybrid oder anderen Clouds wie Azure und GCP angreifen, sobald Domain verifiziert ist und URLs erreichbar sind. Cloud-Account-Posture in Nicht-AWS-Providern prüft Continuum nicht — das bleibt Aufgabe von CSPM und Konfigurations-Scans."
   - q: "Wie bindet man Continuum in CI/CD ein?"
@@ -37,7 +37,7 @@ Auf der re:Invent 2026 wurde **AWS Security Agent** zu **AWS Continuum** — zwe
 - **Continuum for penetration testing:** kontinuierliche Pentests und Threat Modeling sind jetzt **allgemein verfügbar (GA)**.
 - **Continuum for software supply chain:** Blocking bösartiger Open-Source-Pakete und **MCP-Server** ist in der **öffentlichen Preview**, u. a. in **Europa (Frankfurt)**.
 
-Ich verfolge AWS-Security-Launches in Produktion, z. B. **[HDI Cyquins](/one-man-agency-de/aws/#hdi-cyquins)** (Cloud-Posture für Cyber-Versicherungs-Assessments). Continuum schließt die Lücke zwischen Quartals-Scans und täglichen Deploys — und die **MCP-Supply-Chain-Preview** zählt jetzt, weil Coding-Agenten Pakete und Server ohne Review nachinstallieren.
+Ich verfolge AWS-Security-Launches als **Prowler-Community-Mitglied** und in Produktion, z. B. **[HDI Cyquins](/one-man-agency-de/aws/#hdi-cyquins)** (Cloud-Posture für Cyber-Versicherungs-Assessments). Continuum schließt die Lücke zwischen Quartals-Scans und täglichen Deploys — und die **MCP-Supply-Chain-Preview** zählt jetzt, weil Coding-Agenten Pakete und Server ohne Review nachinstallieren.
 
 ## Kontinuierliche Penetrationstests
 
@@ -97,7 +97,7 @@ In DACH kommt oft: *„Wir laufen auf Azure oder GCP — geht Continuum überhau
 
 - **Continuum ist ein AWS-Service.** AWS-Account nötig. CI/CD-Gates authentifizieren per **OIDC in euren AWS-Account**; der Pentest läuft serverseitig in AWS ([Security Blog](https://aws.amazon.com/blogs/security/penetration-testing-every-deployment-with-aws-continuum/)).
 - **Die App muss nicht auf AWS liegen.** AWS erlaubt Ziele auf **AWS (öffentlich oder private VPC), On-Prem, Hybrid oder anderen Cloud-Umgebungen** nach **Domain-Verifikation** ([FAQ](https://aws.amazon.com/continuum/faqs/), [Features](https://aws.amazon.com/continuum/features/)).
-- **Das ist kein CSPM Multi-Cloud.** Konfigurations-Scanner und CSPM prüfen **Account- und Ressourcen-Setup** (IAM, Storage, Logging, Verschlüsselung) über Provider hinweg. Continuum **greift die laufende Web-App oder API** an und beweist Ausnutzbarkeit. Typisch: Posture auf jedem Cloud-Account; Continuum auf der Produkt-URL — egal wo der Stack hostet.
+- **Das ist kein CSPM Multi-Cloud.** Konfigurations-Scanner und CSPM wie **[Prowler](https://prowler.com)** prüfen **Account- und Ressourcen-Setup** (IAM, Storage, Logging, Verschlüsselung) über Provider hinweg. Continuum **greift die laufende Web-App oder API** an und beweist Ausnutzbarkeit. Typisch: Posture auf jedem Cloud-Account; Continuum auf der Produkt-URL — egal wo der Stack hostet.
 
 Supply-Chain-Blocking und Dev-Machine-Hooks sind **hosting-agnostisch** (Pakete/MCP auf Laptops und in CI). **Continuum for agents** (Preview) kann Agents über **AWS, Azure und GCP** finden — eigenes Thema neben Pentesting.
 
@@ -114,7 +114,7 @@ Ich unterstütze DACH-Teams bei **Cloud- und Application Security**: Posture-Bas
 
 **Continuum-Pilot** auf Sandbox oder Non-Prod-Pipeline:
 
-- **Baseline** mit den Scannern und CSPM, die ihr schon nutzt (oder fokussiertes Config-Review: IAM, Logging, Encryption)
+- **Baseline** mit den Scannern und CSPM, die ihr schon nutzt (oft **[Prowler](https://prowler.com)**, oder fokussiertes Config-Review: IAM, Logging, Encryption)
 - **Continuum** Pentest und/oder Supply-Chain-Blocking auf einem CI-Pfad (Frankfurt wo Preview verfügbar)
 - **Vergleich** Konfigurations-Findings mit Continuum Exploit-Path / Dependencies — welche Schicht zuerst fixen?
 
