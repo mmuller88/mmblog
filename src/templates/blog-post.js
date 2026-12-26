@@ -24,6 +24,7 @@ import {
 import KoFi from "../components/KoFi"
 import TableOfContents from "../components/TableOfContents"
 import ImageLightbox from "../components/ImageLightbox"
+import FaqAccordion from "../components/FaqAccordion"
 import "../styles/heading-anchors.css"
 
 function HeadingAnchorCopy({ contentRef, contentKey }) {
@@ -536,6 +537,14 @@ function BlogPost(props) {
      contentKey={html}
      isDe={tags.includes("de")}
     />
+    {Array.isArray(faq) && faq.length > 0 ? (
+     <section className="not-prose my-10 max-w-3xl" aria-labelledby="post-faq-heading">
+      <h2 id="post-faq-heading" className="mb-4">
+       {tags.includes("de") ? "Häufige Fragen" : "FAQ"}
+      </h2>
+      <FaqAccordion items={faq} />
+     </section>
+    ) : null}
     {/* <div>
      <p>
       <KoFi color="#29abe0" id="T6T1BR59W" label="Buy me a Ko-fi" />
