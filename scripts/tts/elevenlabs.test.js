@@ -1,6 +1,6 @@
 const test = require("node:test")
 const assert = require("node:assert/strict")
-const { chunkParagraphs, timingFromAlignment } = require("./elevenlabs")
+const { chunkParagraphs, timingFromAlignment, mp3DurationSeconds } = require("./elevenlabs")
 
 test("timing uses the start of each paragraph", () => {
   const paragraphs = ["Hello", "World"]
@@ -18,6 +18,10 @@ test("missing paragraph fails", () => {
     () => timingFromAlignment(["Gone"], { characters: ["x"], character_start_times_seconds: [0] }),
     /no alignment/
   )
+})
+
+test("mp3 duration estimate for 128 kbps", () => {
+  assert.equal(mp3DurationSeconds(Buffer.alloc(16000)), 1)
 })
 
 test("chunks split before the character cap", () => {

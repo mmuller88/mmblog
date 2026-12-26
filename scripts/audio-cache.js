@@ -11,7 +11,7 @@ const {
   S3Client,
 } = require("@aws-sdk/client-s3")
 
-const PIPELINE_VERSION = 1
+const PIPELINE_VERSION = 2
 
 function stable(value) {
   if (Array.isArray(value)) return value.map(stable)

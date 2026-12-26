@@ -93,6 +93,11 @@ function alignmentDuration(alignment) {
   return ends.length ? ends[ends.length - 1] : 0
 }
 
+/** mp3_44100_128 (~128 kbps). Alignment often ends before encoded audio. */
+function mp3DurationSeconds(buf) {
+  return (buf.length * 8) / 128000
+}
+
 function parseConvertResponse(body) {
   if (!body.audio_base64 || !body.alignment) {
     throw new Error("ElevenLabs response missing audio or alignment")
@@ -218,7 +223,7 @@ async function synthesize(paragraphs, voice, options = {}) {
       })
     }
     buffers.push(mp3)
-    offset += alignmentDuration(alignment)
+    offset += mp3DurationSeconds(mp3)
     savePartial(partialFile, contentHash, {
       nextChunk: ci + 1,
       buffers,
@@ -238,4 +243,5 @@ module.exports = {
   synthesize,
   chunkParagraphs,
   timingFromAlignment,
+  mp3DurationSeconds,
 }
