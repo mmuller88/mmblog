@@ -2,13 +2,13 @@
 title: "AWS Continuum: Continuous Pentests and Supply-Chain Blocking for NIS2 and DORA"
 description: "At re:Invent 2026, AWS made continuous penetration testing and threat modeling generally available and previewed supply-chain blocking for packages and MCP servers. What it means for security teams in DACH."
 image: "cover.jpg"
-show: "no"
+show: "yes"
 date: "2026-12-25"
 tags: ["eng", "2026", "aws", "security", "prowler", "mcp", "dach", "reinvent"]
 gerUrl: https://martinmueller.dev/blog/aws-continuum-dach-de
 pruneLength: 50
 audio: "audio.mp3"
-audioProvider: google
+audioProvider: elevenlabs
 faq:
   - q: "What is AWS Continuum?"
     a: "AWS Continuum is AWS’s application security service (formerly AWS Security Agent). It includes continuous penetration testing with AI agents, threat modeling, code vulnerability workflows, and—in preview—software supply-chain blocking for packages and MCP servers."
