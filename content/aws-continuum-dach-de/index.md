@@ -37,16 +37,6 @@ Auf der re:Invent 2026 wurde **AWS Security Agent** zu **AWS Continuum** — zwe
 
 Ich verfolge AWS-Security-Launches als **Prowler-Community-Mitglied** und in Produktion, z. B. **[HDI Cyquins](/one-man-agency-de/aws/#hdi-cyquins)** (Cloud-Posture für Cyber-Versicherungs-Assessments). Continuum schließt die Lücke zwischen Quartals-Scans und täglichen Deploys — und die **MCP-Supply-Chain-Preview** zählt jetzt, weil Coding-Agenten Pakete und Server ohne Review nachinstallieren.
 
-## Multicloud-Apps, AWS-Kontrollebene
-
-In DACH kommt oft: *„Wir laufen auf Azure oder GCP — geht Continuum überhaupt?“* **Ja für die Anwendung — nein als Cross-Cloud-CSPM.**
-
-- **Continuum ist ein AWS-Service.** AWS-Account nötig. CI/CD-Gates authentifizieren per **OIDC in euren AWS-Account**; der Pentest läuft serverseitig in AWS ([Security Blog](https://aws.amazon.com/blogs/security/penetration-testing-every-deployment-with-aws-continuum/)).
-- **Die App muss nicht auf AWS liegen.** AWS erlaubt Ziele auf **AWS (öffentlich oder private VPC), On-Prem, Hybrid oder anderen Cloud-Umgebungen** nach **Domain-Verifikation** ([FAQ](https://aws.amazon.com/continuum/faqs/), [Features](https://aws.amazon.com/continuum/features/)).
-- **Das ist nicht Prowler Multi-Cloud.** **[Prowler](https://prowler.com)** prüft **Account- und Ressourcen-Konfiguration** (IAM, Storage, Logging, Verschlüsselung) über **AWS, Azure, GCP, Kubernetes, M365** usw. Continuum **greift die laufende Web-App oder API** an und beweist Ausnutzbarkeit. Typisch: Prowler auf jedem Cloud-Account; Continuum auf der Produkt-URL — egal wo der Stack hostet.
-
-Supply-Chain-Blocking und Dev-Machine-Hooks sind **hosting-agnostisch** (Pakete/MCP auf Laptops und in CI). **Continuum for agents** (Preview) kann Agents über **AWS, Azure und GCP** finden — eigenes Thema neben Pentesting.
-
 ## Kontinuierliche Penetrationstests
 
 Laut [GA-Ankündigung](https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-continuous-pentest-ga/):
@@ -73,6 +63,19 @@ Jeder Gate-Lauf schreibt eine **Job Summary** im Schritt `security-pentest` (ein
 ![GitHub Actions Job Summary, wenn das Continuum-Pentest-Gate durchläuft — Beispiel aus dem AWS-CI/CD-Tutorial](continuum-pipeline-gate-pass.png)
 
 *Screenshots aus dem [offiziellen AWS-CI/CD-Tutorial](https://docs.aws.amazon.com/securityagent/latest/userguide/sample-cicd-github.html) (absichtlich vulnerable Sample-App). Optional: `upload-sarif: true` für GitHub Code Scanning; in der Continuum-Konsole gibt es Proof, Risk Score und Remediation pro Finding.*
+
+### Wie neu ist das — und was es nicht ist
+
+**Ja:** Ein **scoped, validierter Pentest als Deploy-Gate** ist ein echter Schritt, kein reines Marketing. AWS hat das **2026** in **CI/CD-Integrationen** gebracht ([Preview](https://aws.amazon.com/about-aws/whats-new/2026/10/aws-continuum-penetration-testing/), [Pentest-GA](https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-continuous-pentest-ga/)). Workflow-Schritt, **OIDC**, Test **nur der Änderung** seit dem letzten grünen Gate — nicht jedes Jahr alles neu.
+
+Trotzdem **Hype dämpfen**:
+
+- **Pipelines hatten schon Security.** SAST, Dependency-Scanner, DAST kennt ihr. Continuum ergänzt **„lässt sich das wirklich ausnutzen?“** nach dem Deploy — kein weiterer Linter.
+- **Operativ nicht Plug-and-Play.** Agent Space, Domain-Verifikation, IAM-Rolle, Pipeline-Rechte, **oft zig Minuten pro Lauf** sind normal. AWS empfiehlt **`severity-threshold: NONE`** (nur Report), ein, zwei Releases beobachten, dann z. B. `HIGH` — sonst blockiert Prod wegen Rauschen.
+- **Ersetzt keine Compliance.** Für DACH **unterstützt** das NIS2/DORA-Evidenz; **ersetzt nicht** TLPT, signierte Pentests für Aufsicht oder **Prowler-Posture** auf jedem Account.
+- **Supply-Chain-Blocking in CI** ist **eigene Preview** (Pakete/MCP vor Install). Wichtig für agentisches Dev, anderes Job als das Pentest-Gate.
+
+Kurz: **Evolution, kein Zauber** — vom jährlichen PDF-Pentest zu deploy-scoped Validation. Ein Staging-App-Pilot ja; alles andere am Tag 1 rauswerfen, nein.
 
 ## Supply-Chain-Blocking für Pakete und MCP-Server
 

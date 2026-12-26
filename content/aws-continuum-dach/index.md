@@ -37,16 +37,6 @@ At re:Invent 2026, **AWS Security Agent** became **AWS Continuum**, and two part
 
 I track AWS security launches as a **Prowler community member** and through production work such as **[HDI Cyquins](/one-man-agency/aws/#hdi-cyquins)** (cloud posture for cyber-insurance assessments). Continuum closes the gap between quarterly scans and daily deploys — and the **MCP supply-chain** preview matters now that coding agents install packages and servers without someone reviewing each one.
 
-## Multicloud apps, AWS control plane
-
-A question I hear a lot in DACH: *“We run on Azure or GCP — is Continuum even relevant?”* **Yes for the application; no as a cross-cloud posture scanner.**
-
-- **Continuum is an AWS service.** You need an AWS account. CI/CD gates authenticate with **OIDC into your AWS account**; the pentest runs server-side in AWS ([Security Blog](https://aws.amazon.com/blogs/security/penetration-testing-every-deployment-with-aws-continuum/)).
-- **Your app does not have to live on AWS.** AWS states you can point tests at applications on **AWS (public or private VPC endpoints), on premises, hybrid, or other cloud environments** once you **verify the target domain** ([FAQ](https://aws.amazon.com/continuum/faqs/), [features](https://aws.amazon.com/continuum/features/)).
-- **That is not the same as Prowler multi-cloud.** **[Prowler](https://prowler.com)** checks **account and resource configuration** (IAM, storage, logging, encryption) across **AWS, Azure, GCP, Kubernetes, M365**, and more. Continuum **attacks the running web app or API** and proves exploitability. Typical split: Prowler on every cloud account; Continuum on the product URL you ship—wherever that stack is hosted.
-
-Supply-chain blocking and dev-machine hooks are **hosting-agnostic** (packages and MCP servers on laptops and in CI). **Continuum for agents** (preview) can discover agents across **AWS, Azure, and GCP**—a separate lens from pentesting.
-
 ## Continuous penetration testing
 
 From the [GA announcement](https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-continuous-pentest-ga/):
