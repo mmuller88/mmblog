@@ -1,10 +1,10 @@
 ---
 title: "AWS Continuum: Continuous Pentests and Supply-Chain Blocking for NIS2 and DORA"
-description: "At re:Invent 2026, AWS made continuous penetration testing and threat modeling generally available and previewed supply-chain blocking for packages and MCP servers. What it means for security teams in DACH, and how it fits next to Prowler."
+description: "At re:Invent 2026, AWS made continuous penetration testing and threat modeling generally available and previewed supply-chain blocking for packages and MCP servers. What it means for security teams in DACH."
 image: "cover.jpg"
 show: "no"
 date: "2026-12-25"
-tags: ["eng", "2026", "aws", "security", "prowler", "mcp", "dach", "reinvent"]
+tags: ["eng", "2026", "aws", "security", "mcp", "dach", "reinvent"]
 gerUrl: https://martinmueller.dev/blog/aws-continuum-dach-de
 pruneLength: 50
 audio: "audio.mp3"
@@ -12,10 +12,10 @@ audioProvider: google
 faq:
   - q: "What is AWS Continuum?"
     a: "AWS Continuum is AWS’s application security service (formerly AWS Security Agent). It includes continuous penetration testing with AI agents, threat modeling, code vulnerability workflows, and—in preview—software supply-chain blocking for packages and MCP servers."
-  - q: "How is AWS Continuum different from Prowler?"
-    a: "Prowler runs deterministic checks on cloud configuration (IAM, S3, logging, encryption) across AWS, Azure, GCP, and more for compliance frameworks. Continuum tests running applications for exploitable vulnerabilities at deploy time and can block malicious packages or MCP servers before install. They complement each other."
+  - q: "How is AWS Continuum different from CSPM or cloud configuration scanning?"
+    a: "CSPM and configuration scanners check whether accounts and resources are set up correctly (IAM, storage, logging, encryption) across clouds and frameworks. Continuum tests running applications for exploitable vulnerabilities at deploy time and can block malicious packages or MCP servers before install. Different layers—both matter in a full program."
   - q: "Is AWS Continuum multi-cloud?"
-    a: "Continuum is an AWS service—you need an AWS account and the control plane runs in AWS. Penetration tests can still target apps on AWS (public or VPC), on premises, hybrid setups, or other clouds such as Azure and GCP once you verify the domain and URLs are reachable from the test. It does not audit cloud account posture in non-AWS providers; use Prowler for that layer."
+    a: "Continuum is an AWS service—you need an AWS account and the control plane runs in AWS. Penetration tests can still target apps on AWS (public or VPC), on premises, hybrid setups, or other clouds such as Azure and GCP once you verify the domain and URLs are reachable from the test. It does not audit cloud account posture in non-AWS providers; that stays the job of CSPM and configuration scanning."
   - q: "How does Continuum fit into CI/CD?"
     a: "After you deploy to staging, a pipeline step such as aws-actions/aws-continuum-run-pentest starts a scoped penetration test, waits for results, and can block promotion to production when findings meet your severity threshold (for example HIGH)."
   - q: "Is a penetration test in CI/CD actually new?"
@@ -37,7 +37,7 @@ At re:Invent 2026, **AWS Security Agent** became **AWS Continuum**, and two part
 - **Continuum for penetration testing:** continuous pentests and threat modeling are now **generally available**.
 - **Continuum for software supply chain:** blocking of malicious open-source packages and **MCP servers** is in **public preview**, including in **Europe (Frankfurt)**.
 
-I track AWS security launches as a **Prowler community member** and through production work such as **[HDI Cyquins](/one-man-agency/aws/#hdi-cyquins)** (cloud posture for cyber-insurance assessments). Continuum closes the gap between quarterly scans and daily deploys — and the **MCP supply-chain** preview matters now that coding agents install packages and servers without someone reviewing each one.
+I track AWS security launches in production work such as **[HDI Cyquins](/one-man-agency/aws/#hdi-cyquins)** (cloud posture for cyber-insurance assessments). Continuum closes the gap between quarterly scans and daily deploys — and the **MCP supply-chain** preview matters now that coding agents install packages and servers without someone reviewing each one.
 
 ## Continuous penetration testing
 
@@ -74,7 +74,7 @@ But it helps to **turn the hype down a notch**:
 
 - **Pipelines already had security.** SAST, dependency scanners, and DAST are familiar. Continuum adds **“can an attacker actually exploit this?”** after deploy—not another linter.
 - **It is operationally heavy at first.** Agent space, domain verification, IAM role, pipeline permissions, and **tens of minutes per scoped run** are normal. AWS explicitly tells teams to start **`severity-threshold: NONE`** (report-only), watch findings for a release or two, then tighten to `HIGH`—otherwise you block prod on noise.
-- **It does not retire your compliance program.** For DACH, this **supports** NIS2/DORA evidence; it does **not** replace **TLPT**, sign-off pentests for regulators, or **Prowler-style cloud posture** on every account.
+- **It does not retire your compliance program.** For DACH, this **supports** NIS2/DORA evidence; it does **not** replace **TLPT**, sign-off pentests for regulators, or **cloud configuration / CSPM** work on every account.
 - **Supply-chain blocking in CI** is a **separate preview** (packages/MCP before install). Exciting for agentic dev, but not the same job as the pentest gate.
 
 Think **evolution, not magic**: periodic PDF pentest → continuous, deploy-scoped validation. Worth piloting on one staging app—not a reason to rip out everything else on day one.
@@ -97,7 +97,7 @@ A question I hear a lot in DACH: *“We run on Azure or GCP — is Continuum eve
 
 - **Continuum is an AWS service.** You need an AWS account. CI/CD gates authenticate with **OIDC into your AWS account**; the pentest runs server-side in AWS ([Security Blog](https://aws.amazon.com/blogs/security/penetration-testing-every-deployment-with-aws-continuum/)).
 - **Your app does not have to live on AWS.** AWS states you can point tests at applications on **AWS (public or private VPC endpoints), on premises, hybrid, or other cloud environments** once you **verify the target domain** ([FAQ](https://aws.amazon.com/continuum/faqs/), [features](https://aws.amazon.com/continuum/features/)).
-- **That is not the same as Prowler multi-cloud.** **[Prowler](https://prowler.com)** checks **account and resource configuration** (IAM, storage, logging, encryption) across **AWS, Azure, GCP, Kubernetes, M365**, and more. Continuum **attacks the running web app or API** and proves exploitability. Typical split: Prowler on every cloud account; Continuum on the product URL you ship—wherever that stack is hosted.
+- **That is not CSPM multi-cloud.** Configuration scanners and CSPM tools check **account and resource setup** (IAM, storage, logging, encryption) across providers. Continuum **attacks the running web app or API** and proves exploitability. Typical split: posture on each cloud account; Continuum on the product URL you ship—wherever that stack is hosted.
 
 Supply-chain blocking and dev-machine hooks are **hosting-agnostic** (packages and MCP servers on laptops and in CI). **Continuum for agents** (preview) can discover agents across **AWS, Azure, and GCP**—a separate lens from pentesting.
 
@@ -110,25 +110,15 @@ Supply-chain blocking and dev-machine hooks are **hosting-agnostic** (packages a
 
 <!-- TODO Martin: verify NIS2/DORA/CRA mapping wording, add concrete control references -->
 
-## How this fits with Prowler
+## Try Continuum — hands-on
 
-Continuum and [Prowler](/blog/prowler-academy-eng) cover different layers:
-
-- **Prowler:** deterministic checks of your **cloud configuration** (IAM, S3, logging, encryption), mapped to compliance frameworks such as ISO 27001, NIST, SOC 2 and BSI C5.
-- **Continuum for penetration testing:** attacks your **running application** at deploy time.
-- **Continuum for software supply chain:** guards **what you install**.
-
-Together: Prowler shows whether each **cloud account** is configured securely (including multicloud estates), Continuum shows whether the **application** can be broken into and whether your dependencies are safe—even when that app runs outside AWS.
-
-## Try Continuum with Prowler — hands-on
-
-I help DACH teams with **cloud and application security**, usually starting with **[Prowler](https://prowler.com)** (open source or Prowler Cloud) for configuration and compliance evidence, then adding controls that match how you ship.
+I help DACH teams with **cloud and application security**: posture baselines, compliance evidence where frameworks apply, and controls that match how you ship.
 
 If you want to **pilot Continuum** on a sandbox account or non-production pipeline, I can run a bounded engagement:
 
-- **Baseline** the environment with Prowler (IAM, logging, encryption, ISO/NIST/SOC 2/BSI C5 mapping where it applies)
+- **Baseline** cloud and app posture with the scanners and CSPM you already use (or a focused config review on IAM, logging, encryption)
 - **Turn on** Continuum for penetration testing and/or supply-chain blocking on a CI path you choose (Frankfurt where the preview is available)
-- **Compare** Prowler posture findings with Continuum exploit-path and dependency findings so you know which layer to invest in first
+- **Compare** configuration findings with Continuum exploit-path and dependency results so you know which layer to fix first
 
 Same delivery model as my **[Security Audit](https://martinmueller.dev/one-man-agency/security-audit/)** offer — senior hands-on work, scope in a Statement of Work. [Book a 30-minute call](https://calendly.com/martinmueller_dev/30min) or send a message from that page. German overview: [Security Audit (DE)](https://martinmueller.dev/one-man-agency-de/security-audit/).
 
@@ -151,4 +141,4 @@ The punch line is not “nobody does pentest in CI.” It is “most pipelines r
 
 ## Conclusion
 
-Security testing in DACH has mostly been an annual pentest report plus quarterly compliance scans. Continuum turns pentests and supply-chain checks into part of the pipeline, and Prowler covers the configuration layer beside it. If you want help running that combination once before you buy licenses at scale, the pilot above is the fastest path.
+Security testing in DACH has mostly been an annual pentest report plus quarterly compliance scans. Continuum turns pentests and supply-chain checks into part of the pipeline beside the configuration and scanning work you already do. If you want help piloting it once before you scale licenses, the engagement above is the fastest path.
