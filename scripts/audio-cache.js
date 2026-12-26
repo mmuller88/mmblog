@@ -23,10 +23,10 @@ function stable(value) {
   return value
 }
 
-function audioHash({ provider, voice, paragraphs }) {
+function audioHash({ provider, voice, paragraphs, pipelineVersion = PIPELINE_VERSION }) {
   const body = JSON.stringify(
     stable({
-      v: PIPELINE_VERSION,
+      v: pipelineVersion,
       provider,
       voice,
       paragraphs,

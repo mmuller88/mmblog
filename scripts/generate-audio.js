@@ -9,7 +9,11 @@ const fs = require("fs")
 const path = require("path")
 const matter = require("gray-matter")
 const { extractAudioBlocks } = require("./audio-blocks")
-const { audioHash, createS3Cache } = require("./audio-cache")
+const { PIPELINE_VERSION, audioHash, createS3Cache } = require("./audio-cache")
+
+function isQuotaExceeded(err) {
+  return String(err?.message || err).includes("quota_exceeded")
+}
 
 const ROOT = path.join(__dirname, "..")
 const CONTENT = path.join(ROOT, "content")
@@ -115,7 +119,33 @@ async function processPost(postDir, { provider, cache, force }) {
           contentHash: hash,
         }
       : {}
-  const { mp3, timing } = await provider.synthesize(paragraphs, voice, synthOpts)
+  let mp3
+  let timing
+  try {
+    ;({ mp3, timing } = await provider.synthesize(paragraphs, voice, synthOpts))
+  } catch (err) {
+    if (isQuotaExceeded(err) && cache && PIPELINE_VERSION > 1) {
+      const legacyHash = audioHash({
+        provider: provider.id,
+        voice,
+        paragraphs,
+        pipelineVersion: PIPELINE_VERSION - 1,
+      })
+      const legacy = await cache.get(folder, legacyHash)
+      if (legacy) {
+        console.warn(
+          `[generate-audio] quota exceeded, reusing pipeline v${PIPELINE_VERSION - 1} cache: ${rel}`
+        )
+        await cache.put(folder, hash, legacy)
+        mp3 = legacy.mp3
+        timing = legacy.timing
+      } else {
+        throw err
+      }
+    } else {
+      throw err
+    }
+  }
   if (cache) await cache.put(folder, hash, { mp3, timing })
   writeAudio(postDir, hash, mp3, timing)
 
