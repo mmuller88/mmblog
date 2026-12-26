@@ -28,6 +28,22 @@ From the [GA announcement](https://aws.amazon.com/about-aws/whats-new/2026/12/co
 
 Pentests used to be a yearly project with a report. Now they run on every deploy.
 
+The usual pattern is **deploy to staging → `aws-continuum-run-pentest` gate → promote to prod only if the gate passes**. AWS documents the full [GitHub Actions walkthrough](https://docs.aws.amazon.com/securityagent/latest/userguide/sample-cicd-github.html) with an intentional SQL injection sample app; the [Security Blog](https://aws.amazon.com/blogs/security/penetration-testing-every-deployment-with-aws-continuum/) explains scoping (`IN_SCOPE`, `SCOPED_OUT`, `SCOPE_CONFLICT`).
+
+### What shows up in GitHub Actions
+
+Each gate run writes a **job summary** on the `security-pentest` step (tens of minutes on a scoped test is normal). The step also exposes outputs such as `scope-decision`, `status`, `blocking-findings-count` (at/above your threshold), and `total-findings-count` (all severities). With `severity-threshold: HIGH`, a confirmed SQL injection fails the job and **skips** the production deploy job.
+
+**Blocked** (vulnerable deploy still in staging):
+
+![GitHub Actions job summary when the Continuum pentest gate blocks promotion — example from the AWS Security Agent CI/CD tutorial](continuum-pipeline-gate-blocked.png)
+
+**Passed** (same gate after the fix):
+
+![GitHub Actions job summary when the Continuum pentest gate passes — example from the AWS Security Agent CI/CD tutorial](continuum-pipeline-gate-pass.png)
+
+*Screenshots from the [official AWS CI/CD tutorial](https://docs.aws.amazon.com/securityagent/latest/userguide/sample-cicd-github.html) (deliberately vulnerable sample app). Optional: `upload-sarif: true` sends findings to GitHub code scanning; the Continuum console still holds full proof, risk score, and remediation detail per finding.*
+
 ## Supply-chain blocking for packages and MCP servers
 
 From the [preview announcement](https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/):
