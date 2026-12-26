@@ -5,9 +5,25 @@ image: "cover.jpg"
 show: "no"
 date: "2026-12-25"
 tags: ["eng", "2026", "aws", "security", "prowler", "mcp", "dach", "reinvent"]
+gerUrl: https://martinmueller.dev/blog/aws-continuum-dach-de
 pruneLength: 50
 audio: "audio.mp3"
 audioProvider: google
+faq:
+  - q: "What is AWS Continuum?"
+    a: "AWS Continuum is AWS’s application security service (formerly AWS Security Agent). It includes continuous penetration testing with AI agents, threat modeling, code vulnerability workflows, and—in preview—software supply-chain blocking for packages and MCP servers."
+  - q: "How is AWS Continuum different from Prowler?"
+    a: "Prowler runs deterministic checks on cloud configuration (IAM, S3, logging, encryption) for compliance frameworks. Continuum tests running applications for exploitable vulnerabilities at deploy time and can block malicious packages or MCP servers before install. They complement each other."
+  - q: "How does Continuum fit into CI/CD?"
+    a: "After you deploy to staging, a pipeline step such as aws-actions/aws-continuum-run-pentest starts a scoped penetration test, waits for results, and can block promotion to production when findings meet your severity threshold (for example HIGH)."
+  - q: "What appears in the pipeline when the gate runs?"
+    a: "GitHub Actions writes a job summary with the scope decision (IN_SCOPE, SCOPED_OUT, or SCOPE_CONFLICT), your severity threshold, finding counts, and whether promotion was blocked. Step outputs include scope-decision, blocking-findings-count, and total-findings-count."
+  - q: "Is Continuum software supply-chain blocking available in Germany?"
+    a: "The supply-chain blocking preview is available in Europe (Frankfurt) as well as US East and US West. Continuous penetration testing GA runs in 15 Regions; the Continuum console for new workloads is US East and US West only for now."
+  - q: "Does Continuum help with NIS2 or DORA?"
+    a: "Continuous pentests and threat models support evidence for regular security testing under NIS2 and resilience testing under DORA, but they do not replace regulated tests such as TLPT or your full compliance program."
+  - q: "Why does MCP supply-chain blocking matter for coding agents?"
+    a: "AI coding agents install npm packages and MCP servers without a human reviewing each one. Continuum can block known-malicious packages and MCP servers before installation on developer machines, in CI, or in agent workflows."
 ---
 
 At re:Invent 2026, **AWS Security Agent** became **AWS Continuum**, and two parts of it are now relevant for every security team in DACH:
