@@ -89,6 +89,16 @@ From the [preview announcement](https://aws.amazon.com/about-aws/whats-new/2026/
 
 The MCP part is new. Coding agents install packages and MCP servers on their own, so a human reviewing each one doesn't scale.
 
+## Multicloud apps, AWS control plane
+
+A question I hear a lot in DACH: *“We run on Azure or GCP — is Continuum even relevant?”* **Yes for the application; no as a cross-cloud posture scanner.**
+
+- **Continuum is an AWS service.** You need an AWS account. CI/CD gates authenticate with **OIDC into your AWS account**; the pentest runs server-side in AWS ([Security Blog](https://aws.amazon.com/blogs/security/penetration-testing-every-deployment-with-aws-continuum/)).
+- **Your app does not have to live on AWS.** AWS states you can point tests at applications on **AWS (public or private VPC endpoints), on premises, hybrid, or other cloud environments** once you **verify the target domain** ([FAQ](https://aws.amazon.com/continuum/faqs/), [features](https://aws.amazon.com/continuum/features/)).
+- **That is not the same as Prowler multi-cloud.** **[Prowler](https://prowler.com)** checks **account and resource configuration** (IAM, storage, logging, encryption) across **AWS, Azure, GCP, Kubernetes, M365**, and more. Continuum **attacks the running web app or API** and proves exploitability. Typical split: Prowler on every cloud account; Continuum on the product URL you ship—wherever that stack is hosted.
+
+Supply-chain blocking and dev-machine hooks are **hosting-agnostic** (packages and MCP servers on laptops and in CI). **Continuum for agents** (preview) can discover agents across **AWS, Azure, and GCP**—a separate lens from pentesting.
+
 ## Why this matters in DACH
 
 - **NIS2:** essential and important entities must show risk management and regular security testing. A pentest on every deploy produces that evidence continuously.
@@ -119,6 +129,23 @@ If you want to **pilot Continuum** on a sandbox account or non-production pipeli
 - **Compare** Prowler posture findings with Continuum exploit-path and dependency findings so you know which layer to invest in first
 
 Same delivery model as my **[Security Audit](https://martinmueller.dev/one-man-agency/security-audit/)** offer — senior hands-on work, scope in a Statement of Work. [Book a 30-minute call](https://calendly.com/martinmueller_dev/30min) or send a message from that page. German overview: [Security Audit (DE)](https://martinmueller.dev/one-man-agency-de/security-audit/).
+
+## Why Continuum when you already run security in CI/CD?
+
+Many teams already ship **DAST** (OWASP ZAP, Burp in CI), dependency scanners, or a manual pentest checklist on a schedule. That is useful — and different from **managed, deploy-scoped penetration testing** with a first-class gate.
+
+**Strong reasons to add Continuum (or consolidate onto it):**
+
+- **Exploit validation, not pattern matching.** SAST/SCA/DAST catch known issues and misconfigurations. Continuum is built around **“can an attacker actually break this?”** on the deployed staging URL, with findings scoped to what changed since the last pass.
+- **A real gate, not chat noise.** A common anti-pattern: scan runs, Slack lights up, production still ships. The documented GitHub/GitLab steps can **fail the pipeline** on proven HIGH findings — policy becomes part of release, not a side channel.
+- **Less glue and maintenance.** DIY pentest-in-CI means runner images, secrets, scope rules, tool upgrades, and tuning false positives yourself. Continuum runs the test engine in AWS; you wire OIDC, domain verification, and severity thresholds (often **report-only first**, then block).
+- **Audit trail in AWS.** Who triggered a run, what blocked promotion, and when — tied to **IAM and CloudTrail**, which auditors often prefer over “somewhere in Action logs.”
+- **Continuous evidence.** Annual PDF pentests are still valuable for sign-off; **per-release scoped runs** match teams that deploy daily and need to show testing keeps pace with change — a practical NIS2/DORA narrative (not a TLPT replacement).
+- **Native fit if AWS is already your delivery plane.** CodePipeline/CodeBuild, Security Hub, SARIF upload — fewer bespoke VMs and VPN hops than rolling your own attack runner.
+
+**When DIY may be enough:** mature AppSec (SAST + DAST + ownership), strict gates you already enforce, and periodic manual pentest with fix SLAs. Then Continuum is mainly **convenience and consolidation**, not a miracle. Weigh **cost, AWS coupling, and run time** (tens of minutes per scoped test) against your current stack.
+
+The punch line is not “nobody does pentest in CI.” It is “most pipelines run **scans**; Continuum adds **repeatable, managed pentest with governance** — less scripting, harder gates, clearer audit story.”
 
 ## Conclusion
 

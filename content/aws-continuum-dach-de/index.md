@@ -89,6 +89,16 @@ Laut [Preview-Ankündigung](https://aws.amazon.com/about-aws/whats-new/2026/12/c
 
 Neu ist der MCP-Teil: Agenten installieren Server selbst — manuelles Review skaliert nicht.
 
+## Multicloud-Apps, AWS-Kontrollebene
+
+In DACH kommt oft: *„Wir laufen auf Azure oder GCP — geht Continuum überhaupt?“* **Ja für die Anwendung — nein als Cross-Cloud-CSPM.**
+
+- **Continuum ist ein AWS-Service.** AWS-Account nötig. CI/CD-Gates authentifizieren per **OIDC in euren AWS-Account**; der Pentest läuft serverseitig in AWS ([Security Blog](https://aws.amazon.com/blogs/security/penetration-testing-every-deployment-with-aws-continuum/)).
+- **Die App muss nicht auf AWS liegen.** AWS erlaubt Ziele auf **AWS (öffentlich oder private VPC), On-Prem, Hybrid oder anderen Cloud-Umgebungen** nach **Domain-Verifikation** ([FAQ](https://aws.amazon.com/continuum/faqs/), [Features](https://aws.amazon.com/continuum/features/)).
+- **Das ist nicht Prowler Multi-Cloud.** **[Prowler](https://prowler.com)** prüft **Account- und Ressourcen-Konfiguration** (IAM, Storage, Logging, Verschlüsselung) über **AWS, Azure, GCP, Kubernetes, M365** usw. Continuum **greift die laufende Web-App oder API** an und beweist Ausnutzbarkeit. Typisch: Prowler auf jedem Cloud-Account; Continuum auf der Produkt-URL — egal wo der Stack hostet.
+
+Supply-Chain-Blocking und Dev-Machine-Hooks sind **hosting-agnostisch** (Pakete/MCP auf Laptops und in CI). **Continuum for agents** (Preview) kann Agents über **AWS, Azure und GCP** finden — eigenes Thema neben Pentesting.
+
 ## Warum das in DACH zählt
 
 - **NIS2:** Wesentliche und wichtige Einrichtungen müssen Risikomanagement und regelmäßige Security-Tests nachweisen. Ein Pentest pro Deploy liefert fortlaufend Evidenz.
@@ -117,6 +127,23 @@ Ich unterstütze DACH-Teams bei **Cloud- und Application Security** — oft star
 - **Vergleich** Prowler-Posture vs. Continuum Exploit-Path / Dependencies — wo lohnt sich Invest zuerst?
 
 Wie beim **[Security Audit](/one-man-agency-de/security-audit/)**: klarer Scope im Statement of Work, Senior-Umsetzung. [30-Min-Call buchen](https://calendly.com/martinmueller_dev/30min) oder Nachricht über die Seite. English: [Security Audit (EN)](https://martinmueller.dev/one-man-agency/security-audit/).
+
+## Warum Continuum, wenn Security schon in CI/CD läuft?
+
+Viele Teams haben **DAST** (OWASP ZAP, Burp in CI), Dependency-Scanner oder ein manuelles Pentest-Ritual im Quartalstakt. Das hilft — ist aber nicht dasselbe wie **managed, deploy-scoped Penetrationstesting** mit echtem Gate.
+
+**Starke Gründe für Continuum (zusätzlich oder als Konsolidierung):**
+
+- **Ausnutzbarkeit statt Pattern-Match.** SAST/SCA/DAST finden bekannte Probleme. Continuum dreht sich um **„lässt sich das wirklich exploiten?“** auf der deployed Staging-URL — scoped auf Änderungen seit dem letzten grünen Lauf.
+- **Gate statt Slack-Rauschen.** Klassiker: Scan läuft, Channel voll, Prod geht trotzdem raus. Die offiziellen GitHub/GitLab-Schritte können die Pipeline bei bestätigten **HIGH**-Findings **abbrechen** — Policy wird Teil des Releases.
+- **Weniger Bastel- und Pflegeaufwand.** Pentest-in-CI selbst bauen heißt Runner-Images, Secrets, Scope, Tool-Updates, False-Positive-Tuning. Bei Continuum läuft die Test-Engine in AWS; ihr verdrahtet OIDC, Domain-Verifikation und Schwellen (oft zuerst **nur Report**, dann blockieren).
+- **Audit-Spur in AWS.** Wer welchen Lauf ausgelöst hat, was Promotion blockiert hat, wann — über **IAM und CloudTrail** nachvollziehbar; für Audits oft klarer als verstreute Action-Logs.
+- **Fortlaufende Evidenz.** Jahres-Pentest-PDF bleibt wichtig für Sign-off; **scoped Runs pro Release** passen zu täglichen Deploys und zeigen, dass Tests mit dem Change-Tempo mitgehen — praktisch für NIS2/DORA (**kein TLPT-Ersatz**).
+- **Passt, wenn AWS ohnehin eure Delivery-Ebene ist.** CodePipeline/CodeBuild, Security Hub, SARIF-Upload — weniger eigene Attack-VMs und VPN-Hops.
+
+**Wann DIY reicht:** reifes AppSec (SAST + DAST + Ownership), harte Gates, die ihr schon durchsetzt, plus periodisches Manual-Pentest mit Fix-SLA. Dann ist Continuum vor allem **Komfort und Konsolidierung**. **Kosten, AWS-Bindung, Laufzeit** (oft zig Minuten pro scoped Test) gegen den bestehenden Stack abwägen.
+
+Kernbotschaft: Nicht „niemand macht Pentest in CI“, sondern „die meisten Pipelines fahren **Scans**; Continuum ergänzt **wiederholbaren, managed Pentest mit Governance** — weniger Scripting, härtere Gates, klarere Audit-Story.“
 
 ## Fazit
 
