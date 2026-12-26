@@ -18,6 +18,8 @@ faq:
     a: "Continuum ist ein AWS-Service — AWS-Account und Kontrollebene in AWS sind Pflicht. Penetrationstests können trotzdem Apps auf AWS (öffentlich oder VPC), On-Prem, Hybrid oder anderen Clouds wie Azure und GCP angreifen, sobald Domain verifiziert ist und URLs erreichbar sind. Cloud-Account-Posture in Nicht-AWS-Providern prüft Continuum nicht — dafür ist Prowler Multi-Cloud gedacht."
   - q: "Wie bindet man Continuum in CI/CD ein?"
     a: "Nach dem Deploy in Staging startet ein Pipeline-Schritt wie aws-actions/aws-continuum-run-pentest einen scoped Penetrationstest, wartet auf das Ergebnis und kann den Rollout in Produktion blockieren, wenn Findings deinen Schweregrad-Schwellenwert erreichen (z. B. HIGH)."
+  - q: "Ist ein Penetrationstest in CI/CD wirklich neu?"
+    a: "Security in Pipelines ist alt — SAST, SCA und DAST gibt es seit Jahren. Neu 2026: AWS hängt KI-validierte, auf den Deploy-Commit begrenzte Pentests in GitHub Actions, GitLab, Bitbucket und Azure DevOps, sodass ein Release an nachweisbarer Ausnutzbarkeit scheitern kann, nicht nur an Pattern-Matches. Erwartet Setup-Aufwand, Laufzeiten von zig Minuten und einen sinnvollen Rollout (zuerst report-only, dann blockieren)."
   - q: "Was steht in der Pipeline, wenn das Gate läuft?"
     a: "GitHub Actions schreibt eine Job Summary mit Scope-Entscheidung (IN_SCOPE, SCOPED_OUT oder SCOPE_CONFLICT), Schweregrad-Schwelle, Finding-Anzahlen und ob die Promotion blockiert wurde. Outputs: scope-decision, blocking-findings-count, total-findings-count."
   - q: "Gibt es Continuum Supply-Chain-Blocking in Deutschland?"
@@ -34,6 +36,16 @@ Auf der re:Invent 2026 wurde **AWS Security Agent** zu **AWS Continuum** — zwe
 - **Continuum for software supply chain:** Blocking bösartiger Open-Source-Pakete und **MCP-Server** ist in der **öffentlichen Preview**, u. a. in **Europa (Frankfurt)**.
 
 Ich verfolge AWS-Security-Launches als **Prowler-Community-Mitglied** und in Produktion, z. B. **[HDI Cyquins](/one-man-agency-de/aws/#hdi-cyquins)** (Cloud-Posture für Cyber-Versicherungs-Assessments). Continuum schließt die Lücke zwischen Quartals-Scans und täglichen Deploys — und die **MCP-Supply-Chain-Preview** zählt jetzt, weil Coding-Agenten Pakete und Server ohne Review nachinstallieren.
+
+## Multicloud-Apps, AWS-Kontrollebene
+
+In DACH kommt oft: *„Wir laufen auf Azure oder GCP — geht Continuum überhaupt?“* **Ja für die Anwendung — nein als Cross-Cloud-CSPM.**
+
+- **Continuum ist ein AWS-Service.** AWS-Account nötig. CI/CD-Gates authentifizieren per **OIDC in euren AWS-Account**; der Pentest läuft serverseitig in AWS ([Security Blog](https://aws.amazon.com/blogs/security/penetration-testing-every-deployment-with-aws-continuum/)).
+- **Die App muss nicht auf AWS liegen.** AWS erlaubt Ziele auf **AWS (öffentlich oder private VPC), On-Prem, Hybrid oder anderen Cloud-Umgebungen** nach **Domain-Verifikation** ([FAQ](https://aws.amazon.com/continuum/faqs/), [Features](https://aws.amazon.com/continuum/features/)).
+- **Das ist nicht Prowler Multi-Cloud.** **[Prowler](https://prowler.com)** prüft **Account- und Ressourcen-Konfiguration** (IAM, Storage, Logging, Verschlüsselung) über **AWS, Azure, GCP, Kubernetes, M365** usw. Continuum **greift die laufende Web-App oder API** an und beweist Ausnutzbarkeit. Typisch: Prowler auf jedem Cloud-Account; Continuum auf der Produkt-URL — egal wo der Stack hostet.
+
+Supply-Chain-Blocking und Dev-Machine-Hooks sind **hosting-agnostisch** (Pakete/MCP auf Laptops und in CI). **Continuum for agents** (Preview) kann Agents über **AWS, Azure und GCP** finden — eigenes Thema neben Pentesting.
 
 ## Kontinuierliche Penetrationstests
 
@@ -89,7 +101,7 @@ Continuum und [Prowler](/blog/prowler-academy-de) decken unterschiedliche Schich
 - **Continuum Pentesting:** greift die **laufende Anwendung** zum Deploy-Zeitpunkt an.
 - **Continuum Supply Chain:** kontrolliert **was ihr installiert**.
 
-Kurz: Prowler zeigt, ob die Cloud sauber konfiguriert ist; Continuum, ob sich die App breaken lässt und ob Dependencies sicher sind.
+Kurz: Prowler zeigt, ob jeder **Cloud-Account** sauber konfiguriert ist (auch Multicloud-Landschaften); Continuum, ob sich die **Anwendung** breaken lässt und ob Dependencies sicher sind — auch wenn die App außerhalb AWS läuft.
 
 ## Continuum mit Prowler ausprobieren
 
