@@ -1,0 +1,106 @@
+---
+title: "AWS Continuum: Kontinuierliche Pentests und Supply-Chain-Blocking für NIS2 und DORA"
+description: "Auf der re:Invent 2026 hat AWS kontinuierliche Penetrationstests und Threat Modeling allgemein verfügbar gemacht und Supply-Chain-Blocking für Pakete und MCP-Server in der Preview angekündigt. Was das für Security-Teams in DACH bedeutet — und wie es zu Prowler passt."
+image: "cover.jpg"
+show: "no"
+date: "2026-12-25"
+tags: ["de", "2026", "aws", "security", "prowler", "mcp", "dach", "reinvent"]
+engUrl: https://martinmueller.dev/blog/aws-continuum-dach
+pruneLength: 50
+audio: "audio.mp3"
+audioProvider: google
+faq:
+  - q: "Was ist AWS Continuum?"
+    a: "AWS Continuum ist der Anwendungs-Security-Service von AWS (früher AWS Security Agent). Enthalten sind kontinuierliche Penetrationstests mit KI-Agenten, Threat Modeling, Workflows für Code-Schwachstellen und — in der Preview — Supply-Chain-Blocking für Pakete und MCP-Server."
+  - q: "Worin unterscheidet sich AWS Continuum von Prowler?"
+    a: "Prowler führt deterministische Checks der Cloud-Konfiguration aus (IAM, S3, Logging, Verschlüsselung) für Compliance-Frameworks. Continuum testet laufende Anwendungen auf ausnutzbare Schwachstellen zum Deploy-Zeitpunkt und kann bösartige Pakete oder MCP-Server vor der Installation blockieren. Beides ergänzt sich."
+  - q: "Wie bindet man Continuum in CI/CD ein?"
+    a: "Nach dem Deploy in Staging startet ein Pipeline-Schritt wie aws-actions/aws-continuum-run-pentest einen scoped Penetrationstest, wartet auf das Ergebnis und kann den Rollout in Produktion blockieren, wenn Findings deinen Schweregrad-Schwellenwert erreichen (z. B. HIGH)."
+  - q: "Was steht in der Pipeline, wenn das Gate läuft?"
+    a: "GitHub Actions schreibt eine Job Summary mit Scope-Entscheidung (IN_SCOPE, SCOPED_OUT oder SCOPE_CONFLICT), Schweregrad-Schwelle, Finding-Anzahlen und ob die Promotion blockiert wurde. Outputs: scope-decision, blocking-findings-count, total-findings-count."
+  - q: "Gibt es Continuum Supply-Chain-Blocking in Deutschland?"
+    a: "Die Supply-Chain-Blocking-Preview läuft in Europa (Frankfurt) sowie in US East und US West. Kontinuierliche Pentests (GA) in 15 Regionen; die neue Continuum-Konsole für neue Workloads ist vorerst nur in US East und US West."
+  - q: "Hilft Continuum bei NIS2 oder DORA?"
+    a: "Kontinuierliche Pentests und Threat Models liefern Nachweise für regelmäßige Security-Tests (NIS2) und Resilienz-Tests (DORA), ersetzen aber keine regulierten Tests wie TLPT oder euer gesamtes Compliance-Programm."
+  - q: "Warum ist MCP-Supply-Chain-Blocking für Coding-Agenten wichtig?"
+    a: "KI-Coding-Agenten installieren npm-Pakete und MCP-Server ohne menschliche Einzelprüfung. Continuum kann bekannte Schadpakete und MCP-Server vor der Installation auf Entwickler-Rechnern, in CI oder in Agent-Workflows blockieren."
+---
+
+Auf der re:Invent 2026 wurde **AWS Security Agent** zu **AWS Continuum** — zwei Teile sind für Security-Teams in DACH sofort relevant:
+
+- **Continuum for penetration testing:** kontinuierliche Pentests und Threat Modeling sind jetzt **allgemein verfügbar (GA)**.
+- **Continuum for software supply chain:** Blocking bösartiger Open-Source-Pakete und **MCP-Server** ist in der **öffentlichen Preview**, u. a. in **Europa (Frankfurt)**.
+
+Ich verfolge AWS-Security-Launches als **Prowler-Community-Mitglied** und in Produktion, z. B. **[HDI Cyquins](/one-man-agency-de/aws/#hdi-cyquins)** (Cloud-Posture für Cyber-Versicherungs-Assessments). Continuum schließt die Lücke zwischen Quartals-Scans und täglichen Deploys — und die **MCP-Supply-Chain-Preview** zählt jetzt, weil Coding-Agenten Pakete und Server ohne Review nachinstallieren.
+
+## Kontinuierliche Penetrationstests
+
+Laut [GA-Ankündigung](https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-continuous-pentest-ga/):
+
+- Automatisierte Pentests laufen **zum Deploy-Zeitpunkt aus eurer CI/CD-Pipeline**.
+- Findings und Remediation-Hinweise landen **direkt in der Pipeline-Ausgabe**.
+- **Threat Modeling** analysiert Design-Dokumente oder Quellcode mit dem **STRIDE**-Framework.
+- Verfügbar in 15 AWS-Regionen; die neue Konsole vorerst nur in US East (N. Virginia) und US West (Oregon).
+
+Pentests waren lange ein jährliches Projekt mit PDF. Jetzt laufen sie pro Deploy mit.
+
+Üblich: **Deploy nach Staging → `aws-continuum-run-pentest`-Gate → Promotion nach Prod nur bei Pass**. AWS dokumentiert das im [GitHub-Actions-Tutorial](https://docs.aws.amazon.com/securityagent/latest/userguide/sample-cicd-github.html) mit einer absichtlich SQLi-anfälligen Beispiel-App; im [Security Blog](https://aws.amazon.com/blogs/security/penetration-testing-every-deployment-with-aws-continuum/) steht das Scoping (`IN_SCOPE`, `SCOPED_OUT`, `SCOPE_CONFLICT`).
+
+### Was in GitHub Actions sichtbar ist
+
+Jeder Gate-Lauf schreibt eine **Job Summary** im Schritt `security-pentest` (ein scoped Test dauert oft zig Minuten — normal). Outputs u. a.: `scope-decision`, `status`, `blocking-findings-count` (ab Schwelle), `total-findings-count`. Bei `severity-threshold: HIGH` und bestätigter SQL Injection schlägt der Job fehl — **Production-Deploy entfällt**.
+
+**Blockiert** (anfälliger Stand in Staging):
+
+![GitHub Actions Job Summary, wenn das Continuum-Pentest-Gate die Promotion blockiert — Beispiel aus dem AWS-CI/CD-Tutorial](continuum-pipeline-gate-blocked.png)
+
+**Bestanden** (nach dem Fix):
+
+![GitHub Actions Job Summary, wenn das Continuum-Pentest-Gate durchläuft — Beispiel aus dem AWS-CI/CD-Tutorial](continuum-pipeline-gate-pass.png)
+
+*Screenshots aus dem [offiziellen AWS-CI/CD-Tutorial](https://docs.aws.amazon.com/securityagent/latest/userguide/sample-cicd-github.html) (absichtlich vulnerable Sample-App). Optional: `upload-sarif: true` für GitHub Code Scanning; in der Continuum-Konsole gibt es Proof, Risk Score und Remediation pro Finding.*
+
+## Supply-Chain-Blocking für Pakete und MCP-Server
+
+Laut [Preview-Ankündigung](https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/):
+
+- Pakete und **MCP-Server** werden **vor der Installation** geprüft; Schädliche werden blockiert.
+- Eine Verhaltens-Engine hält Blocklists aktuell; Amazon Inspector hat über 195.000 Malicious-Package-Meldungen an OpenSSF geliefert.
+- Anbindung an Entwickler-Workstations, Build-Pipelines und **KI-Coding-Agenten**.
+- Gehärtete Container-Runtime-Images für Python, Node.js, Java und Go (Amazon Linux 2027) in gated Preview.
+- Blocking in US East, US West und **Europa (Frankfurt)** — Abrechnung pro Paket-Evaluation.
+
+Neu ist der MCP-Teil: Agenten installieren Server selbst — manuelles Review skaliert nicht.
+
+## Warum das in DACH zählt
+
+- **NIS2:** Wesentliche und wichtige Einrichtungen müssen Risikomanagement und regelmäßige Security-Tests nachweisen. Ein Pentest pro Deploy liefert fortlaufend Evidenz.
+- **DORA:** Finanzunternehmen brauchen ICT-Resilienz-Tests. Kontinuierliche Pentests und Threat Models sind ein Baustein — **kein Ersatz für TLPT**.
+- **Cyber Resilience Act (CRA):** Hersteller müssen Schwachstellen in Komponenten managen. Blocking vor Install ist präventive Supply-Chain-Kontrolle.
+- **Frankfurt** in der Blocking-Preview hält Evaluierung in der EU.
+
+## Zusammenspiel mit Prowler
+
+Continuum und [Prowler](/blog/prowler-academy-de) decken unterschiedliche Schichten ab:
+
+- **Prowler:** deterministische Checks der **Cloud-Konfiguration** (IAM, S3, Logging, Verschlüsselung), mapped auf ISO 27001, NIST, SOC 2, BSI C5 u. a.
+- **Continuum Pentesting:** greift die **laufende Anwendung** zum Deploy-Zeitpunkt an.
+- **Continuum Supply Chain:** kontrolliert **was ihr installiert**.
+
+Kurz: Prowler zeigt, ob die Cloud sauber konfiguriert ist; Continuum, ob sich die App breaken lässt und ob Dependencies sicher sind.
+
+## Continuum mit Prowler ausprobieren
+
+Ich unterstütze DACH-Teams bei **Cloud- und Application Security** — oft startend mit **[Prowler](https://prowler.com)** (Open Source oder Prowler Cloud) für Konfiguration und Compliance-Evidenz, dann passende Controls zum Release-Takt.
+
+**Continuum-Pilot** auf Sandbox oder Non-Prod-Pipeline:
+
+- **Baseline** mit Prowler (IAM, Logging, Encryption, Framework-Mapping)
+- **Continuum** Pentest und/oder Supply-Chain-Blocking auf einem CI-Pfad (Frankfurt wo Preview verfügbar)
+- **Vergleich** Prowler-Posture vs. Continuum Exploit-Path / Dependencies — wo lohnt sich Invest zuerst?
+
+Wie beim **[Security Audit](/one-man-agency-de/security-audit/)**: klarer Scope im Statement of Work, Senior-Umsetzung. [30-Min-Call buchen](https://calendly.com/martinmueller_dev/30min) oder Nachricht über die Seite. English: [Security Audit (EN)](https://martinmueller.dev/one-man-agency/security-audit/).
+
+## Fazit
+
+Security-Testing in DACH war oft Jahres-Pentest plus Quartals-Compliance-Scans. Continuum macht Pentests und Supply-Chain-Checks zum Pipeline-Schritt; Prowler bleibt die Konfigurations-Schicht daneben. Wer die Kombination einmal fahren will, bevor Lizenzen skaliert werden: Pilot oben ist der schnellste Weg.
