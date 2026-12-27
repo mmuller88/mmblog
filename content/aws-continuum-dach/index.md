@@ -141,4 +141,10 @@ The punch line is not “nobody does pentest in CI.” It is “most pipelines r
 
 ## Conclusion
 
-Security testing in DACH has mostly been an annual pentest report plus quarterly compliance scans. Continuum turns pentests and supply-chain checks into part of the pipeline beside the configuration and scanning work you already do. If you want help piloting it once before you scale licenses, the engagement above is the fastest path.
+Security testing in DACH has mostly been an annual pentest report plus quarterly compliance scans. Continuum turns pentests and supply-chain checks into part of the pipeline beside the configuration and scanning work you already do.
+
+2026 was already a rough year for **AI-related security incidents** — poisoned dependencies, over-trusted agents, MCP servers nobody reviewed. 2027 will not be quieter. None of this replaces solid AppSec fundamentals, but we do need **new attempts** that match how software is built now: continuous validation on what you actually deploy, and supply-chain gates before packages and MCP endpoints land in CI or on a laptop.
+
+Continuum is one of those attempts — imperfect, AWS-shaped, operationally heavy at first — but pointing in a direction DACH teams will have to explore, not only read about once a year in a PDF.
+
+If you want help piloting it once before you scale licenses, the engagement above is the fastest path.
