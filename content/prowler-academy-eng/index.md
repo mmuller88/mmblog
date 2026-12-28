@@ -50,15 +50,13 @@ Prowler Cloud keeps a human in the loop. The AI can suggest and prepare, but a p
 
 Each lesson ends with a short questionnaire. Many of the wrong answer options are really funny distractors. It sounds like a small detail, but it kept me motivated through the whole course and made me actually read the questions.
 
-## What's next: PCSC certification
+## Update: I passed the PCSC exam
 
-Next up for me is the **PCSC** (Prowler Cloud Security Champion) practitioner exam. Finishing the Academy track already comes with a course badge — here's mine:
+On December 28, 2026 I passed the final **PCSC** (Prowler Cloud Security Champion) exam. Here's the certificate:
 
-[![PCSC Course Completed — Prowler Cloud Security Champion](pcsc-course.png)](https://academy.prowler.com/verify/PCSC-2026-K6QK-S1WB)
+[![PCSC Champion · Cloud Security Expert with Prowler](pcsc-champion.png)](https://academy.prowler.com/verify/PCSC-2026-HT2T-C42W)
 
-[Verify the badge on Prowler Academy →](https://academy.prowler.com/verify/PCSC-2026-K6QK-S1WB)
-
-Once I pass the practitioner exam, I'll add that badge here too.
+[Verify the certificate on Prowler Academy →](https://academy.prowler.com/verify/PCSC-2026-HT2T-C42W)
 
 ## Conclusion
 

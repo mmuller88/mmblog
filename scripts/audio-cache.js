@@ -7,6 +7,7 @@
 const crypto = require("crypto")
 const {
   GetObjectCommand,
+  ListObjectsV2Command,
   PutObjectCommand,
   S3Client,
 } = require("@aws-sdk/client-s3")
@@ -65,6 +66,29 @@ function createS3Cache(bucket, client) {
       ])
       if (!mp3 || !timingRaw) return null
       return { mp3, timing: JSON.parse(timingRaw.toString("utf8")) }
+    },
+
+    async latest(folder) {
+      let token
+      let best = null
+      do {
+        const res = await s3.send(
+          new ListObjectsV2Command({
+            Bucket: bucket,
+            Prefix: `${folder}/`,
+            ContinuationToken: token,
+          })
+        )
+        for (const obj of res.Contents || []) {
+          if (!obj.Key || !obj.Key.endsWith("/audio.mp3")) continue
+          if (!best || obj.LastModified > best.LastModified) best = obj
+        }
+        token = res.IsTruncated ? res.NextContinuationToken : undefined
+      } while (token)
+      if (!best) return null
+      const hash = best.Key.split("/")[1]
+      if (!hash) return null
+      return this.get(folder, hash)
     },
 
     async put(folder, hash, { mp3, timing }) {

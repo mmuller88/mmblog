@@ -3,6 +3,7 @@
  * Generates audio.mp3 + audio-timing.json for posts with frontmatter `audio: "audio.mp3"`.
  * Hash is provider + voice + paragraphs. Local audio.hash, then S3 (AUDIO_CACHE_BUCKET), then TTS.
  * A cache hit needs no TTS credentials. A miss without credentials warns and skips that post.
+ * On ElevenLabs quota, reuse the previous MP3 for that post. If none exists, skip the post.
  */
 
 const fs = require("fs")
@@ -12,7 +13,9 @@ const { extractAudioBlocks } = require("./audio-blocks")
 const { PIPELINE_VERSION, audioHash, createS3Cache } = require("./audio-cache")
 
 function isQuotaExceeded(err) {
-  return String(err?.message || err).includes("quota_exceeded")
+  return [err?.message, err?.stderr, err?.stdout, err]
+    .map((part) => String(part || ""))
+    .some((text) => text.includes("quota_exceeded"))
 }
 
 const ROOT = path.join(__dirname, "..")
@@ -64,7 +67,24 @@ function localHashMatches(postDir, hash) {
 function writeAudio(postDir, hash, mp3, timing) {
   fs.writeFileSync(path.join(postDir, "audio.mp3"), mp3)
   fs.writeFileSync(path.join(postDir, "audio-timing.json"), JSON.stringify(timing))
-  fs.writeFileSync(path.join(postDir, HASH_NAME), `${hash}\n`)
+  if (hash) fs.writeFileSync(path.join(postDir, HASH_NAME), `${hash}\n`)
+}
+
+function localAudio(postDir) {
+  const mp3Path = path.join(postDir, "audio.mp3")
+  const timingPath = path.join(postDir, "audio-timing.json")
+  if (!fs.existsSync(mp3Path) || !fs.existsSync(timingPath)) return null
+  return {
+    mp3: fs.readFileSync(mp3Path),
+    timing: JSON.parse(fs.readFileSync(timingPath, "utf8")),
+  }
+}
+
+async function previousAudio(postDir, folder, cache) {
+  const local = localAudio(postDir)
+  if (local) return local
+  if (cache && typeof cache.latest === "function") return cache.latest(folder)
+  return null
 }
 
 async function processPost(postDir, { provider, cache, force }) {
@@ -124,27 +144,27 @@ async function processPost(postDir, { provider, cache, force }) {
   try {
     ;({ mp3, timing } = await provider.synthesize(paragraphs, voice, synthOpts))
   } catch (err) {
-    if (isQuotaExceeded(err) && cache && PIPELINE_VERSION > 1) {
-      const legacyHash = audioHash({
-        provider: provider.id,
-        voice,
-        paragraphs,
-        pipelineVersion: PIPELINE_VERSION - 1,
-      })
-      const legacy = await cache.get(folder, legacyHash)
-      if (legacy) {
-        console.warn(
-          `[generate-audio] quota exceeded, reusing pipeline v${PIPELINE_VERSION - 1} cache: ${rel}`
-        )
-        await cache.put(folder, hash, legacy)
-        mp3 = legacy.mp3
-        timing = legacy.timing
-      } else {
-        throw err
+    if (isQuotaExceeded(err)) {
+      let reused = null
+      if (cache && PIPELINE_VERSION > 1) {
+        const legacyHash = audioHash({
+          provider: provider.id,
+          voice,
+          paragraphs,
+          pipelineVersion: PIPELINE_VERSION - 1,
+        })
+        reused = await cache.get(folder, legacyHash)
       }
-    } else {
-      throw err
+      if (!reused) reused = await previousAudio(postDir, folder, cache)
+      if (reused) {
+        console.warn(`[generate-audio] quota exceeded, reusing previous audio: ${rel}`)
+        writeAudio(postDir, null, reused.mp3, reused.timing)
+        return { ok: true, reused: true }
+      }
+      console.warn(`[generate-audio] quota exceeded, skip no previous audio: ${rel}`)
+      return { skipped: true, reason: "quota" }
     }
+    throw err
   }
   if (cache) await cache.put(folder, hash, { mp3, timing })
   writeAudio(postDir, hash, mp3, timing)

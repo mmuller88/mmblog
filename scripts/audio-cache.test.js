@@ -3,7 +3,7 @@ const os = require("os")
 const path = require("path")
 const test = require("node:test")
 const assert = require("node:assert/strict")
-const { GetObjectCommand } = require("@aws-sdk/client-s3")
+const { GetObjectCommand, ListObjectsV2Command } = require("@aws-sdk/client-s3")
 const { audioHash, createS3Cache } = require("./audio-cache")
 const { processPost } = require("./generate-audio")
 
@@ -50,6 +50,13 @@ function memoryCache() {
     async put(folder, hash, value) {
       this.puts += 1
       store.set(`${folder}/${hash}`, value)
+    },
+    async latest(folder) {
+      let found = null
+      for (const [key, value] of store) {
+        if (key.startsWith(`${folder}/`)) found = value
+      }
+      return found
     },
   }
 }
@@ -227,6 +234,86 @@ test("s3 get requires both objects and put writes timing last", async () => {
 
   objects.delete("post/abc/audio-timing.json")
   assert.equal(await cache.get("post", "abc"), null)
+})
+
+test("quota reuses previous audio and keeps the old hash", async () => {
+  const src = tempDir()
+  writePost(src, "Hello world.")
+  const calls = []
+  const cache = memoryCache()
+  await processPost(src, { provider: provider(calls), cache, force: false })
+  const oldHash = fs.readFileSync(path.join(src, "audio.hash"), "utf8")
+
+  writePost(src, "Changed paragraph.")
+  const quota = provider(calls)
+  quota.synthesize = async () => {
+    calls.push("quota")
+    throw new Error("quota_exceeded")
+  }
+  const r = await processPost(src, { provider: quota, cache, force: false })
+  assert.equal(r.reused, true)
+  assert.equal(fs.readFileSync(path.join(src, "audio.mp3"), "utf8"), "mp3:1")
+  assert.equal(fs.readFileSync(path.join(src, "audio.hash"), "utf8"), oldHash)
+  assert.equal(cache.puts, 1)
+})
+
+test("quota on cli stdout still reuses previous audio", async () => {
+  const src = tempDir()
+  writePost(src, "Hello world.")
+  const calls = []
+  const cache = memoryCache()
+  await processPost(src, { provider: provider(calls), cache, force: false })
+
+  writePost(src, "Changed paragraph.")
+  const quota = provider(calls)
+  quota.synthesize = async () => {
+    const err = new Error("Command failed: elevenlabs")
+    err.stdout = '{"code":"quota_exceeded"}'
+    throw err
+  }
+  const r = await processPost(src, { provider: quota, cache, force: false })
+  assert.equal(r.reused, true)
+  assert.equal(fs.readFileSync(path.join(src, "audio.mp3"), "utf8"), "mp3:1")
+})
+
+test("quota without previous audio skips the post", async () => {
+  const dir = tempDir()
+  writePost(dir)
+  const quota = provider([])
+  quota.synthesize = async () => {
+    throw new Error("quota_exceeded")
+  }
+  const r = await processPost(dir, { provider: quota, cache: memoryCache(), force: false })
+  assert.equal(r.reason, "quota")
+  assert.equal(fs.existsSync(path.join(dir, "audio.mp3")), false)
+})
+
+test("s3 latest returns the newest complete audio", async () => {
+  const objects = new Map([
+    ["post/old/audio.mp3", "old"],
+    ["post/old/audio-timing.json", "[]"],
+    ["post/new/audio.mp3", "new"],
+    ["post/new/audio-timing.json", "[1]"],
+  ])
+  const client = {
+    async send(cmd) {
+      if (cmd instanceof ListObjectsV2Command) {
+        return {
+          Contents: [
+            { Key: "post/old/audio.mp3", LastModified: new Date("2026-01-01") },
+            { Key: "post/new/audio.mp3", LastModified: new Date("2026-06-01") },
+          ],
+        }
+      }
+      const key = cmd.input.Key
+      if (!objects.has(key)) throw notFound()
+      return body(objects.get(key))
+    },
+  }
+  const cache = createS3Cache("bucket", client)
+  const hit = await cache.latest("post")
+  assert.equal(hit.mp3.toString(), "new")
+  assert.deepEqual(hit.timing, [1])
 })
 
 test("s3 get throws on non-404", async () => {

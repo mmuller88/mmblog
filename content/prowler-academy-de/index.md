@@ -50,15 +50,13 @@ Prowler Cloud lässt einen Menschen in der Entscheidung. Die KI darf vorschlagen
 
 Jede Lektion endet mit einem kurzen Fragebogen. Viele falsche Antworten sind richtig komische Ablenker. Klingt nach einem Detail, hat mich aber durch den ganzen Kurs motiviert und dazu gebracht, die Fragen wirklich zu lesen.
 
-## Als Nächstes: die PCSC-Zertifizierung
+## Update: PCSC-Examen bestanden
 
-Als Nächstes steht für mich das **PCSC**-Examen an (Prowler Cloud Security Champion, Practitioner). Der Academy-Track bringt schon ein Kurs-Badge mit. Hier ist meins:
+Am 28. Dezember 2026 habe ich das **PCSC**-Abschlussexamen bestanden (Prowler Cloud Security Champion). Hier ist das Zertifikat:
 
-[![PCSC Course Completed — Prowler Cloud Security Champion](pcsc-course.png)](https://academy.prowler.com/verify/PCSC-2026-K6QK-S1WB)
+[![PCSC Champion · Cloud Security Expert with Prowler](pcsc-champion.png)](https://academy.prowler.com/verify/PCSC-2026-HT2T-C42W)
 
-[Badge auf Prowler Academy prüfen →](https://academy.prowler.com/verify/PCSC-2026-K6QK-S1WB)
-
-Wenn ich das Practitioner-Examen bestehe, hänge ich das Badge hier ebenfalls an.
+[Zertifikat auf Prowler Academy prüfen →](https://academy.prowler.com/verify/PCSC-2026-HT2T-C42W)
 
 ## Fazit
 

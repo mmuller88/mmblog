@@ -99,14 +99,8 @@ export const oneManAgencyContent = {
    sapHref: "/aws-cert/",
    verifyLabel: "Verify certification →",
    pcscHref:
-    "https://academy.prowler.com/verify/PCSC-2026-KA4W-Z2Y7",
-   pcscAlt: "PCSC Practitioner — Prowler Cloud Security Champion",
-   pcscTitle: "PCSC Practitioner",
-   pcscCourseHref:
-    "https://academy.prowler.com/verify/PCSC-2026-K6QK-S1WB",
-   pcscCourseAlt: "PCSC Course Completed — Prowler Cloud Security Champion",
-   pcscCourseTitle: "PCSC Course Completed",
-   pcscVerifyLabel: "Verify badge →",
+    "https://academy.prowler.com/verify/PCSC-2026-HT2T-C42W",
+   pcscAlt: "PCSC Champion · Cloud Security Expert with Prowler",
    partnerLabel: "AWS Partner Network",
    partnerSub: "APN member — consulting & solutions on AWS",
    partnerHref: "https://aws.amazon.com/partners/",
@@ -428,14 +422,8 @@ export const oneManAgencyContent = {
    sapHref: "/aws-cert/",
    verifyLabel: "Zertifikat prüfen →",
    pcscHref:
-    "https://academy.prowler.com/verify/PCSC-2026-KA4W-Z2Y7",
-   pcscAlt: "PCSC Practitioner — Prowler Cloud Security Champion",
-   pcscTitle: "PCSC Practitioner",
-   pcscCourseHref:
-    "https://academy.prowler.com/verify/PCSC-2026-K6QK-S1WB",
-   pcscCourseAlt: "PCSC Course Completed — Prowler Cloud Security Champion",
-   pcscCourseTitle: "PCSC Course Completed",
-   pcscVerifyLabel: "Badge prüfen →",
+    "https://academy.prowler.com/verify/PCSC-2026-HT2T-C42W",
+   pcscAlt: "PCSC Champion · Cloud Security Expert with Prowler",
    partnerLabel: "AWS Partner Network",
    partnerSub: "APN-Mitglied — Beratung & Lösungen auf AWS",
    partnerHref: "https://aws.amazon.com/partners/",
