@@ -9,6 +9,8 @@ const AWS_CERT_IMAGE =
   "/one-man-agency/aws-certified-solutions-architect-professional.png"
 const PCSC_CERT_IMAGE = "/one-man-agency/pcsc-champion.png"
 const AWS_LOGO = "/one-man-agency/aws-logo.svg"
+const CERT_IMAGE_CLASS =
+  "mb-0 !h-64 w-auto max-w-full object-contain"
 
 const OneManAgencyTrust = ({ trust }) => {
   if (!trust) return null
@@ -27,7 +29,7 @@ const OneManAgencyTrust = ({ trust }) => {
             <img
               src={AWS_CERT_IMAGE}
               alt={trust.sapAlt}
-              className="mb-0 h-28 w-auto max-w-full object-contain"
+              className={CERT_IMAGE_CLASS}
             />
             <p className="mb-0 text-sm font-semibold text-gray-800 dark:text-gray-200">
               {trust.sapAlt}
@@ -43,7 +45,7 @@ const OneManAgencyTrust = ({ trust }) => {
             <img
               src={PCSC_CERT_IMAGE}
               alt={trust.pcscAlt}
-              className="mb-0 size-28 object-contain"
+              className={CERT_IMAGE_CLASS}
             />
             <p className="mb-0 text-sm font-semibold text-gray-800 dark:text-gray-200">
               {trust.pcscAlt}
